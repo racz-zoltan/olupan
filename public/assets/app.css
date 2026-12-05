@@ -40,8 +40,8 @@
   --kj-border:rgba(203,213,225,.12);--kj-border-strong:rgba(203,213,225,.26);
   --kj-surface:rgba(255,255,255,.08);
   --kj-card:#000000;
-  /* neon: fekete háttéren fekete kártya, nagyon halvány főszínű keret és alig érezhető derengés */
-  --kj-card-shadow:0 0 22px color-mix(in srgb,var(--kj-blue-line) 20%,transparent),0 0 3px color-mix(in srgb,var(--kj-blue-line) 26%,transparent);--kj-card-line:color-mix(in srgb,var(--kj-blue-line) 32%,transparent);
+  /* fekete háttéren fekete kártya, csak nagyon halvány szürke határvonallal (mint a napválasztó gombjai), derengés nélkül */
+  --kj-card-shadow:none;--kj-card-line:rgba(255,255,255,.10);
   --kj-field:rgba(255,255,255,.06);--kj-nav:rgba(0,0,0,.86);--kj-sheet:#07090b;--kj-tt:#07090b;
   --kj-blue-line:#22d3ee;--kj-blue-soft:rgba(34,211,238,.12);
   --kj-red:#fb7185;--kj-red-line:#fb7185;--kj-red-soft:rgba(251,113,133,.12);

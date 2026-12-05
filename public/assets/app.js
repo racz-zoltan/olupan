@@ -180,7 +180,7 @@ function addDefaults(st){
   for(const[name,items]of DEF_TPL)if(!st.templates.some(t=>t.name===name)&&(st.v===0||TPL_VER(name)>st.v))
     st.templates.push({id:uid(),name,items:items.filter(([n])=>f(n)).map(([n,s,r,ss])=>({exId:f(n),sets:s,...(r?{reps:r}:{}),...(ss?{ss:true}:{})})),...(TPL_NOTE[name]?{notes:[{id:uid(),ts:Date.now(),text:TPL_NOTE[name],wid:null}]}:{})});
 }
-function defaults(){const st={v:0,exercises:[],templates:[],workouts:[],body:[],meals:[],foods:[],recipes:[],shop:[],profile:{pace:1},active:null,settings:{rest:90,backupEvery:7,theme:null,sound:3,wakeLock:true,stepGoal:0,uiSound:false,typeSound:false,doneSound:true,haptic:true,restNotify:true,startTab:'workout',accent:'cyan',lang:null,look:'soft'}};addDefaults(st);st.v=DATA_V;return st}
+function defaults(){const st={v:0,exercises:[],templates:[],workouts:[],body:[],meals:[],foods:[],recipes:[],shop:[],profile:{pace:1},active:null,settings:{rest:90,backupEvery:7,theme:null,sound:3,wakeLock:true,stepGoal:0,uiSound:false,typeSound:false,doneSound:true,haptic:true,restNotify:true,startTab:'workout',accent:'emerald',lang:null,look:'soft'}};addDefaults(st);st.v=DATA_V;return st}
 const KEY='olupan.v1',KEY_OLD='edzesnaplo.v1';
 let S; // a betöltés a fájl végén történik (a validáló függvények után)
 function load(){try{const raw=localStorage.getItem(KEY)||localStorage.getItem(KEY_OLD);if(raw){const s=sanitizeState(JSON.parse(raw));if(s.v<DATA_V){addDefaults(s);s.v=DATA_V}return s}}catch(e){console.warn('Betöltési hiba',e)}return defaults()}
@@ -1108,10 +1108,10 @@ function render(){document.documentElement.classList.toggle('onhome',tab==='home
     $('#title').innerHTML=`<span class="hd1">${esc(wd.charAt(0).toUpperCase()+wd.slice(1))}</span><span class="hd2">${esc(d.toLocaleDateString(LOC(),menuActive()&&(S.shop||[]).some(x=>!x.done)?{month:'short',day:'numeric'}:{year:'numeric',month:'long',day:'numeric'}))}</span>`;
     $('#hdr').innerHTML=`<button class="hbtn" data-click="todayOrCal()" aria-label="${homeDay===today()?L('Naptár megnyitása','Open calendar'):L('Ugrás a mai napra','Go to today')}">${I('calendar-days','sm')}<span>Ma</span></button>`;
   }else{
-    const toSet=tab==='more'&&setSub,bl=back?(back.sub?'Beállítások':BACK_LBL[back.tab]||'Vissza'):toSet?'Beállítások':'Ma';
-    $('#hl').innerHTML=`<button class="hbtn" data-click="goBack()" aria-label="Vissza">${I('chevron-left','sm')}<span>${bl}</span></button>`;
+    const toSet=tab==='more'&&setSub;
+    $('#hl').innerHTML='';const backB=backHtml();
     $('#title').textContent=toSet?SUBS[setSub][0]:tab==='tpls'?(tplCats().find(c=>c.id===tplCat)?.label||'Sablonok'):{workout:S.active?'':'Edzések',food:'Étkezés',body:'Testadatok',stats:'Statisztika',more:'Beállítások',hist:'Edzéstörténet',recipes:'Receptjeim',report:'Összefoglaló',menu:'Heti menü',mywo:'Edzéseim',wplan:'Heti edzésterv'}[tab];
-    $('#hdr').innerHTML=S.active&&tab==='workout'?hdrWorkout():S.active&&tab!=='workout'?`<button class="pill" data-click="go('workout')" aria-label="Edzés folytatása">${I('flame','sm')}<span id="elapsed2"></span></button>`:'';
+    $('#hdr').innerHTML=(S.active&&tab==='workout'?hdrWorkout():S.active&&tab!=='workout'?`<button class="pill" data-click="go('workout')" aria-label="Edzés folytatása">${I('flame','sm')}<span id="elapsed2"></span></button>`:'')+backB;
   }
   document.body.classList.toggle('home',home);
   for(const k in CH)delete CH[k];
@@ -1119,6 +1119,9 @@ function render(){document.documentElement.classList.toggle('onhome',tab==='home
   attachCharts();tick();updAvol();syncWake();updWakeUI();document.querySelectorAll(".ftiles").forEach(fdSync);
 }
 /* „Ma” gomb: más napon először a mai napra ugrik, a mai napon a naptárat nyitja */
+/* Vissza gomb – egykezes használathoz mindig jobb felül; a többi fejlécgomb tőle balra */
+function backHtml(){const toSet=tab==='more'&&setSub,bl=back?(back.sub?'Beállítások':BACK_LBL[back.tab]||'Vissza'):toSet?'Beállítások':'Ma';
+  return`<button class="hbtn" data-click="goBack()" aria-label="Vissza">${I('chevron-left','sm')}<span>${bl}</span></button>`}
 function todayOrCal(){if(homeDay!==today()){homeDay=today();render();scrollTo(0,0)}else openCal()}
 /* Futó edzés fejléce: jobb felül Befejezés; ha még nincs pipált sorozat, a gomb Elvetés (két koppintással);
    ha van, mellette balra a kétlépcsős Elvetés is ott van – így nem kell az oldal aljára görgetni */
@@ -1639,8 +1642,8 @@ function toggleSet(i,j){
     if(s.w===''&&p)s.w=p.w; if(s.r===''&&p)s.r=p.r;
     if(s.r===''||!(+s.r>0)){toast(isCardio(e.exId)?'Add meg az időt (perc)':'Add meg az ismétlésszámot');return}
     if(s.w==='')s.w=0;
-    s.done=true;const nx=S.active.exercises[i+1];if(tab==='workout')$('#hdr').innerHTML=hdrWorkout();if(e.ss&&nx)toast(L('Szuperszett – következő: ','Superset – next: ')+exName(nx.exId));else startRest(e.exId,i);sfx('done');haptic();
-  }else{s.done=false;sfx('tap');if(tab==='workout')$('#hdr').innerHTML=hdrWorkout()}
+    s.done=true;const nx=S.active.exercises[i+1];if(tab==='workout')$('#hdr').innerHTML=hdrWorkout()+backHtml();if(e.ss&&nx)toast(L('Szuperszett – következő: ','Superset – next: ')+exName(nx.exId));else startRest(e.exId,i);sfx('done');haptic();
+  }else{s.done=false;sfx('tap');if(tab==='workout')$('#hdr').innerHTML=hdrWorkout()+backHtml()}
   save();
   const row=$('#r'+i+'_'+j);row.classList.toggle('done',s.done);const ins=row.querySelectorAll('input');ins[0].value=s.w;ins[1].value=s.r;updAvol();
 }
@@ -3780,7 +3783,7 @@ function vMore(){
   <div class="chips" style="margin:0">${[[null,'Rendszer szerint'],['light','Világos'],['dark','Sötét']].map(([v,l])=>`<button class="chip ${S.settings.theme===v?'on':''}" data-click="setTheme(${v?`'${v}'`:'null'})">${l}</button>`).join('')}</div>
   <label>${L('Stílus','Style')}</label>
   <div class="chips" style="margin:0">${[['',L('Éles','Sharp')],['soft',L('Lágy','Soft')],['glass',L('Üveg','Glass')]].map(([v,l])=>`<button class="chip ${curLook()===v?'on':''}" data-click="setLook('${v}')">${l}</button>`).join('')}</div>
-  <div class="hint">${L('Éles: sötétben fekete háttér neonos kártyakeretekkel, világosban fehér kártyák puha szürke derengéssel. Lágy: kevésbé kontrasztos – sötétben acélszürke háttér és nála sötétebb kártyák, világosban szürkés háttér és törtfehér kártyák. Üveg: domborzati térképszerű háttér, rajta elmosott, áttetsző üvegkártyák és üveggombok. A „Rendszer szerint” beállításra is érvényes.','Sharp: black background with neon card outlines in dark mode, white cards with a soft grey glow in light mode. Soft: lower contrast – steel-grey background with darker cards in dark mode, greyish background with off-white cards in light mode. Glass: a topographic map-like background with frosted, translucent glass cards and glass buttons. Also applies to “System”.')}</div>
+  <div class="hint">${L('Éles: sötétben fekete háttér, a kártyák határa csak halványan látszik; világosban fehér kártyák puha szürke derengéssel. Lágy: kevésbé kontrasztos – sötétben acélszürke háttér és nála sötétebb kártyák, világosban szürkés háttér és törtfehér kártyák. Üveg: domborzati térképszerű háttér, rajta elmosott, áttetsző üvegkártyák és üveggombok. A „Rendszer szerint” beállításra is érvényes.','Sharp: black background with faint card edges in dark mode, white cards with a soft grey glow in light mode. Soft: lower contrast – steel-grey background with darker cards in dark mode, greyish background with off-white cards in light mode. Glass: a topographic map-like background with frosted, translucent glass cards and glass buttons. Also applies to “System”.')}</div>
   <label>${L('Szórakoztató stílusok','Fun styles')}</label>
   <div class="chips" style="margin:0">${[['code','Cipher'],['synth','Synthwave']].map(([v,l])=>`<button class="chip ${curLook()===v?'on':''}" data-click="setLook('${v}')">${l}</button>`).join('')}</div>
   <div class="hint">${L('Saját színvilággal érkeznek, ezért náluk a fenti téma- és a lenti kiemelőszín-választás nem érvényes. A Cipher modern, neonzöld terminál-hangulat (a főképernyőn lassan pergő kódesővel), a Synthwave a 80-as évek neonos naplementéje.','They come with their own colours, so the theme and accent choices don’t apply to them. Cipher is a modern neon-green terminal look (with slowly falling code on the home screen), Synthwave an 80s neon sunset.')}</div>
