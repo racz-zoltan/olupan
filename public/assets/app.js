@@ -1116,9 +1116,10 @@ function sanitizeState(d){
 
 /* ===== Navigáció, keret ===== */
 function setStartTab(k){if(!START_TABS.some(x=>x[0]===k))return;S.settings.startTab=k;save();render()}
-function go(t){document.activeElement&&document.activeElement.blur&&document.activeElement.blur();if(t==='more')setSub=null;if(t==='history')t='home';back=null;tab=t;render();scrollTo(0,0)}
+function vt(f){if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!$('#modal').classList.contains('on')){try{document.startViewTransition(f);return}catch(e){}}f()}
+function go(t){if(t!==tab&&!vtIn){vtIn=1;vt(()=>{try{go(t)}finally{vtIn=0}});return}document.activeElement&&document.activeElement.blur&&document.activeElement.blur();if(t==='more')setSub=null;if(t==='history')t='home';back=null;tab=t;render();scrollTo(0,0)}
 /* Megnyitás úgy, hogy a Vissza oda vigyen, ahonnan jöttünk */
-function goFrom(t){const b={tab,sub:setSub,y:scrollY};go(t);back=b;render()}
+function goFrom(t){const b={tab,sub:setSub,y:scrollY};vt(()=>{vtIn=1;try{go(t)}finally{vtIn=0}back=b;render()})}
 const BACK_LBL={home:'Ma',food:'Étkezés',workout:'Edzések',body:'Test',stats:'Statisztika',more:'Beállítások',hist:'Edzéstörténet',recipes:'Receptjeim',report:'Összefoglaló',menu:'Heti menü',mywo:'Edzéseim',wplan:'Heti edzésterv'};
 function render(){document.documentElement.classList.toggle('onhome',tab==='home');
   const home=tab==='home';
@@ -1147,10 +1148,21 @@ function todayOrCal(){if(homeDay!==today()){homeDay=today();render();scrollTo(0,
 function hdrWorkout(){const any=S.active?.exercises.some(e=>e.sets.some(x=>x.done));
   return any?`<button class="btn sm d" data-click="discardWorkout()">${L('Elvetés','Discard')}</button><button class="btn sm g" data-click="finishWorkout()">${L('Befejezés','Finish')}</button>`
     :`<button class="btn sm d" data-click="discardWorkout()">${L('Elvetés','Discard')}</button>`}
-function goBack(){if(back){const b=back;back=null;tab=b.tab;setSub=b.sub;render();scrollTo(0,b.y||0);return}if(tab==='more'&&setSub){setSub=null;render();scrollTo(0,0)}else go('home')}
+let vtIn=0;
+function goBack(){if(!vtIn&&(back||tab==='more'&&setSub)){vtIn=1;vt(()=>{try{goBack()}finally{vtIn=0}});return}if(back){const b=back;back=null;tab=b.tab;setSub=b.sub;render();scrollTo(0,b.y||0);return}if(tab==='more'&&setSub){setSub=null;render();scrollTo(0,0)}else go('home')}
 document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.closest&&t.closest('#sheet')&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))setTimeout(()=>{try{t.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(_){}},350)});
 function openModal(h,tall){const sh=$('#sheet');sh.innerHTML=h;sh.classList.toggle('tall',!!tall);$('#modal').classList.add('on')}
-function closeModal(){$('#modal').classList.remove('on')}
+function closeModal(){$('#modal').classList.remove('on');const sh=$('#sheet');if(sh&&sh.style.transform){sh.classList.remove('drag');sh.style.transform=''}}
+/* Lap lehúzása: a lap tetején (fogantyú, cím) indított, lefelé húzás – ha a lap nincs legörgetve. 110 px fölött vagy gyors
+   mozdulatnál bezár (ugyanúgy, mint a háttérre koppintás), egyébként visszaugrik. Telefonon (keskeny kijelzőn) működik. */
+{let y0=0,t0=0,dy=0,on=0,sh=null;
+ document.addEventListener('touchstart',e=>{sh=null;const s=e.target.closest&&e.target.closest('#sheet');if(!s||!$('#modal').classList.contains('on')||innerWidth>=700||s.scrollTop>0)return;
+   const r=s.getBoundingClientRect(),t=e.touches[0];if(t.clientY-r.top>64||e.target.closest('input,select,textarea'))return;sh=s;y0=t.clientY;t0=Date.now();dy=0;on=0},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!sh)return;const d=e.touches[0].clientY-y0;if(!on){if(d<-4){sh=null;return}if(d>8){on=1;sh.classList.add('drag')}}
+   if(on){dy=Math.max(0,d);sh.style.transform=`translateY(${dy}px)`;if(e.cancelable)e.preventDefault()}},{passive:false});
+ document.addEventListener('touchend',()=>{if(!sh)return;const s=sh;sh=null;if(!on)return;s.classList.remove('drag');const fast=dy>40&&dy/(Date.now()-t0)>.6;
+   if(dy>110||fast){haptic();s.style.transform=`translateY(${s.offsetHeight}px)`;setTimeout(()=>{runAct(($('#modal').dataset.backdrop||'closeModal')+'()',$('#modal'));setTimeout(()=>{s.classList.add('drag');s.style.transform='';requestAnimationFrame(()=>s.classList.remove('drag'))},220)},180)}
+   else s.style.transform=''},{passive:true})}
 function modalBg(){if(pickCb){const c=pickCancel;pickCb=pickCancel=null;closeModal();c&&c()}else closeModal()}
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('act');t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
 /* toast művelettel (pl. Visszavonás), 5 mp-ig */
@@ -1160,7 +1172,8 @@ function toastAct(m,btn){const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>
 function dayMaps(){const wDay={};for(const w of S.workouts){const k=ymd(new Date(w.start));(wDay[k]=wDay[k]||[]).push(w)}
   const bMap={};for(const b of S.body)bMap[b.date]=b;return{wDay,bMap,mDay:new Set(S.meals.map(m=>m.date))}}
 function dayDots(k,M){return(M.wDay[k]?`<i style="background:${C.workout}"></i>`:'')+(hasMeas(M.bMap[k])?`<i style="background:${C.weight}"></i>`:'')+(M.bMap[k]?.steps!=null?`<i style="background:${C.steps}"></i>`:'')+(M.mDay.has(k)?`<i style="background:${C.kcal}"></i>`:'')}
-function setDay(k){homeDay=k;render()}
+function setDay(k){const d=k>homeDay?'l':k<homeDay?'r':'';homeDay=k;render();if(d)slideMain(d)}
+function slideMain(d){const m=$('main');if(!m||matchMedia('(prefers-reduced-motion:reduce)').matches)return;m.classList.remove('slide-l','slide-r');void m.offsetWidth;m.classList.add('slide-'+d);setTimeout(()=>m.classList.remove('slide-'+d),300)}
 function lastUse(){const lastOf={},uses={};for(const w of S.workouts)if(w.tplId){lastOf[w.tplId]=Math.max(lastOf[w.tplId]||0,w.start);uses[w.tplId]=(uses[w.tplId]||0)+1}return{lastOf,uses}}
 /* Léptetés az adott típusú bejegyzés előző/következő napjára (a kártya fejlécében) */
 function dayNav(list){list=[...list].sort();let p=null,n=null;for(const k of list){if(k<homeDay)p=k;else if(k>homeDay&&!n)n=k}
@@ -1834,7 +1847,7 @@ function toggleSet(i,j){
     s.done=true;const nx=S.active.exercises[i+1];if(tab==='workout')$('#hdr').innerHTML=hdrWorkout()+backHtml();if(e.ss&&nx)toast(L('Szuperszett – következő: ','Superset – next: ')+exName(nx.exId));else startRest(e.exId,i);sfx('done');haptic();
   }else{s.done=false;sfx('tap');if(tab==='workout')$('#hdr').innerHTML=hdrWorkout()+backHtml()}
   save();
-  const row=$('#r'+i+'_'+j);row.classList.toggle('done',s.done);const ins=row.querySelectorAll('input');ins[0].value=s.w;ins[1].value=s.r;updAvol();
+  const row=$('#r'+i+'_'+j);row.classList.toggle('done',s.done);if(s.done){const c=row.querySelector('.chk');if(c){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),400)}}const ins=row.querySelectorAll('input');ins[0].value=s.w;ins[1].value=s.r;updAvol();
 }
 function addSet(i){const sets=S.active.exercises[i].sets;const l=sets[sets.length-1];sets.push({w:l?l.w:'',r:l?l.r:'',done:false});save();render()}
 /* Egy adott sorozat törlése (balra húzás / asztalon ×), visszavonással */

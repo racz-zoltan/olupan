@@ -419,3 +419,65 @@ html[data-look=synth] .hk{color:#00e5ff!important;text-shadow:0 0 8px rgba(0,229
 html[data-look=synth] .btn.p{background:linear-gradient(90deg,#ff3ec8,#ff9f43)!important;color:#1a0230!important;border:0!important;box-shadow:0 0 14px rgba(255,62,200,.6)!important}
 html[data-look=synth] .card.ssc{border-color:#00e5ff!important;box-shadow:0 0 22px rgba(0,229,255,.5)!important}
 html[data-look=synth] header{background:rgba(20,6,42,.85)!important}
+/* ===== Minőségi finomítások =====
+   Lekerekítési skála változókból; egymásba ágyazott, szorosan illeszkedő elemeknél belső = külső − padding (koncentrikus sarkok).
+   Squircle (corner-shape) csak ahol a böngésző ismeri (Chromium 139+): ott nagyobb sugárral, mert ugyanakkora értéknél
+   szögletesebbnek hat. Safari/Firefox a sima lekerekítést rajzolja. Pirulát (999px) nem érint. */
+:root{--r-card:16px;--r-ctl:10px;--r-in:12px;--r-seg:12px;--seg-pad:3px;--r-sheet:16px;--ease:cubic-bezier(.2,.8,.2,1);--ease-out:cubic-bezier(.16,1,.3,1)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,.htitle{text-wrap:balance}
+.hint,.note>span,.card p{text-wrap:pretty}
+input,select,.mono,.sum,.exl>span:last-child,.sv,.mftot,.emchip,.emT,#elapsed,#restt,#toast{font-variant-numeric:tabular-nums}
+.card{border-radius:var(--r-card)}
+.btn,.iconbtn,input,select,textarea,#toast{border-radius:var(--r-ctl)}
+.emst,.note{border-radius:var(--r-in)}
+.mftabs{border-radius:var(--r-seg);padding:var(--seg-pad)}
+.mftabs button{border-radius:calc(var(--r-seg) - var(--seg-pad))}
+.sheet{border-radius:var(--r-sheet) var(--r-sheet) 0 0;overscroll-behavior:contain}
+@media(min-width:700px){.sheet{border-radius:var(--r-sheet)}}
+.btn,.iconbtn,.emchip,.setrow,.chip,.mftabs button{transition:transform .14s var(--ease),background-color .15s var(--ease),border-color .15s var(--ease),box-shadow .15s var(--ease),color .15s var(--ease)}
+.btn:active:not(:disabled),.iconbtn:active,.emchip:active,.chip:active,.mftabs button:active{transform:scale(.97)}
+#toast{transition-timing-function:var(--ease-out)}
+@supports (corner-shape:squircle){
+ :root{--r-card:24px;--r-ctl:14px;--r-in:18px;--r-seg:17px;--r-sheet:26px}
+ .card,.btn,.iconbtn,input,select,textarea,.sheet,.mftabs,.mftabs button,.emst,.note,.emchip,.ftile,.ftile .fti,.hcard,#toast{corner-shape:squircle}
+ .emchip{border-radius:13px}.ftile{border-radius:24px}.ftile .fti{border-radius:16px}
+}
+/* ===== Mozgás és érintés =====
+   Ablakok: a háttér elhalványul, a lap alulról becsúszik (asztalon kicsit lentebbről), záráskor fordítva. @starting-style +
+   display allow-discrete: JS nélkül, és ahol a böngésző nem ismeri, ott marad az azonnali megjelenés. */
+.modal,.dlg{opacity:0;transition:opacity .2s var(--ease-out),display .2s allow-discrete,overlay .2s allow-discrete}
+.modal.on,.dlg.on{opacity:1}
+@starting-style{.modal.on,.dlg.on{opacity:0}}
+.sheet{transition:transform .3s var(--ease-out)}
+.modal:not(.on) .sheet{transform:translateY(48px)}
+@starting-style{.modal.on .sheet{transform:translateY(100%)}}
+@media(min-width:700px){@starting-style{.modal.on .sheet{transform:translateY(32px) scale(.98)}}}
+.dlgbox{transition:transform .22s var(--ease-out)}
+.dlg:not(.on) .dlgbox{transform:scale(.96)}
+@starting-style{.dlg.on .dlgbox{transform:scale(.94)}}
+/* Lehúzható lap: fogantyú a lap tetején (telefonon) */
+@media(max-width:699px){.sheet::before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:var(--kj-border-strong);margin:-10px auto 10px;opacity:.9}}
+.sheet.drag{transition:none}
+/* Nagyobb koppintási felület a kis gombokon, a kinézet változása nélkül (cél: ~44 px) */
+:where(.btn.sm,.btn.ico,.iconbtn,.chk){position:relative}
+:where(.btn.sm,.btn.ico,.iconbtn,.chk):not(.armed)::after{content:"";position:absolute;inset:-7px -4px}
+/* Napléptetés húzással: csak a kártya mozog, az oldal nem görög oldalra */
+html,body{overflow-x:clip}
+html{overscroll-behavior-x:none}
+.card:has(.daysw){touch-action:pan-y}
+main.slide-l{animation:slideL .26s var(--ease-out)}main.slide-r{animation:slideR .26s var(--ease-out)}
+@keyframes slideL{from{opacity:.3;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes slideR{from{opacity:.3;transform:translateX(-28px)}to{opacity:1;transform:none}}
+/* Lapváltás: rövid áttűnés (View Transitions) */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.16s;animation-timing-function:var(--ease)}
+/* Pipálás: a pipa egy pillanatra bepattan */
+.chk.pop svg{animation:pop .34s var(--ease-out)}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+/* Apróságok */
+:root{interpolate-size:allow-keywords}
+details::details-content{transition:block-size .25s var(--ease),content-visibility .25s allow-discrete;block-size:0;overflow:clip}
+details[open]::details-content{block-size:auto}
+main>.card[data-wid]{content-visibility:auto;contain-intrinsic-size:auto 220px}
+@media(display-mode:browser){body{overscroll-behavior-y:contain}}
