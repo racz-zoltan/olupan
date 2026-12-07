@@ -132,6 +132,15 @@ tr.fl .setno{background:color-mix(in srgb,var(--kj-red) 14%,transparent);border-
 .splitday{padding:8px 0;border-top:1px solid var(--kj-border)}.splitday:first-of-type{border-top:0}.murow.click{cursor:pointer}
 .relrow{padding:10px 0;border-top:1px solid var(--kj-border)}.relrow:first-of-type{border-top:0}.relrow .up{color:var(--kj-green)}.relrow .down{color:var(--kj-red)}
 .wutag.d{background:color-mix(in srgb,var(--kj-violet) 16%,transparent);color:var(--kj-violet)}.wutag.f{background:color-mix(in srgb,var(--kj-red) 14%,transparent);color:var(--kj-red)}
+.emst{border:1px solid var(--kj-border);border-radius:12px;padding:10px 12px;background:var(--kj-surface)}
+.emclock{text-align:center}.emclock .emT{font-size:68px;font-weight:600;line-height:1.05;margin:4px 0 8px;letter-spacing:-.02em;color:var(--kj-text)}
+.emclock.rest .emT{color:var(--kj-gold)}.embar{height:6px;border-radius:3px;background:var(--kj-track);overflow:hidden}.embar i{display:block;height:100%;background:var(--kj-blue);transform-origin:left;transition:transform .25s linear}
+.emclock.rest .embar i{background:var(--kj-gold)}.emnow{margin-top:12px;text-align:left}
+.emex{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--kj-border)}.emex:last-child{border-bottom:0}.emex.big{font-size:18px;font-weight:600}.emex b{white-space:nowrap}
+.emrow{padding:6px 0}.emchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.emchip{min-width:36px;height:34px;padding:0 6px;border-radius:9px;border:1px solid var(--kj-border-strong);background:var(--kj-field);color:var(--kj-muted);font:600 13px var(--mono);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.emchip.ok{background:var(--kj-blue-soft);border-color:var(--kj-blue-line);color:var(--kj-blue-ink)}.emchip.sk{background:var(--kj-red-soft);border-color:var(--kj-red-line);color:var(--kj-red)}
+.emchip.cur{outline:2px solid var(--kj-blue);outline-offset:1px;color:var(--kj-text)}.emchip.fut{opacity:.55}
 .wutag{display:inline-block;margin-right:3px;padding:0 4px;border-radius:4px;background:color-mix(in srgb,var(--kj-gold) 16%,transparent);color:var(--kj-gold);font:600 11px var(--mono)}
 .sugg{display:flex;align-items:center;gap:8px;margin:10px 0 2px;padding:8px 10px;border-radius:12px;background:var(--kj-surface);font-size:14px;line-height:1.35}.sugg>.ic{color:var(--kj-green)}.sugg>span{flex:1;min-width:0}
 .plviz{display:flex;align-items:center;justify-content:center;gap:3px;height:90px;margin-bottom:8px}.plviz i{display:grid;place-items:center;width:22px;border-radius:4px;background:var(--kj-blue-soft);border:1px solid var(--kj-blue-line);font:600 10px var(--mono);font-style:normal;writing-mode:vertical-rl}.plbar{width:80px;height:10px;border-radius:3px;background:var(--kj-border-strong)}
@@ -545,7 +554,14 @@ const DEF_TPL=[
  ['R5 – Szombat: hát, bicepsz',[['Evezés (rúd)',3],['Húzódzkodás',3],['Egyenes karos lehúzás (kábel)',2],['Csuklyázás (kézisúlyzó)',2],['Bicepsz hajlítás (rúd)',3],['Hasprés (kábel)',3]]]];
 const TPL_NOTE={'Kettlebell szuperszett A – erő':'Szuperszett: a párok két gyakorlatát pihenő nélkül csináld egymás után, utána 60–90 mp pihenő, majd jöhet a pár következő köre. A párok ellentétes mozgásokat kötnek össze (láb + húzás, nyomás + csípő, oldalirányú törzs + elülső törzs), így az egyik izomcsoport pihen, amíg a másik dolgozik. Egykezes gyakorlatnál az ismétlésszám kezenként értendő.','Kettlebell szuperszett B – lendítés és erő':'Szuperszett: a párok két gyakorlatát pihenő nélkül csináld egymás után, utána 60–90 mp pihenő. Az első pár robbanékony csípőmunkát (swing) köt össze felsőtestes nyomással, a második nyomást húzással, a harmadik guggolást törzsmunkával. A swinget csak akkor tedd az edzés elejére ilyen formában, ha a technikád biztos; különben előbb gyakorold külön. Egykezes gyakorlatnál az ismétlésszám kezenként értendő.','R3 – Szerda: láb':'Ha marad idő, a végére jöhet egy kis vállkiegészítés (pl. oldalemelés).','Tabata (HIIT) – saját testsúly':'Tabata: gyakorlatonként 8 kör – 20 mp maximális tempó, 10 mp pihenő (a pihenőidő 10 mp-re van állítva). A gyakorlatok között 1 perc pihenő. Sorozatonként a 20 mp alatt elért ismétlésszámot rögzítsd.'};
 const TPL_VER=n=>n.startsWith('Kettlebell szuperszett')?9:/^R\d – /.test(n)?7:n.startsWith('Tabata')?6:n.startsWith('Kardió')?5:n.startsWith('Kézisúlyzó')?4:n.startsWith('Saját testsúly')?3:n.startsWith('Kettlebell')?2:0; // melyik adatverzióban jelent meg
-const DATA_V=9;
+const DATA_V=10;
+/* Beépített EMOM-sablonok: [név, {össz idő, kör utáni pihenő (perc)}, állomások: [[gyakorlat, ismétlés], …]]. A súlyt indításkor a saját harang-/súlyzólistából és az előzményekből tölti. */
+const DEF_EMOM=[
+ ['EMOM – Kettlebell forgó, 20 perc',{total:20,rest:0},[[['Kettlebell swing (kétkezes)',12]],[['Kettlebell goblet guggolás',8]],[['Fekvőtámasz',8]],[['Kettlebell evezés',8]]]],
+ ['EMOM – Saját testsúly forgó, 20 perc',{total:20,rest:0},[[['Guggolás (saját testsúly)',15]],[['Fekvőtámasz',10]],[['Superman',12]],[['Hegymászó',20]]]],
+ ['EMOM – Kettlebell páros, 30 perc',{total:30,rest:1},[[['Kettlebell swing (kétkezes)',10],['Fekvőtámasz',6]],[['Kettlebell goblet guggolás',6],['Kettlebell evezés',6]]]]];
+function emTplTxt(t){const n=t.items.reduce((m,it)=>Math.max(m,it.st||0),-1)+1;const R=emRounds(n,t.emom?.total||20,t.emom?.rest||0);
+  return Array.from({length:n},(_,s)=>`<span class="mono">${s+1}.</span> `+t.items.filter(it=>(it.st||0)===s).map(it=>`${esc(exName(it.exId))} <span class="mono">${it.reps||''}</span>`).join(' + ')).join(' · ')+` · <span class="mono">${R}</span> ${L('kör','rounds')}`}
 /* ===== Gyakorlat-adatmodell: elsődleges izomcsoport (mu), másodlagos izmok (mu2), eszköz (eq), mérés (kind) ===== */
 const MUSCLES=[['chest','Mell','Chest'],['back','Hát','Back'],['shoulders','Váll','Shoulders'],['biceps','Bicepsz','Biceps'],['triceps','Tricepsz','Triceps'],['core','Has / törzs','Abs / core'],['quads','Comb elöl','Quads'],['hams','Comb hátul','Hamstrings'],['glutes','Farizom','Glutes'],['calves','Vádli','Calves'],['full','Teljes test','Full body']];
 const HANDS=[['one','Egykezes / oldalanként','One-arm / per side'],['both','Két kézzel, egy eszköz','Both hands, one weight'],['pair','Két eszközzel (pár)','Two weights (pair)']];
@@ -603,6 +619,7 @@ function addDefaults(st){
   const f=n=>st.exercises.find(e=>e.name===n)?.id;
   /* 8: az R2/R4/R5 sablonban a „Harangozás” hasprés csigán, nem kalapács hajlítás (a 7-es verzióban tévesen az került be) */
   if(st.v===7){const kh=f('Kalapács hajlítás'),hc=f('Hasprés (kábel)');for(const t of st.templates)if(/^R[245] – /.test(t.name))for(const it of t.items)if(it.exId===kh)it.exId=hc}
+  for(const[name,em,sts]of DEF_EMOM)if(!st.templates.some(t=>t.name===name)&&(st.v===0||st.v<10)){const items=sts.flatMap((l,i)=>l.filter(([n])=>f(n)).map(([n,r])=>({exId:f(n),sets:1,reps:String(r),st:i})));if(items.length)st.templates.push({id:uid(),name,kind:'emom',emom:em,items,...(TPL_NOTE[name]?{notes:[{id:uid(),ts:Date.now(),text:TPL_NOTE[name],wid:null}]}:{})})}
   for(const[name,items]of DEF_TPL)if(!st.templates.some(t=>t.name===name)&&(st.v===0||TPL_VER(name)>st.v))
     st.templates.push({id:uid(),name,items:items.filter(([n])=>f(n)).map(([n,s,r,ss])=>({exId:f(n),sets:s,...(r?{reps:r}:{}),...(ss?{ss:true}:{})})),...(TPL_NOTE[name]?{notes:[{id:uid(),ts:Date.now(),text:TPL_NOTE[name],wid:null}]}:{})});
 }
@@ -1491,14 +1508,15 @@ function sanitizeState(d){
    if(e&&e.v===1&&b(e.salt)&&b(e.civ)&&b(e.cct)&&i(e.m,8192,1048576)&&i(e.t,1,20)&&i(e.p,1,8))o.settings.enc={v:1,salt:e.salt,m:e.m,t:e.t,p:e.p,civ:e.civ,cct:e.cct,since:DATE_RE.test(e.since)?e.since:today(),n:i(e.n,0,10000)?e.n:0}}
   const sets=a=>(Array.isArray(a)?a:[]).map(s=>{const x={w:num(s?.w,0,2000)??0,r:num(s?.r,0,10000)??0};if(s?.wu===true)x.wu=true;else if(s?.st==='d'||s?.st==='f')x.st=s.st;return x});
   const notes=(a,withW)=>(Array.isArray(a)?a:[]).filter(n=>n&&n.text).map(n=>{const x={id:fix(n.id||uid()),ts:num(n.ts,0,9e15)||Date.now(),text:str(n.text,2000)};if(withW)x.wid=n.wid?fix(n.wid):null;return x});
-  o.templates=(Array.isArray(d.templates)?d.templates:[]).filter(t=>t&&t.name).map(t=>{const x={id:fix(t.id),name:str(t.name,100),items:(Array.isArray(t.items)?t.items:[]).map(i=>{const x={exId:fix(i?.exId),sets:num(i?.sets,1,30)||3};if(i?.ss===true)x.ss=true;if(typeof i?.reps==='string'&&/^[\d\s–\-]{1,9}$/.test(i.reps))x.reps=i.reps;return x})};const pl=str(t.plan||'',60).trim();if(pl)x.plan=pl;
+  o.templates=(Array.isArray(d.templates)?d.templates:[]).filter(t=>t&&t.name).map(t=>{const x={id:fix(t.id),name:str(t.name,100),items:(Array.isArray(t.items)?t.items:[]).map(i=>{const x={exId:fix(i?.exId),sets:num(i?.sets,1,30)||3};if(i?.ss===true)x.ss=true;if(typeof i?.reps==='string'&&/^[\d\s–\-]{1,9}$/.test(i.reps))x.reps=i.reps;if(Number.isInteger(i?.st)&&i.st>=0&&i.st<60)x.st=i.st;{const w=num(i?.w,0,500);if(w)x.w=w}return x})};if(t.kind==='emom'){x.kind='emom';x.emom={total:EM_TOTALS.includes(t.emom?.total)?t.emom.total:20,rest:Math.round((num(t.emom?.rest,0,5)||0)*2)/2}}const pl=str(t.plan||'',60).trim();if(pl)x.plan=pl;
     const ns=notes(t.notes,true);if(ns.length)x.notes=ns;if(t.archived===true)x.archived=true;return x});
   {const t=d.settings?.tp;if(t&&typeof t==='object'){const ss=v=>typeof v==='string'?v.slice(0,200):'';o.settings.tp={goal:['strength','muscle','fit','fatloss'].includes(t.goal)?t.goal:'muscle',days:num(t.days,2,6)||3,mins:num(t.mins,20,120)||60,eq:(Array.isArray(t.eq)?t.eq:[]).filter(x=>['gym','db','kb','bar','bw'].includes(x)),level:ss(t.level)||'beginner',avoid:ss(t.avoid),mode:t.mode==='spec'?'spec':'balance',focus:(Array.isArray(t.focus)?t.focus:[]).filter(x=>MUSCLES.some(m=>m[0]===x)),gym:['basic','full','func'].includes(t.gym)?t.gym:'basic',dbType:t.dbType==='fixed'?'fixed':'adj',dbFixed:ss(t.dbFixed),dbMax:ss(t.dbMax),kb:ss(t.kb),barKg:ss(t.barKg),rack:t.rack===true,other:(Array.isArray(t.other)?t.other:[]).filter(x=>['pullup','bands','vest','trx','dip','bench','rope'].includes(x)),vestKg:ss(t.vestKg)}}
    const sc=d.settings?.shopCat;if(sc&&typeof sc==='object'){o.settings.shopCat={};for(const[k,v]of Object.entries(sc).slice(0,300))if(typeof k==='string'&&k.length<=80&&SHOP_CAT_KEYS.includes(v))o.settings.shopCat[k]=v}
    const w=d.settings?.wp;if(w&&typeof w==='object')o.settings.wp={weeks:[1,2,4].includes(w.weeks)?w.weeks:1,start:w.start==='next'?'next':'this'}}
   o.plans={};if(d.plans&&typeof d.plans==='object')for(const[k,v]of Object.entries(d.plans))if(/^\d{4}-\d\d-\d\d$/.test(k)&&typeof v==='string'){const id=fix(v);if(o.templates.some(t=>t.id===id))o.plans[k]=id}
   o.workouts=d.workouts.filter(w=>w&&num(w.start,0,9e15)).map(w=>({id:fix(w.id),name:str(w.name||'Edzés',100),start:+w.start,end:num(w.end,0,9e15)||+w.start,tplId:w.tplId?fix(w.tplId):null,
-    exercises:(Array.isArray(w.exercises)?w.exercises:[]).map(e=>({exId:fix(e?.exId),...(e?.ss===true?{ss:true}:{}),sets:sets(e?.sets)})),
+    ...(w.emom&&typeof w.emom==='object'?{emom:{total:num(w.emom.total,1,600)||20,rest:Math.round((num(w.emom.rest,0,5)||0)*2)/2,R:num(w.emom.R,1,200)||1}}:{}),
+    exercises:(Array.isArray(w.exercises)?w.exercises:[]).map(e=>({exId:fix(e?.exId),...(e?.ss===true?{ss:true}:{}),...(Number.isInteger(e?.st)&&e.st>=0&&e.st<60?{st:e.st}:{}),...(e?.t&&typeof e.t==='object'?{t:{r:num(e.t.r,0,1000)||0,w:num(e.t.w,0,500)||0}}:{}),sets:sets(e?.sets)})),
     prs:(Array.isArray(w.prs)?w.prs:[]).filter(p=>p&&['w','e','r','v'].includes(p.type)).map(p=>({exId:fix(p.exId),type:p.type,val:num(p.val,0,1e7)||0}))}));
   o.body=(Array.isArray(d.body)?d.body:[]).filter(b=>b&&DATE_RE.test(b.date)).map(b=>{const x={date:b.date};const w=num(b.weight,20,400),f=num(b.fat,2,70),wa=num(b.waist,30,250),st=num(b.steps,0,200000);if(w!=null)x.weight=w;if(f!=null)x.fat=f;if(wa!=null)x.waist=wa;for(const[k]of BODY_X){const v=num(b[k],10,250);if(v!=null)x[k]=v}if(st!=null)x.steps=Math.round(st);return x}).filter(b=>Object.keys(b).length>1);
   o.meals=(Array.isArray(d.meals)?d.meals:[]).filter(m=>m&&DATE_RE.test(m.date)&&m.name).map(m=>({id:fix(m.id),date:m.date,meal:MEALS.some(x=>x[0]===m.meal)?m.meal:'nasi',name:str(m.name,100),kcal:Math.round(num(m.kcal,0,10000)??0),p:num(m.p,0,1000)??0,c:num(m.c,0,1000)??0,f:num(m.f,0,1000)??0,fib:m.fib==null||m.fib===''?null:num(m.fib,0,500)}));
@@ -1517,7 +1535,7 @@ function sanitizeState(d){
     targetWeight:num(pr.targetWeight,30,300)||null,kcalOverride:num(pr.kcalOverride,1200,6000)||null}}
   o.profileLog=(Array.isArray(d.profileLog)?d.profileLog:[]).filter(e=>e&&num(e.ts,0,9e15)&&typeof e.f==='string'&&e.f in PROF_F).slice(-200).map(e=>{const v=x=>x==null?null:typeof x==='number'?x:str(x,40);const y={ts:+e.ts,f:e.f,a:v(e.a),b:v(e.b),k0:num(e.k0,0,10000)||null,k1:num(e.k1,0,10000)||null};if(e.src==='adapt')y.src='adapt';return y});
   const a=d.active;
-  o.active=a&&num(a.start,0,9e15)?{id:fix(a.id),name:str(a.name,100),start:+a.start,tplId:a.tplId?fix(a.tplId):null,exercises:(Array.isArray(a.exercises)?a.exercises:[]).map(e=>({exId:fix(e?.exId),...(e?.ss===true?{ss:true}:{}),...(typeof e?.reps==='string'&&/^[\d\s–\-]{1,9}$/.test(e.reps)?{reps:e.reps}:{}),sets:(Array.isArray(e?.sets)?e.sets:[]).map(s=>{const x={w:s?.w===''?'':num(s?.w,0,2000)??'',r:s?.r===''?'':num(s?.r,0,10000)??'',done:!!s?.done};if(s?.wu===true)x.wu=true;else if(s?.st==='d'||s?.st==='f')x.st=s.st;return x})})),notes:notes(a.notes,false),...(Array.isArray(a.swaps)&&a.swaps.length?{swaps:a.swaps.slice(0,40).filter(x=>x&&x.from&&x.to).map(x=>({from:fix(x.from),to:fix(x.to)}))}:{})}:null;
+  o.active=a&&num(a.start,0,9e15)?{id:fix(a.id),name:str(a.name,100),start:+a.start,tplId:a.tplId?fix(a.tplId):null,...(a.kind==='emom'&&a.emom&&typeof a.emom==='object'?{kind:'emom',emom:(()=>{const e=a.emom,x={total:EM_TOTALS.includes(e.total)?e.total:20,rest:Math.round((num(e.rest,0,5)||0)*2)/2,state:['ready','run','done'].includes(e.state)?e.state:'ready',seg:num(e.seg,0,9999)||0};if(num(e.t0,0,9e15))x.t0=+e.t0;else if(x.state==='run')x.state='ready';if(num(e.pausedAt,0,9e15))x.pausedAt=+e.pausedAt;return x})()}:{}),exercises:(Array.isArray(a.exercises)?a.exercises:[]).map(e=>({exId:fix(e?.exId),...(a.kind==='emom'?{st:Number.isInteger(e?.st)&&e.st>=0&&e.st<60?e.st:0,tw:num(e?.tw,0,500)||0,...(typeof e?.why==='string'?{why:e.why.slice(0,300)}:{})}:{}),...(e?.ss===true?{ss:true}:{}),...(typeof e?.reps==='string'&&/^[\d\s–\-]{1,9}$/.test(e.reps)?{reps:e.reps}:{}),sets:(Array.isArray(e?.sets)?e.sets:[]).map(s=>{const x={w:s?.w===''?'':num(s?.w,0,2000)??'',r:s?.r===''?'':num(s?.r,0,10000)??'',done:!!s?.done};if(s?.ed===true)x.ed=true;if(s?.sk===true)x.sk=true;if(s?.wu===true)x.wu=true;else if(s?.st==='d'||s?.st==='f')x.st=s.st;return x})})),notes:notes(a.notes,false),...(Array.isArray(a.swaps)&&a.swaps.length?{swaps:a.swaps.slice(0,40).filter(x=>x&&x.from&&x.to).map(x=>({from:fix(x.from),to:fix(x.to)}))}:{})}:null;
   return o;
 }
 
@@ -1828,8 +1846,8 @@ function relDay(ts){const a=new Date(ts);a.setHours(0,0,0,0);const b=new Date();
   return n<=0?'ma':n===1?'tegnap':n<7?n+' napja':n<30?Math.floor(n/7)+' hete':n<365?Math.floor(n/30)+' hónapja':Math.floor(n/365)+' éve'}
 function tplCard(t,last,uses){
   const nN=t.notes?.length||0,arc=last&&!t.archived?`<button class="btn sm ico" data-click="toggleArchive('${t.id}')" aria-label="Áthelyezés a sablonok közé" title="Áthelyezés a sablonok közé">${I('archive','sm')}</button>`:t.archived?`<button class="btn sm ico" data-click="toggleArchive('${t.id}')" aria-label="Vissza az Edzéseim közé" title="Vissza az Edzéseim közé">${I('archive-restore','sm')}</button>`:'';
-  return `<div class="card"><div class="row" style="flex-wrap:nowrap"><h2 style="flex:1;margin:0;font-size:17px">${esc(t.name)}</h2>${arc}<button class="btn sm ico" data-click="editTemplate('${t.id}')" aria-label="Sablon szerkesztése">${I('pencil','sm')}</button></div>
-  <div class="mut small" style="margin:8px 0 12px">${t.items.map(it=>`<span class="mono">${it.sets}×</span> ${esc(exName(it.exId))}`).join(' · ')||'Üres sablon'}</div>
+  return `<div class="card"><div class="row" style="flex-wrap:nowrap"><h2 style="flex:1;margin:0;font-size:17px">${esc(t.name)}${t.kind==='emom'?` <span class="badge" style="padding:1px 8px;vertical-align:2px">EMOM ${t.emom?.total||''} ${L('perc','min')}</span>`:''}</h2>${arc}<button class="btn sm ico" data-click="editTemplate('${t.id}')" aria-label="Sablon szerkesztése">${I('pencil','sm')}</button></div>
+  <div class="mut small" style="margin:8px 0 12px">${t.kind==='emom'?emTplTxt(t):t.items.map(it=>`<span class="mono">${it.sets}×</span> ${esc(exName(it.exId))}`).join(' · ')||'Üres sablon'}</div>
   <div class="row" style="flex-wrap:nowrap"><span class="mut small" style="flex:1;min-width:0">${last&&tplKey(t)?TAGS[tplKey(t)][1].replace(' (otthon)','')+' · ':''}${last?`Utoljára: <b style="color:var(--kj-text)">${relDay(last)}</b> · ${fmtDate(last)} · ${uses}×`:'Még nem használt'}</span>${nN?`<button class="btn sm" data-click="openNotes('${t.id}')" aria-label="Jegyzetek">${I('notebook-pen','sm')} ${nN}</button>`:''}${plans()[today()]===t.id?`<span class="small" style="color:var(--kj-blue-line);white-space:nowrap">${I('check','sm')} ${L('Mai terv','Today')}</span>`:`<button class="btn sm" data-click="planToday('${t.id}')">${L('Mai tervbe','Plan today')}</button>`}<button class="btn sm p" data-click="startWorkout('${t.id}')">Indítás</button></div></div>`;
 }
 /* ===== Edzések oldal: fülekre bontott statisztika, csempesor (varázslók), az elmúlt 7 nap ===== */
@@ -1903,6 +1921,7 @@ async function importGpx(inp){const f=inp.files&&inp.files[0];if(!f)return;let g
   save();render();toast(L(`Edzés rögzítve: ${hu(km,2)} km, ${mins} perc`,`Workout logged: ${hu(km,2)} km, ${mins} min`))}
 function woNewBox(){openModal(`<h2>${L('Új edzés','New workout')}</h2>
   <div class="stack"><button class="btn p block" data-click="woBuild()">${I('list-plus','sm')} ${L('Összeállítás gyakorlatokból','Build from exercises')}</button>
+  <button class="btn block" data-click="emomNew(1)">${I('timer','sm')} ${L('EMOM-edzés összeállítása','Build an EMOM workout')}</button>
   <button class="btn block" data-click="woEmpty()">${I('flame','sm')} ${L('Üres edzés indítása most','Start an empty workout now')}</button>
   <button class="btn block" data-click="gpxOpen()">${I('map','sm')} ${L('Túra vagy séta betöltése (GPX)','Load a walk or hike (GPX)')}</button></div>
   <div class="hint">${L('Az összeállított edzés sablonként mentődik; a végén eldöntheted, hogy a mai tervbe kerüljön, vagy rögtön indítod. Az üres edzést menet közben töltöd fel, befejezés után az Edzéseim közé kerül.','A built workout is saved as a template; at the end you choose to put it in today’s plan or start it right away. An empty workout is filled in as you go and goes into My workouts when you finish.')}</div>
@@ -1921,7 +1940,7 @@ function vMywo(){const {lastOf,uses}=lastUse(),used=S.templates.filter(t=>lastOf
   let h=`<div class="seg mftabs" role="tablist" style="margin-bottom:14px"><button class="${mywoTab==='used'?'on':''}" data-click="mywoSet('used')">${L('Edzéseim','My workouts')} <span class="mono small">${used.length}</span></button><button class="${mywoTab==='all'?'on':''}" data-click="mywoSet('all')">${L('Összes sablon','All templates')} <span class="mono small">${S.templates.length}</span></button></div>`;
   if(mywoTab==='used'){if(!used.length)return h+`<div class="card mut small">${L('Még nincs befejezett edzésed sablonból. Az Összes sablon fülön választhatsz, vagy az Új edzés csempével állíthatsz össze.','No finished workout from a template yet. Pick one on the All templates tab, or build one with the New workout tile.')}</div>`;
     return h+used.map(t=>tplCard(t,lastOf[t.id],uses[t.id])).join('')}
-  h+=`<button class="btn block gold" style="margin-bottom:12px" data-click="editTemplate()">${I('plus','sm')} ${L('Új sablon','New template')}</button>`;
+  h+=`<div class="row" style="margin-bottom:12px;flex-wrap:nowrap"><button class="btn gold" style="flex:1" data-click="editTemplate()">${I('plus','sm')} ${L('Új sablon','New template')}</button><button class="btn gold" style="flex:1" data-click="emomNew()">${I('timer','sm')} ${L('Új EMOM-sablon','New EMOM template')}</button></div>`;
   return h+(cats.length?`<div class="card setcard">${cats.map(c=>`<button class="setrow" data-click="openTplCat('${c.id}')"><span>${esc(c.label)}</span><span class="sv">${c.list.length}</span>${I('chevron-right','sm')}</button>`).join('')}</div>`:`<div class="card mut small">${S.templates.length?L('Minden sablon használatban van – az Edzéseim fülön találod őket.','All templates are in use – find them on the My workouts tab.'):L('Még nincs sablon.','No templates yet.')}</div>`)}
 function woShareBox(){openModal(`<h2>${L('Megosztás','Sharing')}</h2>
   <div class="stack">${S.templates.length?`<button class="btn block" data-click="woShareSend()">${I('share','sm')} ${L('Sablonok megosztása (legfeljebb 5)','Share templates (up to 5)')}</button>`:''}
@@ -1980,8 +1999,9 @@ function tplCats(){const {lastOf}=lastUse(),cats=[];
   if(arch.length)cats.push({id:'arch',label:'Korábbi edzéseim',list:arch});
   const plans=[...new Set(fresh.filter(t=>t.plan).map(t=>t.plan))].sort((a,b)=>a.localeCompare(b,'hu'));
   plans.forEach((p,i)=>cats.push({id:'p'+i,label:p,list:fresh.filter(t=>t.plan===p)}));
-  for(const k of TAG_ORDER){const l=fresh.filter(t=>!t.plan&&tplKey(t)===k);if(l.length)cats.push({id:k,label:TAGS[k][1],list:l})}
-  const o=fresh.filter(t=>!t.plan&&!tplKey(t));if(o.length)cats.push({id:'_',label:'Egyéb',list:o});
+  {const em=fresh.filter(t=>!t.plan&&t.kind==='emom');if(em.length)cats.push({id:'emom',label:L('EMOM-edzések','EMOM workouts'),list:em})}
+  for(const k of TAG_ORDER){const l=fresh.filter(t=>!t.plan&&t.kind!=='emom'&&tplKey(t)===k);if(l.length)cats.push({id:k,label:TAGS[k][1],list:l})}
+  const o=fresh.filter(t=>!t.plan&&t.kind!=='emom'&&!tplKey(t));if(o.length)cats.push({id:'_',label:'Egyéb',list:o});
   return cats}
 function openTplCat(id){tplCat=id;goFrom('tpls')}
 function vTpls(){const {lastOf,uses}=lastUse(),c=tplCats().find(x=>x.id===tplCat);
@@ -1999,7 +2019,7 @@ function workoutCard(w,actions=true,link=false){
   const mins=Math.max(1,Math.round((w.end-w.start)/60000)),nSets=w.exercises.reduce((a,e)=>a+e.sets.filter(x=>!x.wu).length,0);
   const wn=(S.templates.find(t=>t.id===w.tplId)?.notes||[]).filter(n=>n.wid===w.id);
   return `<div class="card" data-wid="${w.id}"${link?` data-click="go('workout')" role="button" tabindex="0" aria-label="${L('Edzés megnyitása','Open training')}" style="cursor:pointer"`:''}><div class="row" style="flex-wrap:nowrap"><h2 style="flex:1;margin:0;font-size:17px">${esc(w.name)}</h2><span class="mut small mono">${fmtDate(w.start)} · ${fmtTime(w.start)}</span></div>
-  <div class="sum"><span>${I('timer','sm')} ${mins} perc</span>·${wVolume(w)?`<span>${fmt(wVolume(w),0)} kg volumen</span>·`:''}${wCardioMin(w)?`<span>${fmt(wCardioMin(w),0)} perc kardió</span>·`:''}<span>${nSets} sorozat</span></div>
+  <div class="sum">${w.emom?`<span class="badge" style="padding:1px 8px">EMOM</span>`:''}<span>${I('timer','sm')} ${mins} perc</span>·${wVolume(w)?`<span>${fmt(wVolume(w),0)} kg volumen</span>·`:''}${wCardioMin(w)?`<span>${fmt(wCardioMin(w),0)} perc kardió</span>·`:''}<span>${nSets} sorozat</span></div>
   ${w.exercises.map(e=>`<div class="exl"><span>${esc(exName(e.exId))}</span><span>${e.sets.map(x=>(x.wu?'<span class="wutag">B</span>':x.st?`<span class="wutag ${x.st}">${SET_TAG[x.st]}</span>`:'')+setStr(x,isCardio(e.exId),exKind(e.exId))).join(', ')}</span></div>`).join('')}
   ${wn.map(n=>`<div class="note">${I('notebook-pen','sm')}<span>${esc(n.text)}</span></div>`).join('')}
   ${w.prs?.length?`<div>${w.prs.map(p=>`<span class="badge">${I('trophy','sm')} ${esc(exName(p.exId))} – ${prLbl(p)[0]}: ${fmt(p.val)}${prLbl(p)[1]}</span>`).join('')}</div>`:''}
@@ -2022,17 +2042,185 @@ function showWorkout(wid){const w=S.workouts.find(x=>x.id===wid);if(!w)return;cl
   setTimeout(()=>{const el=document.querySelector(`.card[data-wid="${wid}"]`);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}},60)}
 function toggleArchive(id){const t=S.templates.find(x=>x.id===id);if(!t)return;if(t.archived){delete t.archived;toast('Visszakerült az Edzéseim közé')}else{t.archived=true;toast('Áthelyezve a sablonok közé')}save();render()}
 
+/* ===== EMOM-edzés (every minute on the minute) =====
+   Egy állomás = egy perc, benne egy (forgó) vagy több gyakorlat (páros/komplex). Minden perc elején elvégzed az állomás
+   gyakorlatait, a perc maradéka pihenő. Egy kör = az összes állomás, utána opcionális pihenő (fél perces lépésekben).
+   A körök száma az össz időből adódik: R = ⌊(össz idő + pihenő) / (állomások × 60 + pihenő)⌋ (az utolsó kör után nincs pihenő).
+   Sablon: t.kind='emom', t.emom={total,rest}, item: {exId,sets:1,reps,st,w?}. Aktív: S.active.kind='emom', emom.state ready|run|done.
+   Az időzítés az eltelt időből számol (t0 = indítás), így háttérből visszatérve vagy újratöltés után is pontos. */
+const EM_TOTALS=[10,20,30,45,60],EM_PREP=3,EM_WIN=16*864e5,emMin=i=>L(`${i+1}. perc`,`Minute ${i+1}`);
+const emMu=id=>{const m=exById(id)?.mu;return m&&m!=='full'?m:null};
+const emMuName=m=>{const x=MUSCLES.find(y=>y[0]===m);return x?L(x[1],x[2]):m};
+const emNoW=id=>{const k=exKind(id);return isCardio(id)||k==='reps'||k==='time'||exEquip(id)==='bw'};
+/* Ismétlésidő-becslés (heurisztika, nem mérés): robbanékony lendítés ~2 mp, gyors testsúlyos ~1,2 mp, get-up ~20 mp, burpee ~4 mp, egyéb ~3 mp; egykezesnél mindkét oldal ×2; időalapúnál az „ismétlés” másodperc. Gyakorlatváltás +5 mp. */
+function emSecRep(id){const n=exName(id).toLowerCase();return/get-up/.test(n)?20:/burpee/.test(n)?4:/swing/.test(n)?2:/hegymászó|jack|terpeszugrás|magastérd/.test(n)?1.2:3}
+function emWork(list){return Math.round(list.reduce((t,x)=>t+(exKind(x.exId)==='time'?(+x.r||0):(+x.r||0)*emSecRep(x.exId)*(exHands(exById(x.exId))==='one'?2:1)),0)+Math.max(0,list.length-1)*5)}
+function emRounds(n,total,rest){const rs=Math.round(rest*60),L0=n*60+rs;return n?Math.floor((total*60+rs)/L0):0}
+function emWarn(sts){const out=[],n=sts.length;
+  sts.forEach((s,i)=>{if(!s.length)return;const w=emWork(s),left=60-w;
+    if(left<15)out.push(left<=0?L(`${i+1}. perc: a becsült munka kb. ${w} mp, nem fér bele a percbe – csökkentsd az ismétlést.`,`Minute ${i+1}: estimated work is about ${w} s, it doesn’t fit in the minute – lower the reps.`):L(`${i+1}. perc: a becsült munka kb. ${w} mp, csak kb. ${left} mp pihenő marad (15–20 mp alatt nehéz végigvinni).`,`Minute ${i+1}: estimated work is about ${w} s, leaving only about ${left} s of rest (under 15–20 s is hard to sustain).`));
+    const mus=s.map(x=>emMu(x.exId)).filter(Boolean),dup=mus.find((m,k)=>mus.indexOf(m)!==k);
+    if(dup)out.push(L(`${i+1}. perc: két gyakorlat is ugyanazt az izomcsoportot terheli (${emMuName(dup)}).`,`Minute ${i+1}: two exercises load the same muscle group (${emMuName(dup)}).`))});
+  const pairs=[];for(let i=0;i+1<n;i++)pairs.push([i,i+1]);if(n>2)pairs.push([n-1,0]);
+  for(const[i,j]of pairs){const a=new Set(sts[i].map(x=>emMu(x.exId)).filter(Boolean)),b=sts[j].map(x=>emMu(x.exId)).find(m=>a.has(m));
+    if(b)out.push(j?L(`${i+1}. és ${j+1}. perc egymás után ugyanazt terheli (${emMuName(b)}) – tegyél közéjük mást.`,`Minutes ${i+1} and ${j+1} load the same muscles back to back (${emMuName(b)}) – put something else between them.`):L(`Az utolsó perc után a kör elején újra ugyanaz jön (${emMuName(b)}).`,`After the last minute the next round starts on the same muscles (${emMuName(b)}).`))}
+  return out}
+function emSummary(n,total,rest){if(!n)return'';const R=emRounds(n,total,rest),rs=Math.round(rest*60),end=R*n*60+Math.max(0,R-1)*rs;
+  return `${n} ${L('állomás','stations')} · ${L('kör','round')}: ${n} ${L('perc','min')}${rs?` + ${fmtSec(rs)} ${L('pihenő','rest')}`:''} · <b>${R} ${L('kör','rounds')}</b> · ${dur(end*1000)}${R&&end<total*60?L(' (a maradék időre nem fér be újabb kör)',' (no room for another round in the rest)'):''}`}
+function emLastW(id){for(let i=S.workouts.length-1;i>=0;i--){const e=S.workouts[i].exercises.find(x=>x.exId===id);const s=e?.sets.filter(x=>x.w>0);if(s?.length)return s[s.length-1].w}return 0}
+function emDefR(id){const n=exName(id).toLowerCase();return exKind(id)==='time'?30:/get-up/.test(n)?1:/burpee/.test(n)?6:/swing/.test(n)?12:/hegymászó|jack|terpeszugrás/.test(n)?20:exEquip(id)==='bw'||exKind(id)==='reps'?10:8}
+function emDefW(id){if(emNoW(id))return 0;const eq=exEquip(id),l=eq==='kb'?kbList(exHands(exById(id))==='pair'?2:1):eq==='db'?dbList():[],lw=emLastW(id);
+  if(lw&&(!l.length||l.includes(lw)))return lw;return l[0]||lw||0}
+function emWList(id){const eq=exEquip(id);return eq==='kb'?kbList(exHands(exById(id))==='pair'?2:1):eq==='db'?dbList():[]}
+function emWHtml(id,w,act){if(emNoW(id))return'';const l=emWList(id);
+  if(l.length){const o=[...new Set([...(w?[+w]:[]),...l])].sort((a,b)=>a-b);return `<select data-change="${act}" style="width:92px" aria-label="${L('Súly','Weight')}"><option value="">– kg</option>${o.map(x=>`<option value="${x}"${x==w?' selected':''}>${hu(x,2)} kg</option>`).join('')}</select>`}
+  return `<input type="number" inputmode="decimal" min="0" step="0.5" value="${w||''}" placeholder="kg" style="width:70px;text-align:center" data-change="${act}" aria-label="${L('Súly','Weight')}">`}
+function emRepLbl(id){return exKind(id)==='time'?L('mp','s'):'×'}
+/* ---- Tervező (sablon és „Új edzés”) ---- */
+let emDraft=null;
+function emomNew(wiz){emDraft={id:null,name:L('EMOM-edzés','EMOM workout')+' – '+fmtDate(today()),total:20,rest:0,sts:[],wiz:!!wiz};renderEm()}
+function emomEdit(id){const t=S.templates.find(x=>x.id===id);if(!t)return;const n=t.items.reduce((m,it)=>Math.max(m,it.st||0),-1)+1,sts=Array.from({length:n},()=>[]);
+  t.items.forEach(it=>{if(exById(it.exId))sts[it.st||0].push({exId:it.exId,r:+it.reps||emDefR(it.exId),w:it.w||0})});
+  emDraft={id:t.id,name:t.name,total:t.emom?.total||20,rest:t.emom?.rest||0,sts:sts.filter(s=>s.length)};renderEm()}
+function emMode(){const s=emDraft.sts;if(!s.length)return'';return s.every(x=>x.length===1)?'rot':s.every(x=>x.length>1)?'pair':'mix'}
+function renderEm(){const d=emDraft,n=d.sts.length,md=emMode(),R=emRounds(n,d.total,d.rest),warn=emWarn(d.sts);
+  openModal(`<h2>${d.id?L('EMOM-sablon szerkesztése','Edit EMOM template'):L('EMOM-edzés','EMOM workout')}</h2>
+  <div class="hint" style="margin-top:-4px">${L('Minden perc elején elvégzed az adott perc gyakorlatait, a perc maradéka pihenő. Forgó: percenként egy gyakorlat, mindig más. Páros: egy percben több gyakorlat egymás után.','At the top of every minute you do that minute’s exercises; the rest of the minute is rest. Rotating: one exercise per minute, always a different one. Paired: several exercises back to back within a minute.')}</div>
+  <label>${L('Név','Name')}</label><input value="${esc(d.name)}" data-input="emSetName(this.value)">
+  <label>${L('Össz idő','Total time')}</label><div class="seg mftabs">${EM_TOTALS.map(m=>`<button class="${d.total===m?'on':''}" data-click="emSetTotal(${m})">${m} ${L('perc','min')}</button>`).join('')}</div>
+  <label>${L('Kör utáni pihenő','Rest after each round')}</label><div class="row" style="flex-wrap:nowrap"><button class="btn sm ico" data-click="emRest(-1)" aria-label="${L('Kevesebb','Less')}">${I('minus','sm')}</button><b class="mono" style="min-width:74px;text-align:center">${d.rest?fmtSec(Math.round(d.rest*60)):L('nincs','none')}</b><button class="btn sm ico" data-click="emRest(1)" aria-label="${L('Több','More')}">${I('plus','sm')}</button></div>
+  <label>${L('Felépítés','Structure')}</label><div class="seg mftabs"><button class="${md==='rot'?'on':''}" data-click="emSetMode('rot')">${L('Forgó','Rotating')}</button><button class="${md==='pair'?'on':''}" data-click="emSetMode('pair')">${L('Páros','Paired')}</button></div>
+  ${md==='mix'?`<div class="hint" style="margin:4px 0 0">${L('Vegyes: van egy- és többgyakorlatos perc is.','Mixed: some minutes have one exercise, some several.')}</div>`:''}
+  <div class="stack" style="margin-top:12px">${d.sts.map((s,i)=>`<div class="emst"><div class="row" style="flex-wrap:nowrap"><b style="flex:1">${emMin(i)}</b><span class="mut small" style="white-space:nowrap">~<span class="mono">${emWork(s)}</span> ${L('mp munka','s work')}</span><button class="btn sm ico" data-click="emMoveSt(${i},-1)" aria-label="${L('Fel','Up')}"${i?'':' disabled'}>${I('arrow-up','sm')}</button></div>
+    ${s.map((x,j)=>`<div class="row li" style="flex-wrap:nowrap"><span style="flex:1;min-width:0">${esc(exName(x.exId))}${exHands(exById(x.exId))==='one'?`<br><span class="mut small">${L('mindkét oldal a percen belül','both sides within the minute')}</span>`:''}</span><input type="number" min="1" max="300" value="${x.r}" style="width:56px;text-align:center" data-change="emSetR(${i},${j},this.value)" aria-label="${L('Ismétlés','Reps')}"><span class="mut small">${emRepLbl(x.exId)}</span>${emWHtml(x.exId,x.w,`emSetW(${i},${j},this.value)`)}<button class="btn sm ico d" data-click="emDelEx(${i},${j})" aria-label="${L('Törlés','Delete')}">${I('x','sm')}</button></div>`).join('')}
+    <button class="btn sm" style="margin-top:6px" data-click="emAddEx(${i})">${I('plus','sm')} ${L('Gyakorlat ebbe a percbe','Exercise in this minute')}</button></div>`).join('')||`<div class="mut small">${L('Még nincs állomás.','No stations yet.')}</div>`}</div>
+  <button class="btn block gold" style="margin-top:12px" data-click="emAddSt()">${I('plus','sm')} ${L('Új perc (állomás)','New minute (station)')}</button>
+  ${n?`<div class="mftot small" style="margin-top:12px">${emSummary(n,d.total,d.rest)}</div>`:''}
+  ${n&&!R?`<div class="note">${I('triangle-alert','sm')}<span>${L('Ennyi állomás nem fér bele az össz időbe – válassz hosszabb időt, vagy vegyél ki egy percet.','This many stations don’t fit in the total time – pick a longer time or remove a minute.')}</span></div>`:''}
+  ${warn.map(w=>`<div class="note">${I('triangle-alert','sm')}<span>${esc(w)}</span></div>`).join('')}
+  <div class="row" style="margin-top:16px">${d.id?`<button class="btn d" data-click="delTemplate('${d.id}')">${I('trash-2','sm')} ${L('Törlés','Delete')}</button>`:''}<span class="sp"></span><button class="btn" data-click="closeModal()">${L('Mégse','Cancel')}</button><button class="btn${d.wiz?'':' p'}" data-click="emSave()">${I('save','sm')} ${L('Mentés','Save')}</button>${d.wiz?`<button class="btn p" data-click="emSaveStart()">${I('flame','sm')} ${L('Indítás','Start')}</button>`:''}</div>`,true)}
+function emSetName(v){emDraft.name=v}
+function emSetTotal(m){emDraft.total=m;renderEm()}
+function emRest(dx){emDraft.rest=Math.min(5,Math.max(0,emDraft.rest+dx*.5));renderEm()}
+function emSetMode(m){const all=emDraft.sts.flat();if(!all.length)return;
+  if(m==='rot')emDraft.sts=all.map(x=>[x]);else{const s=[];for(let i=0;i<all.length;i+=2)s.push(all.slice(i,i+2));emDraft.sts=s}renderEm()}
+function emNewItem(id){return{exId:id,r:emDefR(id),w:emDefW(id)}}
+function emAddSt(){pickExercise(id=>{emDraft.sts.push([emNewItem(id)]);renderEm()},renderEm)}
+function emAddEx(i){pickExercise(id=>{emDraft.sts[i].push(emNewItem(id));renderEm()},renderEm)}
+function emDelEx(i,j){emDraft.sts[i].splice(j,1);if(!emDraft.sts[i].length)emDraft.sts.splice(i,1);renderEm()}
+function emMoveSt(i,dx){const s=emDraft.sts,j=i+dx;if(j<0||j>=s.length)return;[s[i],s[j]]=[s[j],s[i]];renderEm()}
+function emSetR(i,j,v){emDraft.sts[i][j].r=Math.max(1,Math.min(300,Math.round(+v)||1));renderEm()}
+function emSetW(i,j,v){emDraft.sts[i][j].w=Math.max(0,Math.min(500,+String(v).replace(',','.')||0));renderEm()}
+function emSaveCore(){const d=emDraft;if(!d.sts.length){toast(L('Adj hozzá legalább egy gyakorlatot','Add at least one exercise'));return null}
+  if(!emRounds(d.sts.length,d.total,d.rest)){toast(L('Az állomások nem férnek bele az össz időbe','The stations don’t fit in the total time'));return null}
+  const items=d.sts.flatMap((s,i)=>s.map(x=>({exId:x.exId,sets:1,reps:String(x.r),st:i,...(x.w&&!emNoW(x.exId)?{w:x.w}:{})})));
+  const name=(d.name||'').trim()||L('EMOM-edzés','EMOM workout');let t=d.id&&S.templates.find(x=>x.id===d.id);
+  if(t)Object.assign(t,{name,kind:'emom',emom:{total:d.total,rest:d.rest},items});else{t={id:uid(),name,kind:'emom',emom:{total:d.total,rest:d.rest},items};S.templates.push(t)}
+  save();return t}
+function emSave(){const t=emSaveCore();if(!t)return;closeModal();render();toast(L('EMOM-sablon mentve','EMOM template saved'))}
+function emSaveStart(){const t=emSaveCore();if(!t)return;closeModal();startWorkout(t)}
+/* ---- Progresszió: 2 a 2-ből (16 napon belül) → +1 ismétlés, amíg a percben marad ≥15 mp pihenő; utána nehezebb harang/súly kevesebb ismétléssel, testsúlynál nehezebb változat. Egy nem végigvitt alkalom után csökkentés. ---- */
+function emSug(tid,x,others){const hist=S.workouts.filter(w=>w.tplId===tid&&w.emom).sort((a,b)=>b.start-a.start).slice(0,2).map(w=>({w,e:w.exercises.find(e=>e.exId===x.exId&&(e.st??0)===x.st)}));
+  const cur={r:+x.reps||0,w:+x.tw||0},same=h=>h.e?.t&&h.e.t.r===cur.r&&(h.e.t.w||0)===cur.w,ok=h=>same(h)&&h.e.sets.length>=(h.w.emom.R||1)&&h.e.sets.every(s=>s.r>=cur.r);
+  const h0=hist[0],h1=hist[1];if(!h0)return null;
+  if(same(h0)&&!ok(h0)){const skip=h0.e.sets.length<(h0.w.emom.R||1),minR=Math.min(...h0.e.sets.map(s=>s.r)),r=Math.max(1,skip?cur.r-2:Math.min(cur.r-1,minR));
+    return{r,w:cur.w,why:L(`Legutóbb nem ment végig minden kör (${skip?'volt kihagyott perc':'kevesebb ismétlés is volt'}), ezért ${r} ismétlés.`,`Last time not every round went through (${skip?'a minute was skipped':'some rounds had fewer reps'}), so ${r} reps.`)}}
+  if(!ok(h0))return null;
+  if(!h1||!ok(h1)||h0.w.start-h1.w.start>EM_WIN)return{r:cur.r,w:cur.w,why:L('Legutóbb végig ment. Még egy sikeres alkalom kell 16 napon belül az emeléshez.','Went through last time. One more successful session within 16 days and it goes up.')};
+  const work=r=>emWork([...others,{exId:x.exId,r}]);
+  if(work(cur.r+1)<=45)return{r:cur.r+1,w:cur.w,why:L('Kétszer egymás után végig ment (16 napon belül): +1 ismétlés.','Went through twice in a row (within 16 days): +1 rep.')};
+  const eq=exEquip(x.exId),nx=emNoW(x.exId)?null:eq==='kb'?kbNext(cur.w,exHands(exById(x.exId))==='pair'?2:1):eq==='db'?dbUp(cur.w):null;
+  if(nx&&cur.w){const r=Math.max(3,Math.round(cur.r*.7));return{r,w:nx,why:L(`Több ismétlés már nem fér a percbe: nehezebb súly (${hu(nx,2)} kg) ${r} ismétléssel.`,`No room for more reps in the minute: heavier weight (${hu(nx,2)} kg) with ${r} reps.`)}}
+  return{r:cur.r,w:cur.w,why:L('Több ismétlés már nem fér a percbe: válts nehezebb változatra (pl. lassabb tempó, egylábas vagy emelt lábas forma).','No room for more reps in the minute: switch to a harder variation (e.g. slower tempo, single-leg or feet-elevated).')}}
+/* ---- Indítás és futtatás ---- */
+function emomStart(t,autoName){const n=t.items.reduce((m,it)=>Math.max(m,it.st||0),-1)+1,R=emRounds(n,t.emom.total,t.emom.rest);
+  const ex=t.items.filter(it=>exById(it.exId)).map(it=>({exId:it.exId,st:it.st||0,reps:String(+it.reps||emDefR(it.exId)),tw:emNoW(it.exId)?0:(it.w||emDefW(it.exId))}));
+  ex.forEach(x=>{const g=emSug(t.id,x,ex.filter(y=>y!==x&&y.st===x.st).map(y=>({exId:y.exId,r:+y.reps})));if(g){x.reps=String(g.r);x.tw=g.w;x.why=g.why}});
+  ex.forEach(x=>x.sets=Array.from({length:R},()=>({w:x.tw||'',r:+x.reps,done:false})));
+  S.active={id:uid(),name:T(t.name)||autoName,start:Date.now(),tplId:t.id,kind:'emom',emom:{total:t.emom.total,rest:t.emom.rest,state:'ready',seg:0},exercises:ex};
+  rest=null;save();go('workout')}
+const emOn=()=>S.active?.kind==='emom'&&S.active.emom.state==='run'&&!S.active.emom.pausedAt;
+function emN(a){return a.exercises.reduce((m,e)=>Math.max(m,e.st),-1)+1}
+function emPlan(a){const n=emN(a),rs=Math.round(a.emom.rest*60),L0=n*60+rs,R=a.exercises[0]?.sets.length||0;return{n,rs,L:L0,R,end:R*n*60+Math.max(0,R-1)*rs}}
+function emPos(a,now=Date.now()){const p=emPlan(a),e=a.emom,t=((e.pausedAt||now)-e.t0)/1000-EM_PREP;
+  if(t<0)return{ph:'prep',left:-t,seg:0,r:0,s:0,p,t};if(t>=p.end)return{ph:'done',left:0,seg:p.R*p.n,r:p.R,s:0,p,t};
+  const r=Math.floor(t/p.L),u=t-r*p.L;if(u<p.n*60){const s=Math.floor(u/60);return{ph:'work',r,s,left:60-(u-s*60),seg:r*p.n+s,p,t}}
+  return{ph:'rest',r,s:p.n-1,left:p.L-u,seg:(r+1)*p.n,p,t}}
+/* Hangjelzések az időtengelyen (másodperc a t0-tól): 3-2-1 felkészülés + indítás; minden perc vége előtt 5 tik; percváltáskor „rajt”; kör utáni pihenő elején mélyebb hang, a végén 3 tik; a legvégén a pihenő-csengő. */
+function emEvents(a){const p=emPlan(a),ev=[[0,'tick'],[1,'tick'],[2,'tick'],[EM_PREP,'go']];
+  for(let r=0;r<p.R;r++)for(let s=0;s<p.n;s++){const S0=EM_PREP+r*p.L+s*60,E=S0+60,last=r===p.R-1&&s===p.n-1;
+    for(let k=5;k>=1;k--)ev.push([E-k,'tick']);
+    if(last)ev.push([E,'end']);else if(s===p.n-1&&p.rs){ev.push([E,'rest']);for(let k=3;k>=1;k--)ev.push([E+p.rs-k,'tick']);ev.push([E+p.rs,'go'])}else ev.push([E,'go'])}
+  return ev}
+let EM_T=null,EM_SCHED=new Set(),EM_OSC=[],EM_KEY='',EM_EV=null;
+function emBeep(kind,at){if(kind==='end'){setTimeout(()=>chime(),Math.max(0,(at-Date.now())));return}
+  const v=VOL[S.settings.sound??3];if(!v)return;const ac=audioCtx();if(!ac)return;if(ac.state!=='running')ac.resume().catch(()=>{});
+  const t0=ac.currentTime+Math.max(0,(at-Date.now())/1000)+.01,out=ac.createGain();out.gain.value=v;out.connect(ac.destination);
+  const tone=(f,dt,len,amp,type='sine')=>{const o=ac.createOscillator(),g=ac.createGain(),t=t0+dt;o.type=type;o.frequency.value=f;o.connect(g);g.connect(out);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(amp,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.start(t);o.stop(t+len+.02);EM_OSC.push(o)};
+  if(kind==='tick'){tone(1050,0,.07,.5);tone(2100,0,.03,.12,'triangle')}
+  else if(kind==='go'){tone(1320,0,.12,.6);tone(1760,.11,.28,.6);tone(3520,.11,.08,.08,'triangle')}
+  else{tone(880,0,.16,.55);tone(587.33,.15,.4,.55)}
+  if(EM_OSC.length>60)EM_OSC=EM_OSC.slice(-40)}
+function emCancel(){for(const o of EM_OSC)try{o.stop()}catch(e){}EM_OSC=[];EM_SCHED.clear();EM_EV=null}
+function emRun(){if(!EM_T)EM_T=setInterval(emLoop,250);keepAlive(true);emLoop()}
+function emStop(){if(EM_T){clearInterval(EM_T);EM_T=null}emCancel();EM_KEY='';if(!rest)keepAlive(false)}
+function emLoop(){const a=S.active;if(!emOn()){emStop();return}
+  const now=Date.now(),pos=emPos(a,now),e=a.emom;
+  if(!EM_EV)EM_EV=emEvents(a);
+  EM_EV.forEach(([dt,k],i)=>{const at=e.t0+dt*1000;if(at>=now-150&&at<=now+2500&&!EM_SCHED.has(i)){EM_SCHED.add(i);emBeep(k,at);if(k!=='tick')setTimeout(()=>{try{navigator.vibrate&&navigator.vibrate(k==='end'?REST_VIB:120)}catch(_){}},Math.max(0,at-now))}});
+  if(pos.seg>e.seg){const n=pos.p.n;for(let k=e.seg;k<pos.seg;k++){const r=Math.floor(k/n),s=k%n;for(const x of a.exercises)if(x.st===s&&x.sets[r]&&!x.sets[r].ed)x.sets[r].done=true}e.seg=pos.seg;save()}
+  if(pos.ph==='done'){e.state='done';delete e.pausedAt;save();emStop();restNotifEm();if(tab==='workout')render();return}
+  const key=pos.ph+pos.seg;if(key!==EM_KEY){EM_KEY=key;if(tab==='workout'&&EM_KEY)render();return}
+  emPaint(pos)}
+function restNotifEm(){try{if(document.visibilityState==='hidden'&&S.settings.restNotify&&'Notification'in window&&Notification.permission==='granted')navigator.serviceWorker?.ready.then(r=>r.showNotification('Olupan',{body:L('Az EMOM-edzés véget ért','Your EMOM workout is done'),tag:'olupan-rest',renotify:true})).catch(()=>{})}catch(e){}}
+function emPaint(pos){const a=$('#emT');if(!a)return;const left=Math.ceil(pos.left-1e-6);a.textContent=pos.ph==='prep'?String(Math.max(1,left)):dur(left*1000);
+  const b=$('#emBar');if(b){const tot=pos.ph==='work'?60:pos.ph==='rest'?pos.p.rs:EM_PREP;b.style.transform=`scaleX(${Math.min(1,Math.max(0,pos.left/tot)).toFixed(4)})`}
+  const c=$('#emLeft');if(c)c.textContent=dur(Math.max(0,pos.p.end-Math.max(0,pos.t))*1000)}
+function emGo(){const a=S.active;if(a?.kind!=='emom')return;a.emom.state='run';a.emom.t0=Date.now();a.emom.seg=0;delete a.emom.pausedAt;a.start=Date.now();EM_EV=null;save();unlockAudio();emRun();render()}
+function emPause(){const e=S.active.emom;if(e.pausedAt){e.t0+=Date.now()-e.pausedAt;delete e.pausedAt;EM_EV=null;save();emRun()}else{e.pausedAt=Date.now();save();emStop()}render()}
+function emSetT(i,f,v){const x=S.active.exercises[i];if(f==='r'){x.reps=String(Math.max(1,Math.min(300,Math.round(+v)||1)))}else x.tw=Math.max(0,+String(v).replace(',','.')||0);
+  x.sets.forEach(s=>{if(!s.ed){s.r=+x.reps;s.w=x.tw||''}});save();render()}
+function emEdit(i,j){const x=S.active.exercises[i],s=x.sets[j];
+  openModal(`<h2>${esc(exName(x.exId))} · ${L(`${j+1}. kör`,`round ${j+1}`)}</h2><label>${exKind(x.exId)==='time'?L('Másodperc','Seconds'):L('Ismétlés','Reps')}</label><input id="emR" type="number" min="0" max="300" inputmode="numeric" value="${s.done||s.ed?s.r:x.reps}">
+  ${emNoW(x.exId)?'':`<label>${L('Súly (kg)','Weight (kg)')}</label><input id="emW" type="number" min="0" step="0.5" inputmode="decimal" value="${s.w||x.tw||''}">`}
+  <div class="hint">${L('A perc végén a program sikeresnek veszi a percet. Ha kevesebb lett, írd be; ha kimaradt, jelöld kihagyottnak.','At the end of each minute the app counts it as done. If you did fewer, enter it; if you skipped it, mark it skipped.')}</div>
+  <div class="row" style="margin-top:12px"><button class="btn d" data-click="emEditSave(${i},${j},1)">${L('Kihagytam','Skipped')}</button><span class="sp"></span><button class="btn" data-click="closeModal()">${L('Mégse','Cancel')}</button><button class="btn p" data-click="emEditSave(${i},${j},0)">${L('Mentés','Save')}</button></div>`)}
+function emEditSave(i,j,skip){const s=S.active.exercises[i].sets[j],r=Math.max(0,Math.min(300,Math.round(+$('#emR').value)||0)),w=$('#emW')?+String($('#emW').value).replace(',','.')||0:0;
+  s.ed=true;if(skip||!r){s.done=false;s.sk=true}else{s.r=r;if($('#emW'))s.w=w||'';s.done=true;delete s.sk}save();closeModal();render()}
+function emStHtml(a,s,big){return a.exercises.map((x,i)=>[x,i]).filter(([x])=>x.st===s).map(([x])=>`<div class="emex${big?' big':''}"><span>${esc(exName(x.exId))}</span><b class="mono">${x.reps}${exKind(x.exId)==='time'?' '+L('mp','s'):'×'}${x.tw?` · ${hu(x.tw,2)} kg`:''}</b></div>`).join('')}
+function vEmom(){const a=S.active,e=a.emom,p=emPlan(a),now=Date.now();
+  let h=`<div class="card"><input value="${esc(T(a.name))}" data-input="setWName(this.value)" style="font:600 17px var(--display)" aria-label="${L('Edzés neve','Workout name')}">
+  <div class="mut small" style="margin-top:8px"><span class="badge" style="padding:2px 9px;margin-right:6px">EMOM</span>${emSummary(p.n,e.total,e.rest)}</div></div>`;
+  if(e.state==='ready'){const sts=Array.from({length:p.n},(_,s)=>a.exercises.map((x,i)=>[x,i]).filter(([x])=>x.st===s)),warn=emWarn(sts.map(l=>l.map(([x])=>({exId:x.exId,r:+x.reps}))));
+    h+=sts.map((l,s)=>`<div class="card"><div class="row" style="flex-wrap:nowrap"><h2 style="flex:1;margin:0;font-size:16px">${emMin(s)}</h2><span class="mut small" style="white-space:nowrap">~<span class="mono">${emWork(l.map(([x])=>({exId:x.exId,r:+x.reps})))}</span> ${L('mp munka','s work')}</span></div>
+      ${l.map(([x,i])=>`<div class="row li" style="flex-wrap:nowrap"><span style="flex:1;min-width:0">${esc(exName(x.exId))}${x.why?`<br><span class="small" style="color:var(--kj-blue-line)">${I('trending-up','sm')} ${esc(x.why)}</span>`:''}</span><input type="number" min="1" max="300" value="${x.reps}" style="width:56px;text-align:center" data-change="emSetT(${i},'r',this.value)" aria-label="${L('Ismétlés','Reps')}"><span class="mut small">${emRepLbl(x.exId)}</span>${emWHtml(x.exId,x.tw,`emSetT(${i},'w',this.value)`)}</div>`).join('')}</div>`).join('');
+    h+=warn.map(w=>`<div class="note">${I('triangle-alert','sm')}<span>${esc(w)}</span></div>`).join('');
+    h+=`<button class="btn p block" style="margin:12px 0" data-click="emGo()">${I('play','sm')} ${L('Indítás (3 mp felkészülés)','Start (3 s to get ready)')}</button><div class="hint">${L('A perc végén a program automatikusan kipipálja a percet; ha kevesebb lett vagy kihagytad, koppints a kör jelére és javítsd. Háttérben is fut, a hangjelzésekhez legyen bekapcsolva a hang.','At the end of each minute the app ticks it off automatically; if you did fewer or skipped it, tap that round and correct it. It keeps running in the background; keep the sound on for the beeps.')}</div>`;
+    return h}
+  if(e.state==='run'){const pos=emPos(a,now),pp=!!e.pausedAt,nextS=pos.ph==='work'?(pos.s+1<p.n?pos.s+1:0):0,lastMin=pos.r===p.R-1&&pos.s===p.n-1,restNext=pos.ph==='work'&&pos.s===p.n-1&&p.rs&&!lastMin;
+    const lbl=pos.ph==='prep'?L('Felkészülés','Get ready'):pos.ph==='rest'?L('Kör utáni pihenő','Rest after the round'):L(`${pos.r+1}/${p.R}. kör · ${pos.s+1}. perc`,`Round ${pos.r+1}/${p.R} · minute ${pos.s+1}`);
+    h+=`<div class="card emclock${pos.ph==='rest'?' rest':''}"><div class="mut small" id="emPh">${lbl}${pp?' · '+L('szünetel','paused'):''}</div><div class="emT mono" id="emT">${pos.ph==='prep'?Math.max(1,Math.ceil(pos.left)):dur(Math.ceil(pos.left)*1000)}</div><div class="embar"><i id="emBar"></i></div>
+      <div class="emnow">${pos.ph==='rest'||pos.ph==='prep'?`<div class="mut small">${L('Következik','Up next')}: ${emMin(0)}</div>`+emStHtml(a,0,false):emStHtml(a,pos.s,true)}</div>
+      ${pos.ph==='work'?`<div class="mut small" style="margin-top:8px">${lastMin?L('Ez az utolsó perc.','This is the last minute.'):restNext?L(`Utána: ${fmtSec(p.rs)} pihenő`,`Then: ${fmtSec(p.rs)} rest`):`${L('Utána','Then')}: ${a.exercises.filter(x=>x.st===nextS).map(x=>esc(exName(x.exId))).join(' + ')}`}</div>`:''}
+      <div class="row" style="margin-top:12px"><span class="mut small">${L('Hátra','Left')}: <b class="mono" id="emLeft" style="color:var(--kj-text)">${dur(Math.max(0,p.end-Math.max(0,pos.t))*1000)}</b></span><span class="sp"></span><button class="btn sm${pp?' p':''}" data-click="emPause()">${I(pp?'play':'pause','sm')} ${pp?L('Folytatás','Resume'):L('Szünet','Pause')}</button></div></div>`}
+  if(e.state==='done')h+=`<div class="card"><h2 style="margin:0 0 6px">${I('check','sm')} ${L('Kész!','Done!')}</h2><div class="mut small">${L('Nézd át a köröket, javíts, ahol kevesebb lett, aztán mentsd.','Check the rounds, correct any that came up short, then save.')}</div><button class="btn p block" style="margin-top:12px" data-click="finishWorkout()">${I('save','sm')} ${L('Befejezés és mentés','Finish and save')}</button></div>`;
+  const pos=e.state==='run'?emPos(a,now):null;
+  h+=`<div class="card"><h2 style="margin:0 0 8px;font-size:16px">${L('Körök','Rounds')}</h2>${a.exercises.map((x,i)=>`<div class="emrow"><div class="small">${x.st+1}. · ${esc(exName(x.exId))}</div><div class="emchips">${x.sets.map((s,j)=>{const cur=pos&&pos.ph==='work'&&pos.r===j&&pos.s===x.st,fut=!s.done&&!s.sk&&!cur&&(e.state!=='done')&&(j*p.n+x.st>=(e.seg||0));
+    return `<button class="emchip${s.done?' ok':''}${s.sk?' sk':''}${cur?' cur':''}${fut?' fut':''}" data-click="emEdit(${i},${j})" aria-label="${L(`${j+1}. kör`,`Round ${j+1}`)}">${s.sk?'–':s.done?(s.r!==+x.reps||s.ed?s.r:I('check','sm')):j+1}</button>`}).join('')}</div></div>`).join('')}</div>`;
+  return h}
 /* ===== Aktív edzés ===== */
 async function startWorkout(t){decoHide();
   if(typeof t==='string')t=S.templates.find(x=>x.id===t);
   if(S.active&&!await ask('Már fut egy edzés. Elveted, és újat indítasz? A rögzített sorozatai elvesznek.',{title:'Futó edzés',ok:'Elvetés és új',danger:true}))return;
   const now=new Date(),autoName=`${L('Edzés','Workout')} – ${now.getFullYear()}.${z2(now.getMonth()+1)}.${z2(now.getDate())}. ${z2(now.getHours())}:${z2(now.getMinutes())}`;
+  emStop();if(t?.kind==='emom')return emomStart(t,autoName);
   S.active={id:uid(),name:(t?T(t.name):'')||autoName,start:Date.now(),tplId:t?.id||null,
     exercises:(t?.items||[]).filter(it=>exById(it.exId)).map(it=>{const x={exId:it.exId,sets:Array.from({length:it.sets||3},()=>({w:'',r:'',done:false}))};if(it.ss)x.ss=true;if(it.reps)x.reps=it.reps;return x})};
   rest=null;save();go('workout');
 }
 function vActive(){
-  const a=S.active;
+  const a=S.active;if(a.kind==='emom')return vEmom();
   let h=`<div class="card"><input value="${esc(T(a.name))}" data-input="setWName(this.value)" style="font:600 17px var(--display)" aria-label="Edzés neve">
   <div class="row" style="margin-top:10px"><span class="mut">${I('timer','sm')} <b id="elapsed" class="mono" style="color:var(--kj-text)">0:00</b></span><span class="mut small" id="wakeInd" hidden title="A képernyő nem kapcsol ki edzés közben">${I('smartphone','sm')} ébren</span><span class="sp"></span><span class="mut small mono" id="avol"></span></div></div>`;
   {const tn=tplNotes(a.tplId),own=a.notes||[];
@@ -2114,20 +2302,25 @@ function swapEx(i){const ex=S.active&&S.active.exercises[i];if(!ex)return;const 
     save();render()},null,old)}
 function addExToActive(id){S.active.exercises.push({exId:id,sets:Array.from({length:3},()=>({w:'',r:'',done:false}))});save();render();setTimeout(()=>scrollTo(0,document.body.scrollHeight),30)}
 function updAvol(){const el=$('#avol');if(!el||!S.active)return;let v=0,n=0;for(const e of S.active.exercises){const tk=exKind(e.exId)==='time'||isCardio(e.exId);for(const s of e.sets)if(s.done&&!s.wu){if(!tk)v+=(+s.w||0)*(+s.r||0);n++}}el.textContent=`${n} sorozat · ${fmt(v,0)} kg`}
-async function discardWorkout(){if(!armedOk()&&!await ask('Biztosan elveted az edzést? A rögzített sorozatok elvesznek.',{title:'Edzés elvetése',ok:'Elvetés',danger:true}))return;
+async function discardWorkout(){emStop();if(!armedOk()&&!await ask('Biztosan elveted az edzést? A rögzített sorozatok elvesznek.',{title:'Edzés elvetése',ok:'Elvetés',danger:true}))return;
   {const a=S.active,tt=a.tplId&&S.templates.find(x=>x.id===a.tplId);if(tt&&a.notes?.length)tt.notes=(tt.notes||[]).concat(a.notes.map(n=>({id:n.id,ts:n.ts,text:n.text,wid:null})))} // a jegyzetek elvetéskor is megmaradnak a sablonnál
   S.active=null;rest=null;save();go('home')}
 async function finishWorkout(){
   const a=S.active;
-  const exs=a.exercises.map(e=>({exId:e.exId,...(e.ss?{ss:true}:{}),sets:e.sets.filter(s=>s.done).map(s=>{const x={w:+s.w||0,r:+s.r||0};if(s.wu)x.wu=true;else if(s.st)x.st=s.st;return x})})).filter(e=>e.sets.length);
-  if(!exs.length){if(await ask('Nincs teljesített (pipált) sorozat. Elveted az edzést?',{title:'Üres edzés',ok:'Elvetés',danger:true})){S.active=null;rest=null;save();go('home')}return}
-  const open=a.exercises.reduce((n,e)=>n+e.sets.filter(s=>!s.done).length,0);
+  const em=a.kind==='emom';if(em&&a.emom.state!=='done'&&!await ask(L('Az EMOM-edzés még nem ért véget. A hátralévő percek nem kerülnek mentésre. Befejezed?','The EMOM workout isn’t over yet. The remaining minutes won’t be saved. Finish now?'),{title:L('Befejezés','Finish'),ok:L('Befejezés','Finish')}))return;
+  const exs=a.exercises.map(e=>({exId:e.exId,...(e.ss?{ss:true}:{}),...(em?{st:e.st,t:{r:+e.reps||0,w:+e.tw||0}}:{}),sets:e.sets.filter(s=>s.done).map(s=>{const x={w:+s.w||0,r:+s.r||0};if(s.wu)x.wu=true;else if(s.st)x.st=s.st;return x})})).filter(e=>e.sets.length);
+  if(!exs.length){if(await ask('Nincs teljesített (pipált) sorozat. Elveted az edzést?',{title:'Üres edzés',ok:'Elvetés',danger:true})){emStop();S.active=null;rest=null;save();go('home')}return}
+  const open=em?0:a.exercises.reduce((n,e)=>n+e.sets.filter(s=>!s.done).length,0);
   if(open&&!await ask(`${open} nem pipált sorozat van – ezek nem kerülnek mentésre. Befejezed az edzést?`,{title:'Befejezés',ok:'Befejezés'}))return;
   const cMin=exs.reduce((t,e)=>isCardio(e.exId)?t+e.sets.reduce((u,x)=>u+x.r,0):t,0); // utólag rögzített kardiónál az időtartam legalább a kardió ideje
   const w={id:a.id,name:(a.name||'').trim()||'Edzés',start:a.start,end:Math.max(Date.now(),a.start+cMin*60000),tplId:a.tplId,exercises:exs};
+  if(em){w.emom={total:a.emom.total,rest:a.emom.rest,R:a.exercises[0]?.sets.length||1};emStop()}
   w.prs=detectPRs(w);
   let created=false;
-  if(!w.tplId||!S.templates.some(x=>x.id===w.tplId)){ // üres (vagy törölt sablonból indított) edzés: mentés az Edzéseim közé
+  if(em){const tt=S.templates.find(x=>x.id===w.tplId);const items=a.exercises.map(e=>({exId:e.exId,sets:1,reps:String(e.reps),st:e.st,...(+e.tw?{w:+e.tw}:{})}));
+    if(!tt){const nt={id:uid(),name:w.name,kind:'emom',emom:{total:a.emom.total,rest:a.emom.rest},items};S.templates.push(nt);w.tplId=nt.id;created=true}
+    else if(tt.kind==='emom')tt.items=items}
+  else if(!w.tplId||!S.templates.some(x=>x.id===w.tplId)){ // üres (vagy törölt sablonból indított) edzés: mentés az Edzéseim közé
     const nt={id:uid(),name:w.name,items:w.exercises.map(e=>({exId:e.exId,sets:e.sets.length,...(e.ss?{ss:true}:{})}))};S.templates.push(nt);w.tplId=nt.id;created=true}
   {const tt=S.templates.find(x=>x.id===w.tplId);if(tt){if(a.notes?.length)tt.notes=(tt.notes||[]).concat(a.notes.map(n=>({id:n.id,ts:n.ts,text:n.text,wid:w.id})));delete tt.archived}}
   const sw=(a.swaps||[]).filter(x=>x.from!==x.to&&w.exercises.some(e=>e.exId===x.to));
@@ -2184,13 +2377,13 @@ let acStale=false;
    (‑80 dB-es, 40 Hz-es) hangot futtatunk, így az időzítő háttérben is lejár. A pihenő végén leáll. */
 let KA=null;
 function keepAlive(on){
-  if(!on||!S.settings.restNotify){if(KA){try{KA.stop()}catch(e){}KA=null}return}
+  if(!on||!(S.settings.restNotify||emOn())){if(KA){try{KA.stop()}catch(e){}KA=null}return}
   if(KA)return;const ac=audioCtx();if(!ac)return;if(ac.state!=='running')ac.resume().catch(()=>{});
   try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=40;g.gain.value=.0001;o.connect(g);g.connect(ac.destination);o.start();KA=o}catch(e){KA=null}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&AC)acStale=true});
 function unlockAudio(){let ac=audioCtx();if(!ac)return;
   if(acStale||ac.state==='interrupted'||ac.state==='closed'){acStale=false;KA=null;try{ac.close()}catch(e){}AC=null;ac=audioCtx();if(!ac)return}
-  if(rest&&!KA)keepAlive(true);
+  if((rest||emOn())&&!KA)keepAlive(true);
   if(ac.state==='running')return;
   ac.resume().catch(()=>{try{AC.close()}catch(e){}AC=null});try{const b=ac.createBuffer(1,1,22050),src=ac.createBufferSource();src.buffer=b;src.connect(ac.destination);src.start(0)}catch(e){}}
 ['pointerdown','touchend','keydown'].forEach(t=>document.addEventListener(t,unlockAudio,{passive:true,capture:true}));
@@ -2289,7 +2482,7 @@ function setStepGoal(v){S.settings.stepGoal=Math.max(0,Math.min(100000,parseInt(
 function setWake(v){S.settings.wakeLock=v;save();render()}
 function setSound(v){S.settings.sound=v;save();render();if(v)chime(v)}
 function testSound(){unlockAudio();chime()}
-function tick(){if(!rest&&KA)keepAlive(false);
+function tick(){if(!rest&&KA&&!emOn())keepAlive(false);if(emOn()&&!EM_T)emRun();
   if(S.active){const t=dur(Date.now()-S.active.start);const a=$('#elapsed'),b=$('#elapsed2');if(a)a.textContent=t;if(b)b.textContent=t}
   const rb=$('#rest');document.body.classList.toggle('resting',!!rest);
   if(rest){const left=Math.ceil((rest.end-Date.now())/1000);
@@ -2342,7 +2535,7 @@ async function createExercise(def=''){
 async function newExercise(){const e=await createExercise($('#exq')?.value||'');if(e)chooseEx(e.id)}
 
 /* ===== Sablonszerkesztő ===== */
-function editTemplate(id){const t=id&&S.templates.find(x=>x.id===id);tplDraft=t?JSON.parse(JSON.stringify(t)):{id:null,name:'',items:[]};renderTpl()}
+function editTemplate(id){const t=id&&S.templates.find(x=>x.id===id);if(t?.kind==='emom')return emomEdit(id);tplDraft=t?JSON.parse(JSON.stringify(t)):{id:null,name:'',items:[]};renderTpl()}
 function renderTpl(){
   const t=tplDraft;
   openModal(`<h2>${t.id?'Sablon szerkesztése':t.wiz?L('Új edzés','New workout'):t.planDay?L('Új edzés tervezése','Plan a new workout'):'Új sablon'}</h2>${t.planDay?`<div class="hint" style="margin-top:-4px">${t.planDay===today()?L('Mentés után sablonként elmentődik, és a mai napra kerül.','On save it’s stored as a template and set for today.'):L(`Mentés után sablonként elmentődik, és erre a napra kerül: ${esc(fmtDate(t.planDay))}.`,`On save it’s stored as a template and set for ${esc(fmtDate(t.planDay))}.`)}</div>`:''}<label>Név</label><input value="${esc(T(t.name))}" data-input="setTplName(this.value)" placeholder="pl. Push nap">
