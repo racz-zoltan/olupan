@@ -838,7 +838,7 @@ function mfOcrApply(txt,from){const v=labelParse(txt),got=['kcal','p','c','f','f
   if(v.kcal==null)mf.per.kcal=String(Math.round(euKcal({p:v.p||0,c:v.c||0,f:v.f||0,fib:v.fib||0})));
   const ex=[v.sug!=null&&L(`cukor ${fmt1(v.sug)} g`,`sugar ${fmt1(v.sug)} g`),v.sat!=null&&L(`telített zsír ${fmt1(v.sat)} g`,`saturated fat ${fmt1(v.sat)} g`),v.salt!=null&&L(`só ${fmt1(v.salt)} g`,`salt ${fmt1(v.salt)} g`)].filter(Boolean);
   const off=v.kcal!=null&&v.err>0.12;
-  mf.ocr={msg:`${from} ${L('kitöltöttem az értékeket','I filled in the values')}${ex.length?` (${L('a címkén még','also on the label')}: ${ex.join(', ')} – ${L('ezeket az app nem tárolja','the app doesn’t store these')})`:''}. ${off?L('Az energia és a makrók nem egészen egyeznek – nézd át a címkével!','Energy and macros don’t quite match – check against the label!'):L('Mentés előtt vesd össze a címkével.','Check against the label before saving.')}`,bad:off};
+  mf.ocr={msg:`${from} ${L('kitöltöttem az értékeket','I filled in the values')}${ex.length?` (${L('a címkén még','also on the label')}: ${ex.join(', ')} – ${L('ezeket az app nem tárolja','the app doesn’t store these')})`:''}. ${off?L('Az energia és a makrók nem egészen egyeznek – nézd át a címke alapján','Energy and macros don’t quite match – check them against the label'):L('Mentés előtt vesd össze a címkével.','Check against the label before saving.')}`,bad:off};
   renderMF()}
 const fmt1=x=>String(Math.round(x*100)/100).replace('.',LANG==='en'?'.':',');
 
@@ -1120,7 +1120,7 @@ function sanitizeState(d){
 /* ===== Navigáció, keret ===== */
 function setStartTab(k){if(!START_TABS.some(x=>x[0]===k))return;S.settings.startTab=k;save();render()}
 function vt(f){if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!$('#modal').classList.contains('on')){try{document.startViewTransition(f);return}catch(e){}}f()}
-function go(t){if(t!==tab&&!vtIn){vtIn=1;vt(()=>{try{go(t)}finally{vtIn=0}});return}document.activeElement&&document.activeElement.blur&&document.activeElement.blur();if(t==='more')setSub=null;if(t==='history')t='home';back=null;tab=t;render();scrollTo(0,0)}
+function go(t){document.activeElement&&document.activeElement.blur&&document.activeElement.blur();if(t==='more')setSub=null;if(t==='history')t='home';back=null;tab=t;render();scrollTo(0,0)}
 /* Megnyitás úgy, hogy a Vissza oda vigyen, ahonnan jöttünk */
 function goFrom(t){const b={tab,sub:setSub,y:scrollY};vt(()=>{vtIn=1;try{go(t)}finally{vtIn=0}back=b;render()})}
 const BACK_LBL={home:'Ma',food:'Étkezés',workout:'Edzések',body:'Test',stats:'Statisztika',more:'Beállítások',hist:'Edzéstörténet',recipes:'Receptjeim',report:'Összefoglaló',menu:'Heti menü',mywo:'Edzéseim',wplan:'Heti edzésterv'};
@@ -1154,18 +1154,23 @@ function hdrWorkout(){const any=S.active?.exercises.some(e=>e.sets.some(x=>x.don
 let vtIn=0;
 function goBack(){if(!vtIn&&(back||tab==='more'&&setSub)){vtIn=1;vt(()=>{try{goBack()}finally{vtIn=0}});return}if(back){const b=back;back=null;tab=b.tab;setSub=b.sub;render();scrollTo(0,b.y||0);return}if(tab==='more'&&setSub){setSub=null;render();scrollTo(0,0)}else go('home')}
 document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.closest&&t.closest('#sheet')&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))setTimeout(()=>{try{t.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(_){}},350)});
-function openModal(h,tall){const sh=$('#sheet');sh.innerHTML=h;sh.classList.toggle('tall',!!tall);$('#modal').classList.add('on')}
-function closeModal(){$('#modal').classList.remove('on');const sh=$('#sheet');if(sh&&sh.style.transform){sh.classList.remove('drag');sh.style.transform=''}}
-/* Lap lehúzása: a lap tetején (fogantyú, cím) indított, lefelé húzás – ha a lap nincs legörgetve. 110 px fölött vagy gyors
-   mozdulatnál bezár (ugyanúgy, mint a háttérre koppintás), egyébként visszaugrik. Telefonon (keskeny kijelzőn) működik. */
-{let y0=0,t0=0,dy=0,on=0,sh=null;
- document.addEventListener('touchstart',e=>{sh=null;const s=e.target.closest&&e.target.closest('#sheet');if(!s||!$('#modal').classList.contains('on')||innerWidth>=700||s.scrollTop>0)return;
+function openModal(h,tall){const sh=$('#sheet');if(sh.style.transform||sh.style.transition){sh.style.transform='';sh.style.transition='';sh.classList.remove('drag')}sh.innerHTML=h;sh.classList.toggle('tall',!!tall);$('#modal').classList.add('on')}
+function closeModal(){$('#modal').classList.remove('on')}
+/* Lap lehúzása (Emil-féle gesztusszabályok): a lap tetején (fogantyú, cím) indított függőleges húzás 1:1-ben mozgatja a lapot,
+   felfelé fokozódó ellenállással. Elengedéskor bezár, ha 110 px-nél tovább húztuk, vagy ha a mozdulat gyors (átlagsebesség > 0,11 px/ms,
+   legalább 16 px). A bezárás transition (iOS-lapgörbe), ugyanazt a műveletet hívja, mint a háttérre koppintás; ha az nem zárja be
+   (pl. megerősítést kér), a lap visszaugrik. Telefonon (keskeny kijelzőn) működik. */
+{const EASE='cubic-bezier(.32,.72,0,1)';let y0=0,t0=0,dy=0,on=0,sh=null;
+ document.addEventListener('touchstart',e=>{if(sh||e.touches.length>1)return;const s=e.target.closest&&e.target.closest('#sheet');if(!s||!$('#modal').classList.contains('on')||innerWidth>=700||s.scrollTop>0)return;
    const r=s.getBoundingClientRect(),t=e.touches[0];if(t.clientY-r.top>64||e.target.closest('input,select,textarea'))return;sh=s;y0=t.clientY;t0=Date.now();dy=0;on=0},{passive:true});
- document.addEventListener('touchmove',e=>{if(!sh)return;const d=e.touches[0].clientY-y0;if(!on){if(d<-4){sh=null;return}if(d>8){on=1;sh.classList.add('drag')}}
-   if(on){dy=Math.max(0,d);sh.style.transform=`translateY(${dy}px)`;if(e.cancelable)e.preventDefault()}},{passive:false});
- document.addEventListener('touchend',()=>{if(!sh)return;const s=sh;sh=null;if(!on)return;s.classList.remove('drag');const fast=dy>40&&dy/(Date.now()-t0)>.6;
-   if(dy>110||fast){haptic();s.style.transform=`translateY(${s.offsetHeight}px)`;setTimeout(()=>{runAct(($('#modal').dataset.backdrop||'closeModal')+'()',$('#modal'));setTimeout(()=>{s.classList.add('drag');s.style.transform='';requestAnimationFrame(()=>s.classList.remove('drag'))},220)},180)}
-   else s.style.transform=''},{passive:true})}
+ document.addEventListener('touchmove',e=>{if(!sh)return;const d=e.touches[0].clientY-y0;if(!on){if(Math.abs(d)<8)return;on=1;t0=Date.now();y0+=Math.sign(d)*8;sh.classList.add('drag');sh.style.transition='none'}
+   const dd=e.touches[0].clientY-y0;dy=dd>0?dd:-18*(1-1/(1-dd/60));sh.style.transform=`translateY(${dy}px)`;if(e.cancelable)e.preventDefault()},{passive:false});
+ const end=()=>{if(!sh)return;const s=sh;sh=null;if(!on)return;s.classList.remove('drag');const fast=dy>16&&dy/Math.max(1,Date.now()-t0)>.11;
+   if(dy>110||fast){haptic();s.style.transition=`transform .2s ${EASE}`;s.style.transform='translateY(100%)';let done=0;
+     const fin=()=>{if(done)return;done=1;runAct(($('#modal').dataset.backdrop||'closeModal')+'()',$('#modal'));setTimeout(()=>{if($('#modal').classList.contains('on')){s.style.transition=`transform .3s ${EASE}`;s.style.transform=''}},60)};
+     s.addEventListener('transitionend',fin,{once:true});setTimeout(fin,260)}
+   else{s.style.transition=`transform .3s ${EASE}`;s.style.transform=''}};
+ document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true})}
 function modalBg(){if(pickCb){const c=pickCancel;pickCb=pickCancel=null;closeModal();c&&c()}else closeModal()}
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('act');t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
 /* toast művelettel (pl. Visszavonás), 5 mp-ig */
@@ -1175,20 +1180,31 @@ function toastAct(m,btn){const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>
 function dayMaps(){const wDay={};for(const w of S.workouts){const k=ymd(new Date(w.start));(wDay[k]=wDay[k]||[]).push(w)}
   const bMap={};for(const b of S.body)bMap[b.date]=b;return{wDay,bMap,mDay:new Set(S.meals.map(m=>m.date))}}
 function dayDots(k,M){return(M.wDay[k]?`<i style="background:${C.workout}"></i>`:'')+(hasMeas(M.bMap[k])?`<i style="background:${C.weight}"></i>`:'')+(M.bMap[k]?.steps!=null?`<i style="background:${C.steps}"></i>`:'')+(M.mDay.has(k)?`<i style="background:${C.kcal}"></i>`:'')}
-function setDay(k){const d=k>homeDay?'l':k<homeDay?'r':'';homeDay=k;render();if(d)slideMain(d)}
-function slideMain(d){const m=$('main');if(!m||matchMedia('(prefers-reduced-motion:reduce)').matches)return;m.classList.remove('slide-l','slide-r');void m.offsetWidth;m.classList.add('slide-'+d);setTimeout(()=>m.classList.remove('slide-'+d),300)}
+function setDay(k,swipe){homeDay=k;render();if(swipe)dayFade()}
+function dayFade(){const m=$('main');if(!m||matchMedia('(prefers-reduced-motion:reduce)').matches)return;m.classList.remove('dayfade');void m.offsetWidth;m.classList.add('dayfade');setTimeout(()=>m.classList.remove('dayfade'),220)}
 function lastUse(){const lastOf={},uses={};for(const w of S.workouts)if(w.tplId){lastOf[w.tplId]=Math.max(lastOf[w.tplId]||0,w.start);uses[w.tplId]=(uses[w.tplId]||0)+1}return{lastOf,uses}}
 /* Léptetés az adott típusú bejegyzés előző/következő napjára (a kártya fejlécében) */
 function dayNav(list){list=[...list].sort();let p=null,n=null;for(const k of list){if(k<homeDay)p=k;else if(k>homeDay&&!n)n=k}
   return`<span class="daysw" hidden data-prev="${p||''}" data-next="${n||''}"></span>`}
 /* Kártyán vízszintes húzás: jobbra = előző, balra = következő bejegyzés napja (a gombok helyett). A húzás utáni koppintás nem nyitja meg a kártyát. */
-{let x0=0,y0=0,card=null,dx=0,lock=0,swallow=0;
- document.addEventListener('touchstart',e=>{const c=e.target.closest&&e.target.closest('.card');card=c&&c.querySelector(':scope .daysw')?c:null;lock=0;dx=0;if(!card)return;const t=e.touches[0];x0=t.clientX;y0=t.clientY},{passive:true});
+/* A kártyához tartozó napléptető: a kártyában, vagy (az edzéskártyáknál) a szakasz fejlécsorában, a kártya előtt */
+function daySw(c){const own=c.querySelector('.daysw');if(own)return own;let p=c.previousElementSibling;for(let i=0;p&&i<30;i++,p=p.previousElementSibling){if(p.classList.contains('hcard'))return null;const d=p.querySelector?.('.daysw')||(p.classList.contains('daysw')?p:null);if(d)return d}return null}
+/* Vízszintesen görgethető sávban (pl. étkezési csempék) indított húzás nem vált napot */
+function inHScroll(el,stop){for(;el&&el!==stop;el=el.parentElement){const o=getComputedStyle(el).overflowX;if((o==='auto'||o==='scroll')&&el.scrollWidth>el.clientWidth+1)return true}return false}
+/* Napváltás húzással (Emil-féle gesztusszabályok): vízszintes húzásnál a kártya 1:1-ben követi az ujjat; ha arra nincs nap, fokozódó
+   ellenállással. Vált, ha a húzás a szélesség negyedénél nagyobb, vagy gyors legyintés (átlagsebesség > 0,11 px/ms, legalább 24 px).
+   Váltáskor a kártya a húzás irányában kicsúszik, az új nap tartalma áttűnéssel jelenik meg; különben a kártya ease-out görbével visszaáll. */
+{let x0=0,y0=0,t0=0,card=null,dx=0,lock=0,swallow=0,ok='';
+ document.addEventListener('touchstart',e=>{if(card||e.touches.length>1)return;const c=e.target.closest&&e.target.closest('main .card');card=c&&daySw(c)&&!inHScroll(e.target,c)?c:null;lock=0;dx=0;if(!card)return;const t=e.touches[0];x0=t.clientX;y0=t.clientY},{passive:true});
  document.addEventListener('touchmove',e=>{if(!card)return;const t=e.touches[0],ddx=t.clientX-x0,ddy=t.clientY-y0;
-   if(!lock){if(Math.abs(ddy)>10&&Math.abs(ddy)>Math.abs(ddx)){card=null;return}if(Math.abs(ddx)>10)lock=1}
-   if(lock){dx=ddx;const sw=card.querySelector('.daysw'),ok=dx<0?sw.dataset.next:sw.dataset.prev;card.style.transform=`translateX(${Math.round(dx*(ok?.35:.12))}px)`;card.style.transition='none'}},{passive:true});
- document.addEventListener('touchend',()=>{if(!card)return;const c=card,sw=c.querySelector('.daysw');card=null;c.style.transition='transform .18s ease';c.style.transform='';
-   if(lock&&Math.abs(dx)>60){swallow=Date.now();const k=dx<0?sw.dataset.next:sw.dataset.prev;if(k){haptic();setDay(k)}}},{passive:true});
+   if(!lock){if(Math.abs(ddy)>10&&Math.abs(ddy)>Math.abs(ddx)){card=null;return}if(Math.abs(ddx)<10)return;lock=1;x0+=Math.sign(ddx)*10;t0=Date.now()}
+   dx=t.clientX-x0;const sw=daySw(card);ok=dx<0?sw.dataset.next:sw.dataset.prev;
+   const v=ok?dx:Math.sign(dx)*40*(1-1/(1+Math.abs(dx)/120));card.style.transition='none';card.style.transform=`translateX(${v}px)`},{passive:true});
+ const end=()=>{if(!card)return;const c=card;card=null;if(!lock)return;
+   const go=ok&&(Math.abs(dx)>c.offsetWidth/4||(Math.abs(dx)>24&&Math.abs(dx)/Math.max(1,Date.now()-t0)>.11));
+   if(go){swallow=Date.now();haptic();const k=ok;c.style.transition='transform .16s cubic-bezier(.23,1,.32,1),opacity .16s';c.style.transform=`translateX(${Math.sign(dx)*c.offsetWidth}px)`;c.style.opacity='0';setTimeout(()=>setDay(k,1),140)}
+   else{c.style.transition='transform .22s cubic-bezier(.23,1,.32,1)';c.style.transform=''}};
+ document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true});
  document.addEventListener('click',e=>{if(Date.now()-swallow<400){e.stopPropagation();e.preventDefault()}},true);}
 /* Asztali gépen egyszer jelezzük, hogy telefonra készült, QR-kóddal */
 const isDesk=()=>{try{return matchMedia('(min-width:900px) and (hover:hover)').matches}catch(e){return false}};
@@ -1224,12 +1240,12 @@ function kcalViz(ms,head){
   const rem=g?g-s.kcal:null,pct=g?Math.max(0,Math.min(100,rem/g*100)):(s.kcal?0:100),over=g?s.kcal-g:0,big=!!g&&over>g*.1;
   const center=!g?`<b>–</b><span>${L('nincs keret','no target')}</span>`:rem>=0?`<b>${fmt(rem,0)}</b><span>kcal maradt</span>`:`<b>${Math.round(s.kcal/g*100)}%</b><span>a keretből</span>`;
   const macs=MACS.map(([k,l,ic,cv])=>{const v=s[k]||0,goal=t[k],p=goal?Math.min(100,v/goal*100):0,ov=goal&&k!=='fib'&&v>goal?Math.round(v-goal):0;
-    return`<div class="mac${ov?' over':''}" style="--mc:var(${cv})"><div class="mbox"><div class="mfill" style="height:${p.toFixed(1)}%"></div><div class="mic">${I(ic)}<div class="mclip" style="height:${p.toFixed(1)}%"><svg class="ic filled"><use href="#i-${ic}"/></svg></div></div>${ov?`<span class="mbadge">+${ov}</span>`:''}</div><span class="ml">${l}</span><span class="mv"><b>${fmt(v,0)}</b>${goal?`/${goal}`:''} g</span></div>`}).join('');
+    return`<div class="mac${ov?' over':''}" style="--mc:var(${cv})"><div class="mbox"><div class="mfill" style="transform:scaleY(${(p/100).toFixed(3)})"></div><div class="mic">${I(ic)}<div class="mclip" style="height:${p.toFixed(1)}%"><svg class="ic filled"><use href="#i-${ic}"/></svg></div></div>${ov?`<span class="mbadge">+${ov}</span>`:''}</div><span class="ml">${l}</span><span class="mv"><b>${fmt(v,0)}</b>${goal?`/${goal}`:''} g</span></div>`}).join('');
   return`<div class="kc"><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px">
     ${head}
     <div><div class="bignum">${fmt(s.kcal,0)}</div><div class="small mut">kcal elfogyasztva</div></div>
     <div class="row small" style="gap:16px"><div><b class="mono">${g?fmt(g,0):'–'}</b><div class="mut">keret</div></div><div><b class="mono">${ms.length}</b><div class="mut">tétel</div></div></div></div>
-  <div class="discw${big?' over':''}"><div class="disc"><div class="lvl" style="height:${pct.toFixed(1)}%"></div></div><div class="dc">${center}</div>${big?`<span class="badge">+${fmt(over,0)}</span>`:''}</div></div>
+  <div class="discw${big?' over':''}"><div class="disc"><div class="lvl" style="transform:scaleY(${(pct/100).toFixed(3)})"></div></div><div class="dc">${center}</div>${big?`<span class="badge">+${fmt(over,0)}</span>`:''}</div></div>
   <div class="macs">${macs}</div>`;
 }
 function kcalCard(M){
@@ -1795,7 +1811,7 @@ function vEmom(){const a=S.active,e=a.emom,p=emPlan(a),now=Date.now();
       <div class="emnow">${pos.ph==='rest'||pos.ph==='prep'?`<div class="mut small">${L('Következik','Up next')}: ${emMin(0)}</div>`+emStHtml(a,0,false):emStHtml(a,pos.s,true)}</div>
       ${pos.ph==='work'?`<div class="mut small" style="margin-top:8px">${lastMin?L('Ez az utolsó perc.','This is the last minute.'):restNext?L(`Utána: ${fmtSec(p.rs)} pihenő`,`Then: ${fmtSec(p.rs)} rest`):`${L('Utána','Then')}: ${a.exercises.filter(x=>x.st===nextS).map(x=>esc(exName(x.exId))).join(' + ')}`}</div>`:''}
       <div class="row" style="margin-top:12px"><span class="mut small">${L('Hátra','Left')}: <b class="mono" id="emLeft" style="color:var(--kj-text)">${dur(Math.max(0,p.end-Math.max(0,pos.t))*1000)}</b></span><span class="sp"></span><button class="btn sm${pp?' p':''}" data-click="emPause()">${I(pp?'play':'pause','sm')} ${pp?L('Folytatás','Resume'):L('Szünet','Pause')}</button></div></div>`}
-  if(e.state==='done')h+=`<div class="card"><h2 style="margin:0 0 6px">${I('check','sm')} ${L('Kész!','Done!')}</h2><div class="mut small">${L('Nézd át a köröket, javíts, ahol kevesebb lett, aztán mentsd.','Check the rounds, correct any that came up short, then save.')}</div><button class="btn p block" style="margin-top:12px" data-click="finishWorkout()">${I('save','sm')} ${L('Befejezés és mentés','Finish and save')}</button></div>`;
+  if(e.state==='done')h+=`<div class="card"><h2 style="margin:0 0 6px">${I('check','sm')} ${L('Kész','Done')}</h2><div class="mut small">${L('Nézd át a köröket, javíts, ahol kevesebb lett, aztán mentsd.','Check the rounds, correct any that came up short, then save.')}</div><button class="btn p block" style="margin-top:12px" data-click="finishWorkout()">${I('save','sm')} ${L('Befejezés és mentés','Finish and save')}</button></div>`;
   const pos=e.state==='run'?emPos(a,now):null;
   h+=`<div class="card"><h2 style="margin:0 0 8px;font-size:16px">${L('Körök','Rounds')}</h2>${a.exercises.map((x,i)=>`<div class="emrow"><div class="small">${x.st+1}. · ${esc(exName(x.exId))}</div><div class="emchips">${x.sets.map((s,j)=>{const cur=pos&&pos.ph==='work'&&pos.r===j&&pos.s===x.st,fut=!s.done&&!s.sk&&!cur&&(e.state!=='done')&&(j*p.n+x.st>=(e.seg||0));
     return `<button class="emchip${s.done?' ok':''}${s.sk?' sk':''}${cur?' cur':''}${fut?' fut':''}" data-click="emEdit(${i},${j})" aria-label="${L(`${j+1}. kör`,`Round ${j+1}`)}">${s.sk?'–':s.done?(s.r!==+x.reps||s.ed?s.r:I('check','sm')):j+1}</button>`}).join('')}</div></div>`).join('')}</div>`;
