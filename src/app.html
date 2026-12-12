@@ -621,6 +621,8 @@ const DEF_TPL=[
  ['R5 – Szombat: hát, bicepsz',[['Evezés (rúd)',3],['Húzódzkodás',3],['Egyenes karos lehúzás (kábel)',2],['Csuklyázás (kézisúlyzó)',2],['Bicepsz hajlítás (rúd)',3],['Hasprés (kábel)',3]]]];
 const TPL_NOTE={'Kettlebell szuperszett A – erő':'Szuperszett: a párok két gyakorlatát pihenő nélkül csináld egymás után, utána 60–90 mp pihenő, majd jöhet a pár következő köre. A párok ellentétes mozgásokat kötnek össze (láb + húzás, nyomás + csípő, oldalirányú törzs + elülső törzs), így az egyik izomcsoport pihen, amíg a másik dolgozik. Egykezes gyakorlatnál az ismétlésszám kezenként értendő.','Kettlebell szuperszett B – lendítés és erő':'Szuperszett: a párok két gyakorlatát pihenő nélkül csináld egymás után, utána 60–90 mp pihenő. Az első pár robbanékony csípőmunkát (swing) köt össze felsőtestes nyomással, a második nyomást húzással, a harmadik guggolást törzsmunkával. A swinget csak akkor tedd az edzés elejére ilyen formában, ha a technikád biztos; különben előbb gyakorold külön. Egykezes gyakorlatnál az ismétlésszám kezenként értendő.','R3 – Szerda: láb':'Ha marad idő, a végére jöhet egy kis vállkiegészítés (pl. oldalemelés).','Tabata (HIIT) – saját testsúly':'Tabata: gyakorlatonként 8 kör – 20 mp maximális tempó, 10 mp pihenő (a pihenőidő 10 mp-re van állítva). A gyakorlatok között 1 perc pihenő. Sorozatonként a 20 mp alatt elért ismétlésszámot rögzítsd.'};
 const TPL_VER=n=>n.startsWith('Kettlebell szuperszett')?9:/^R\d – /.test(n)?7:n.startsWith('Tabata')?6:n.startsWith('Kardió')?5:n.startsWith('Kézisúlyzó')?4:n.startsWith('Saját testsúly')?3:n.startsWith('Kettlebell')?2:0; // melyik adatverzióban jelent meg
+/* Az app kiadási száma (felhasználói verzió); a gyorsítótár-verzió ettől függetlenül a tartalom hash-e */
+const APP_VER='3.11';
 const DATA_V=10;
 /* Beépített EMOM-sablonok: [név, {össz idő, kör utáni pihenő (perc)}, állomások: [[gyakorlat, ismétlés], …]]. A súlyt indításkor a saját harang-/súlyzólistából és az előzményekből tölti. */
 const DEF_EMOM=[
@@ -1753,7 +1755,7 @@ function kcalViz(ms,head){
 function kcalCard(M){
   const ms=S.meals.filter(m=>m.date===homeDay),g=targets().kcal;
   return`<div class="card hcard" data-click="openFood()" role="button" tabindex="0" aria-label="Étkezés megnyitása">
-  ${kcalViz(ms,`<div class="row" style="flex-wrap:nowrap"><span class="hk" style="flex:1">Étkezés</span>${dayNav(M.mDay)}</div>`)}
+  ${kcalViz(ms,dayNav(M.mDay))}
   ${!g?`<div class="hint" style="margin-top:10px">Kalóriakeret: Beállítások → Profil és célok.</div>`:''}${todayMenuCard(homeDay,true)}</div>`;
 }
 function bodyCard(M){const b=M.bMap[homeDay],list=S.body.filter(x=>hasMeas(x)||x.steps!=null).map(x=>x.date);
@@ -1769,7 +1771,7 @@ function bodyCard(M){const b=M.bMap[homeDay],list=S.body.filter(x=>hasMeas(x)||x
 
   const br=bodyRange(),tc=targetCheck(S.profile.targetWeight);
   const rng=br&&tc&&tc.lvl==='bad'?`<div class="small" style="color:var(--kj-red);margin-top:14px">${I('triangle-alert','sm')} ${L('A célsúlyod az egészséges tartomány alatt van – nézd meg a profilban.','Your target weight is below the healthy range – check your profile.')}</div>`:'';
-  return`<div class="card hcard" data-click="openBody()" role="button" tabindex="0" aria-label="Testadatok megnyitása"><div class="row" style="flex-wrap:nowrap;margin-bottom:16px"><span class="hk" style="flex:1">Test</span>${dayNav(list)}</div>${inner}${rng}</div>`}
+  return`<div class="card hcard" data-click="openBody()" role="button" tabindex="0" aria-label="Testadatok megnyitása">${dayNav(list)}${inner}${rng}</div>`}
 function plans(){S.plans=S.plans||{};return S.plans}
 function workoutSection(M){
   const td=today(),isT=homeDay===td,future=homeDay>td,dw=(M.wDay[homeDay]||[]).sort((a,b)=>a.start-b.start);
@@ -1778,14 +1780,13 @@ function workoutSection(M){
   const showPlan=pt&&(future||(isT&&!S.active&&!dw.some(w=>w.tplId===pt.id)));
   if(showPlan){const {lastOf}=lastUse(),sets=pt.items.reduce((n,i)=>n+(i.sets||0),0);
     h+=`<div class="card hcard" data-click="go('workout')" role="button" tabindex="0" aria-label="Mai edzés">
-    <div class="row" style="flex-wrap:nowrap"><span class="hk" style="flex:1">${isT?'Mai edzés':'Tervezett edzés'}</span><button class="linkbtn" style="margin:0;padding:0;width:auto;flex:none" data-click="openPlan()">${I('arrow-left-right','sm')} Csere</button></div>
-    <div class="htitle">${esc(T(pt.name))}</div>
+    <div class="row" style="flex-wrap:nowrap;align-items:baseline"><div class="htitle" style="flex:1;min-width:0">${esc(T(pt.name))}</div><button class="linkbtn" style="margin:0;padding:0;width:auto;flex:none" data-click="openPlan()">${I('arrow-left-right','sm')} Csere</button></div>
     <div class="small mut" style="margin-top:4px">${pt.items.length} ${L('gyakorlat','exercises')} · ${sets} ${L('sorozat','sets')}${lastOf[pt.id]?' · '+L('utoljára','last')+' '+relDay(lastOf[pt.id]):''}</div>
     <div class="small mut" style="margin-top:8px;line-height:1.5">${pt.items.map(i=>esc(exName(i.exId))).join(' · ')}</div>
     ${isT?`<button class="btn p block" style="margin-top:12px" data-click="startPlanned()">${I('flame','sm')} Edzés indítása</button>`:''}</div>`}
-  if(dw.length){h+=`<div class="row" style="margin:16px 2px 10px;flex-wrap:nowrap"><h3 style="flex:1;margin:0">${isT?'Mai edzés':'Edzés'}</h3>${nav}</div>`+dw.map(w=>workoutCard(w,true,true)).join('')}
+  if(dw.length){h+=nav+dw.map(w=>workoutCard(w,true,true)).join('')}
   if(!showPlan&&!dw.length&&!(S.active&&isT)){
-    h+=`<div class="card restcard" data-click="go('workout')" role="button" tabindex="0" aria-label="${L('Edzések','Training')}"><div class="row" style="flex-wrap:nowrap"><span class="hk" style="flex:1">${isT?'Mai edzés':'Edzés'}</span>${nav}</div>
+    h+=`<div class="card restcard" data-click="go('workout')" role="button" tabindex="0" aria-label="${L('Edzések','Training')}">${nav}
     <div class="htitle mut">${homeDay<td?'Nem volt edzés':'Pihenőnap'}</div>
     ${homeDay<td?'':`<div class="small mut" style="margin-top:4px">${future?'Erre a napra nincs tervezett edzés.':'Ma nincs tervezett edzés.'}</div><button class="btn block" style="margin-top:12px;border-color:var(--kj-blue-line);color:var(--kj-blue-line)" data-click="openPlan()">${I('plus','sm')} ${isT?'Tervezd meg a mai edzést':'Edzés tervezése'}</button>`}</div>`}
   if(isT&&dw.length&&!S.active&&!showPlan)h+=`<button class="linkbtn" data-click="openPlan()">${I('plus','sm')} Még egy edzés</button>`;
@@ -4606,7 +4607,7 @@ function vSetMenu(){
   +grp('Egészség',row('Lépés, súly, testzsír az iPhone-ról','',`data-click="stepsHelp()"`))
   +grp('Adatok',row('Mentés',st.lastBackup?fmtDate(st.lastBackup):L('még nem volt','never'),`data-click="openSub('data')"`)+row('Export CSV-be','',`data-click="openSub('data','csv')"`)+row('Importálás','',`data-click="openSub('data','strong')"`)+row('Minden adat törlése','',`data-click="resetAll()"`,' danger'))
   +grp('Tudnivalók',pages.map(([h,l])=>`<a class="setrow" href="${base}${h}"><span>${l}</span>${I('chevron-right','sm')}</a>`).join('')+row('Adatvédelem és offline működés','',`data-click="openSub('info')"`)+row('Számítási módszerek','',`data-click="openSub('methods')"`))
-  +`<div class="hint" style="text-align:center;margin:16px 0 4px">Az Olupan nem orvosi alkalmazás; a javasolt értékek tájékoztató becslések.</div><div class="hint" style="text-align:center;margin:4px 0">© 2026 Rácz Zoltán · Ikonok: Lucide (ISC) · Betűk: Instrument Sans, Bricolage Grotesque, JetBrains Mono (OFL)<br>Titkosítás: hash-wasm (MIT) · Jelszómérő: zxcvbn-ts (MIT) és magyar Diceware-szólisták (Rácz Zoltán, CC BY-SA 4.0) · Vonalkód: zxing-wasm (MIT) · QR: qrcode-generator (MIT) · Élelmiszer-adatok: USDA FoodData Central (CC0), Open Food Facts (ODbL)</div>`;
+  +`<div class="hint" style="text-align:center;margin:16px 0 4px">Az Olupan nem orvosi alkalmazás; a javasolt értékek tájékoztató becslések.</div><div class="hint" style="text-align:center;margin:4px 0">Olupan ${APP_VER} · © 2026 Rácz Zoltán · Ikonok: Lucide (ISC) · Betűk: Instrument Sans, Bricolage Grotesque, JetBrains Mono (OFL)<br>Titkosítás: hash-wasm (MIT) · Jelszómérő: zxcvbn-ts (MIT) és magyar Diceware-szólisták (Rácz Zoltán, CC BY-SA 4.0) · Vonalkód: zxing-wasm (MIT) · QR: qrcode-generator (MIT) · Élelmiszer-adatok: USDA FoodData Central (CC0), Open Food Facts (ODbL)</div>`;
 }
 async function editEx(id){const e=exById(id);const r=await form('Gyakorlat szerkesztése',exFields(e));if(!r||!r.name)return;
   if(S.exercises.some(x=>x.id!==id&&x.name.toLowerCase()===r.name.toLowerCase())){toast('Már létezik ilyen nevű gyakorlat');return}applyEx(e,r);save();render()}
