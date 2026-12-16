@@ -54,7 +54,7 @@
 [data-accent="orange"]{--kj-blue:#c2410c;--kj-blue-ink:#fff7ed;--kj-blue-line:#c2410c;--kj-blue-soft:rgba(234,88,12,.12);--kj-focus:rgba(234,88,12,.30)}
 /* Soft stílus: lágyabb, kevésbé kontrasztos – keret és fény nélküli kártyák */
 [data-theme="light"][data-soft]{--kj-bg:#d8dce1;--kj-card:#f6f6f3;--kj-sheet:#f6f6f3;--kj-tt:#f6f6f3;--kj-card-shadow:0 1px 2px rgba(15,23,42,.05);--kj-card-line:transparent;--kj-field:#ffffff;--kj-nav:rgba(216,220,225,.9)}
-[data-theme="dark"][data-soft]{--kj-bg:#1c232c;--kj-card:#12171e;--kj-sheet:#232b35;--kj-tt:#232b35;--kj-card-shadow:none;--kj-card-line:transparent;--kj-surface:rgba(255,255,255,.07);--kj-field:rgba(255,255,255,.06);--kj-nav:rgba(28,35,44,.9)}
+[data-theme="dark"][data-soft]{--kj-bg:#0f1318;--kj-card:#1e252e;--kj-sheet:#252d37;--kj-tt:#252d37;--kj-card-shadow:none;--kj-card-line:transparent;--kj-surface:rgba(255,255,255,.07);--kj-field:rgba(255,255,255,.06);--kj-nav:rgba(15,19,24,.9)}
 [data-soft] :is(.card,.reob).ssc{box-shadow:none}
 [data-theme="dark"][data-accent="orange"]{--kj-blue:#fb7a1e;--kj-blue-ink:#2a1003;--kj-blue-line:#fb923c;--kj-blue-soft:rgba(251,146,60,.16);--kj-focus:rgba(251,146,60,.34)}
 [data-accent="emerald"]{--kj-blue:#00A86B;--kj-blue-ink:#04241A;--kj-blue-line:#00A86B;--kj-blue-soft:rgba(0,168,107,.12);--kj-focus:rgba(0,168,107,.30)}
@@ -486,3 +486,34 @@ details::details-content{transition:block-size .25s var(--ease),content-visibili
 details[open]::details-content{block-size:auto}
 main>.card[data-wid]{content-visibility:auto;contain-intrinsic-size:auto 220px}
 @media(display-mode:browser){body{overscroll-behavior-y:contain}}
+/* ===== 3.12: üveg stílus újratervezése, kártyafény, futó edzés pirula =====
+   Üveg: szemcsés, színes derengés (űrkorszak / éteri / japán-svájci plakátok hangulata). A szintvonalak helyett finom filmszemcse. */
+html[data-look=glass][data-theme=dark]{--glass-base:#070a1c;--kj-card:color-mix(in srgb,#0d1233 60%,transparent);--kj-sheet:#0f1436;--kj-tt:#0f1436;--kj-nav:color-mix(in srgb,#070a1c 72%,transparent);--kj-card-line:rgba(170,186,255,.14);--kj-card-shadow:inset 0 1px 0 rgba(200,210,255,.10),0 8px 30px -12px rgba(0,0,8,.8);--gl-btn:color-mix(in srgb,#0d1233 78%,transparent);--gl-btn-line:rgba(170,186,255,.22);
+ --glass-glow:radial-gradient(140% 34% at 50% 44%,rgba(70,104,255,.58),rgba(48,70,220,.22) 42%,transparent 72%),radial-gradient(120% 50% at 50% 108%,rgba(128,78,240,.50),transparent 70%),radial-gradient(100% 34% at 50% -6%,rgba(46,64,170,.40),transparent 72%)}
+html[data-look=glass][data-theme=light]{--glass-base:#F7EEDC;--kj-card:color-mix(in srgb,#FFFFFF 64%,transparent);--kj-sheet:#FFFBF4;--kj-tt:#FFFBF4;--kj-nav:color-mix(in srgb,#F7EEDC 74%,transparent);--kj-card-line:rgba(255,255,255,.75);--kj-card-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 28px -14px rgba(120,40,90,.28);--gl-btn:color-mix(in srgb,#FFFFFF 72%,transparent);--gl-btn-line:rgba(255,255,255,.8);
+ --glass-glow:radial-gradient(110% 46% at 50% -8%,rgba(255,206,112,.62),transparent 70%),radial-gradient(140% 58% at 50% 112%,rgba(214,72,146,.46),rgba(140,64,186,.20) 48%,transparent 74%),radial-gradient(60% 36% at 104% 62%,rgba(238,110,150,.22),transparent 70%)}
+html[data-look=glass] body::after{inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") repeat;background-size:240px;opacity:.16}
+html[data-look=glass][data-theme=light] body::after{opacity:.13}
+/* Kártyafény (a futó edzés pirula mintájára): felső élfény + hajszálvékony perem. Sötét éles és világos lágy módban. */
+html[data-theme="dark"]:not([data-soft]):not([data-look]){--kj-card:#0b0b0d;--kj-sheet:#0e0e10}
+html[data-theme="dark"]:not([data-soft]):not([data-look]) .card{background-image:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 46%);border-color:rgba(255,255,255,.075);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 0 0 1px rgba(0,0,0,.9),0 10px 28px -14px rgba(0,0,0,.95)}
+html[data-theme="light"][data-soft] .card{background-image:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0) 50%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(20,30,45,.06),0 1px 2px rgba(20,30,45,.06),0 12px 26px -16px rgba(20,30,45,.26)}
+/* Futó edzés pirula */
+.runpill{--rp-bg:#1d1e21;--rp-btn:#2b2c30;--rp-tx:#fff;--rp-mut:#8d9097;--rp-rim:rgba(255,255,255,.12);
+ position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;width:min(calc(100% - 24px),480px);
+ display:flex;align-items:center;gap:10px;padding:6px;border-radius:999px;background:linear-gradient(180deg,color-mix(in srgb,var(--rp-bg) 88%,#fff),var(--rp-bg) 45%);color:var(--rp-tx);
+ box-shadow:inset 0 1px 0 var(--rp-rim),inset 0 0 0 1px rgba(255,255,255,.05),0 0 0 1px rgba(0,0,0,.55),0 12px 32px -10px rgba(0,0,0,.6);animation:rpin .28s var(--ease-out)}
+[data-theme="light"] .runpill{--rp-bg:#ffffff;--rp-btn:#f0f1f3;--rp-tx:#121417;--rp-mut:#6b717a;--rp-rim:rgba(255,255,255,1);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(20,30,45,.08),0 12px 30px -12px rgba(20,30,45,.35)}
+@keyframes rpin{from{opacity:0;transform:translateX(-50%) translateY(16px)}to{opacity:1;transform:translateX(-50%)}}
+.rpbtn{flex:none;width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--rp-btn);color:var(--rp-tx);position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.rpbtn .ic{width:22px;height:22px}
+.rpdel{color:var(--kj-red)}.rpdel .ic{stroke:var(--kj-red)}
+.rpgo{background:var(--kj-blue);color:var(--kj-blue-ink)}.rpgo .ic{stroke:currentColor}
+.rpmid{flex:1;min-width:0;border:0;background:none;color:inherit;text-align:left;display:flex;flex-direction:column;gap:1px;padding:2px 0;font:inherit}
+.rpl1{display:flex;align-items:center;gap:8px;font-size:16px;white-space:nowrap}.rpl1 b{font-weight:600}
+.rpl1 #elapsed2{font-variant-numeric:tabular-nums;opacity:.95}
+.rpl2{font-size:14px;color:var(--rp-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rpdot{width:10px;height:10px;border-radius:50%;background:#5ec24a;box-shadow:0 0 0 4px rgba(94,194,74,.18);flex:none}
+.runpill{cursor:pointer}.rpbtn:active{transform:scale(.94)}.rpbtn.armed{display:flex;align-items:center;gap:6px;font-size:14px;border-radius:999px;height:48px;padding-left:14px!important;padding-right:14px!important}
+body.haspill main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+@media print{.runpill{display:none}}

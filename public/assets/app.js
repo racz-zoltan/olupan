@@ -120,8 +120,8 @@ const DEF_TPL=[
 const TPL_NOTE={'Kettlebell szuperszett A – erő':'Szuperszett: a párok két gyakorlatát pihenő nélkül csináld egymás után, utána 60–90 mp pihenő, majd jöhet a pár következő köre. A párok ellentétes mozgásokat kötnek össze (láb + húzás, nyomás + csípő, oldalirányú törzs + elülső törzs), így az egyik izomcsoport pihen, amíg a másik dolgozik. Egykezes gyakorlatnál az ismétlésszám kezenként értendő.','Kettlebell szuperszett B – lendítés és erő':'Szuperszett: a párok két gyakorlatát pihenő nélkül csináld egymás után, utána 60–90 mp pihenő. Az első pár robbanékony csípőmunkát (swing) köt össze felsőtestes nyomással, a második nyomást húzással, a harmadik guggolást törzsmunkával. A swinget csak akkor tedd az edzés elejére ilyen formában, ha a technikád biztos; különben előbb gyakorold külön. Egykezes gyakorlatnál az ismétlésszám kezenként értendő.','R3 – Szerda: láb':'Ha marad idő, a végére jöhet egy kis vállkiegészítés (pl. oldalemelés).','Tabata (HIIT) – saját testsúly':'Tabata: gyakorlatonként 8 kör – 20 mp maximális tempó, 10 mp pihenő (a pihenőidő 10 mp-re van állítva). A gyakorlatok között 1 perc pihenő. Sorozatonként a 20 mp alatt elért ismétlésszámot rögzítsd.'};
 const TPL_VER=n=>n.startsWith('Kettlebell szuperszett')?9:/^R\d – /.test(n)?7:n.startsWith('Tabata')?6:n.startsWith('Kardió')?5:n.startsWith('Kézisúlyzó')?4:n.startsWith('Saját testsúly')?3:n.startsWith('Kettlebell')?2:0; // melyik adatverzióban jelent meg
 /* Az app kiadási száma (felhasználói verzió); a gyorsítótár-verzió ettől függetlenül a tartalom hash-e */
-const APP_VER='3.11';
-const DATA_V=10;
+const APP_VER='3.13';
+const DATA_V=11;
 /* Beépített EMOM-sablonok: [név, {össz idő, kör utáni pihenő (perc)}, állomások: [[gyakorlat, ismétlés], …]]. A súlyt indításkor a saját harang-/súlyzólistából és az előzményekből tölti. */
 const DEF_EMOM=[
  ['EMOM – Kettlebell forgó, 20 perc',{total:20,rest:0},[[['Kettlebell swing (kétkezes)',12]],[['Kettlebell goblet guggolás',8]],[['Fekvőtámasz',8]],[['Kettlebell evezés',8]]]],
@@ -186,6 +186,7 @@ function addDefaults(st){
   const f=n=>st.exercises.find(e=>e.name===n)?.id;
   /* 8: az R2/R4/R5 sablonban a „Harangozás” hasprés csigán, nem kalapács hajlítás (a 7-es verzióban tévesen az került be) */
   if(st.v===7){const kh=f('Kalapács hajlítás'),hc=f('Hasprés (kábel)');for(const t of st.templates)if(/^R[245] – /.test(t.name))for(const it of t.items)if(it.exId===kh)it.exId=hc}
+  if(st.v>0&&st.v<11&&st.plans)for(const[k,id]of Object.entries(st.plans))if(st.workouts.some(w=>w.tplId===id&&ymd(new Date(w.start))===k))delete st.plans[k];
   for(const[name,em,sts]of DEF_EMOM)if(!st.templates.some(t=>t.name===name)&&(st.v===0||st.v<10)){const items=sts.flatMap((l,i)=>l.filter(([n])=>f(n)).map(([n,r])=>({exId:f(n),sets:1,reps:String(r),st:i})));if(items.length)st.templates.push({id:uid(),name,kind:'emom',emom:em,items,...(TPL_NOTE[name]?{notes:[{id:uid(),ts:Date.now(),text:TPL_NOTE[name],wid:null}]}:{})})}
   for(const[name,items]of DEF_TPL)if(!st.templates.some(t=>t.name===name)&&(st.v===0||TPL_VER(name)>st.v))
     st.templates.push({id:uid(),name,items:items.filter(([n])=>f(n)).map(([n,s,r,ss])=>({exId:f(n),sets:s,...(r?{reps:r}:{}),...(ss?{ss:true}:{})})),...(TPL_NOTE[name]?{notes:[{id:uid(),ts:Date.now(),text:TPL_NOTE[name],wid:null}]}:{})});
@@ -252,7 +253,7 @@ const FUN_LOOK={code:'dark',synth:'dark'};
 const LOOKS=['soft','contrast','glass',...Object.keys(FUN_LOOK)];
 function curLook(){const l=LOOKS.includes(S.settings.look)?S.settings.look:'soft';return l==='contrast'?'':l}
 function curTheme(){return FUN_LOOK[curLook()]||S.settings.theme||(mq.matches?'dark':'light')}
-function applyTheme(){const lk=curLook(),t=curTheme(),de=document.documentElement,soft=lk==='soft';de.dataset.theme=t;de.toggleAttribute('data-soft',soft);if(lk&&!soft)de.dataset.look=lk;else delete de.dataset.look;de.dataset.accent=['orange','pink','emerald'].includes(S.settings.accent)?S.settings.accent:'cyan';$('#themeColor').content={code:'#020604',synth:'#14062a'}[lk]||(lk==='glass'?(t==='dark'?'#111923':'#F5F2EA'):'')||(t==='dark'?(soft?'#1c232c':'#000000'):(soft?'#d8dce1':'#f6f7f9'));applyHoliday(t)}
+function applyTheme(){const lk=curLook(),t=curTheme(),de=document.documentElement,soft=lk==='soft';de.dataset.theme=t;de.toggleAttribute('data-soft',soft);if(lk&&!soft)de.dataset.look=lk;else delete de.dataset.look;de.dataset.accent=['orange','pink','emerald'].includes(S.settings.accent)?S.settings.accent:'cyan';$('#themeColor').content={code:'#020604',synth:'#14062a'}[lk]||(lk==='glass'?(t==='dark'?'#070a1c':'#F7EEDC'):'')||(t==='dark'?(soft?'#0f1318':'#000000'):(soft?'#d8dce1':'#f6f7f9'));applyHoliday(t)}
 mq.addEventListener?.('change',()=>{if(!S.settings.theme&&!FUN_LOOK[curLook()])applyTheme()});
 
 /* ===== Állapot ===== */
@@ -1136,12 +1137,12 @@ function render(){document.documentElement.classList.toggle('onhome',tab==='home
     const toSet=tab==='more'&&setSub;
     $('#hl').innerHTML='';const backB=backHtml();
     $('#title').textContent=toSet?SUBS[setSub][0]:tab==='tpls'?(tplCats().find(c=>c.id===tplCat)?.label||'Sablonok'):{workout:S.active?'':'Edzések',food:'Étkezés',body:'Testadatok',stats:'Statisztika',more:'Beállítások',hist:'Edzéstörténet',recipes:'Receptjeim',report:'Összefoglaló',menu:'Heti menü',mywo:'Edzéseim',wplan:'Heti edzésterv'}[tab];
-    $('#hdr').innerHTML=(S.active&&tab==='workout'?hdrWorkout():S.active&&tab!=='workout'?`<button class="pill" data-click="go('workout')" aria-label="Edzés folytatása">${I('flame','sm')}<span id="elapsed2"></span></button>`:'')+backB;
+    $('#hdr').innerHTML=(S.active&&tab==='workout'?hdrWorkout():'')+backB;
   }
   document.body.classList.toggle('home',home);
   for(const k in CH)delete CH[k];
   $('main').innerHTML=(['home','food','recipes','menu','workout','tpls','mywo'].includes(tab)?claudeBar():'')+({mywo:vMywo,wplan:vWplan,report:vReport,recipes:vRecipes,menu:vMenu,home:vHome,workout:S.active?vActive:vWorkout,food:vFood,body:vBody,stats:vStats,more:vMore,hist:vHist,tpls:vTpls})[tab]();
-  attachCharts();tick();updAvol();syncWake();updWakeUI();document.querySelectorAll(".ftiles").forEach(fdSync);
+  runPill();attachCharts();tick();updAvol();syncWake();updWakeUI();document.querySelectorAll(".ftiles").forEach(fdSync);
 }
 /* „Ma” gomb: más napon először a mai napra ugrik, a mai napon a naptárat nyitja */
 /* Vissza gomb – egykezes használathoz mindig jobb felül; a többi fejlécgomb tőle balra */
@@ -1221,13 +1222,25 @@ function vHome(){
     h+=`<button class="d${k===td?' t':''}${k===homeDay?' sel':''}${k>td?' f':''}" data-click="setDay('${k}')" aria-label="${esc(x.toLocaleDateString(LOC(),{month:'long',day:'numeric',weekday:'long'}))}" aria-current="${k===homeDay?'date':'false'}"><span class="dw">${dn[i]}</span><span class="dn">${x.getDate()}</span></button>`}
   h+=`</div>`;
   if(isT)h+=installCard()+notices();
-  if(S.active&&isT)h+=activeCard();
   h+=kcalCard(M);
   h+=bodyCard(M);
   h+=workoutSection(M);
   h+=`<div class="hint" style="text-align:center;margin-top:14px">Minden adatot ezen a készüléken tárol.</div>`;
   return h;
 }
+/* Futó edzés jelző: lebegő, keskeny pirula a képernyő alján (minden nézetben, kivéve magát az edzést).
+   Balra az elvetés (kétlépcsős megerősítéssel), középen az eltelt idő és az aktuális gyakorlat, jobbra a visszatérés főszínben. */
+function runPill(){let el=$('#runpill');const show=S.active&&tab!=='workout';document.body.classList.toggle('haspill',!!show);
+  if(!show){if(el)el.remove();return}
+  const a=S.active;let nx='';for(const e of a.exercises){if(e.sets.some(x=>!x.done)){nx=exName(e.exId);break}}
+  if(!el){el=document.createElement('div');el.id='runpill';el.className='runpill';el.setAttribute('role','button');el.tabIndex=0;el.dataset.click="go('workout')";document.body.appendChild(el)}
+  el.setAttribute('aria-label',L('Vissza a futó edzéshez','Back to the workout in progress'));
+  if(el.querySelector('.armed'))return; // élesített elvetés gomb közben ne rajzoljuk újra
+  el.innerHTML=`<button class="rpbtn rpdel" data-click="discardWorkout()" aria-label="${L('Edzés elvetése','Discard workout')}">${I('trash-2')}</button>
+  <span class="rpmid"><span class="rpl1"><span class="rpdot"></span><b>${a.kind==='emom'?'EMOM':L('Edzés','Workout')}</b><span id="elapsed2">${durWords(Date.now()-a.start)}</span></span><span class="rpl2">${esc(nx||T(a.name))}</span></span>
+  <button class="rpbtn rpgo" data-click="go('workout')" aria-label="${L('Vissza az edzéshez','Back to workout')}">${I('flame')}</button>`}
+function durWords(ms){const t=Math.max(0,Math.floor(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),sec=t%60;
+  return h?L(`${h} ó ${m} perc`,`${h}h ${m}min`):L(`${m} perc ${sec} mp`,`${m}min ${sec}s`)}
 function activeCard(){const a=S.active,all=a.exercises.reduce((n,e)=>n+e.sets.length,0),done=a.exercises.reduce((n,e)=>n+e.sets.filter(x=>x.done).length,0);
   let nx='';for(const e of a.exercises){const j=e.sets.findIndex(x=>!x.done);if(j>=0){nx=`${esc(exName(e.exId))} · ${j+1}. ${L('sorozat','set')}`;break}}
   return`<div class="card hcard runcard" data-click="go('workout')" role="button" tabindex="0" aria-label="Vissza a futó edzéshez">
@@ -1275,14 +1288,14 @@ function workoutSection(M){
   const td=today(),isT=homeDay===td,future=homeDay>td,dw=(M.wDay[homeDay]||[]).sort((a,b)=>a.start-b.start);
   const nav=dayNav(Object.keys(M.wDay)),pl=plans()[homeDay],pt=pl&&S.templates.find(t=>t.id===pl);
   let h='';
-  const showPlan=pt&&(future||(isT&&!S.active&&!dw.some(w=>w.tplId===pt.id)));
+  const showPlan=pt&&(future||(isT&&!S.active));
+  if(dw.length){h+=nav+dw.map(w=>workoutCard(w,true,true)).join('')}
   if(showPlan){const {lastOf}=lastUse(),sets=pt.items.reduce((n,i)=>n+(i.sets||0),0);
     h+=`<div class="card hcard" data-click="go('workout')" role="button" tabindex="0" aria-label="Mai edzés">
     <div class="row" style="flex-wrap:nowrap;align-items:baseline"><div class="htitle" style="flex:1;min-width:0">${esc(T(pt.name))}</div><button class="linkbtn" style="margin:0;padding:0;width:auto;flex:none" data-click="openPlan()">${I('arrow-left-right','sm')} Csere</button></div>
     <div class="small mut" style="margin-top:4px">${pt.items.length} ${L('gyakorlat','exercises')} · ${sets} ${L('sorozat','sets')}${lastOf[pt.id]?' · '+L('utoljára','last')+' '+relDay(lastOf[pt.id]):''}</div>
     <div class="small mut" style="margin-top:8px;line-height:1.5">${pt.items.map(i=>esc(exName(i.exId))).join(' · ')}</div>
     ${isT?`<button class="btn p block" style="margin-top:12px" data-click="startPlanned()">${I('flame','sm')} Edzés indítása</button>`:''}</div>`}
-  if(dw.length){h+=nav+dw.map(w=>workoutCard(w,true,true)).join('')}
   if(!showPlan&&!dw.length&&!(S.active&&isT)){
     h+=`<div class="card restcard" data-click="go('workout')" role="button" tabindex="0" aria-label="${L('Edzések','Training')}">${nav}
     <div class="htitle mut">${homeDay<td?'Nem volt edzés':'Pihenőnap'}</div>
@@ -1924,6 +1937,7 @@ async function finishWorkout(){
   const w={id:a.id,name:(a.name||'').trim()||'Edzés',start:a.start,end:Math.max(Date.now(),a.start+cMin*60000),tplId:a.tplId,exercises:exs};
   if(em){w.emom={total:a.emom.total,rest:a.emom.rest,R:a.exercises[0]?.sets.length||1};emStop()}
   w.prs=detectPRs(w);
+  {const dk=ymd(new Date(w.start));if(w.tplId&&plans()[dk]===w.tplId)delete S.plans[dk]} // a teljesített terv lekerül, így ugyanarra a napra újabb (akár ugyanaz a) sablon is tervezhető
   let created=false;
   if(em){const tt=S.templates.find(x=>x.id===w.tplId);const items=a.exercises.map(e=>({exId:e.exId,sets:1,reps:String(e.reps),st:e.st,...(+e.tw?{w:+e.tw}:{})}));
     if(!tt){const nt={id:uid(),name:w.name,kind:'emom',emom:{total:a.emom.total,rest:a.emom.rest},items};S.templates.push(nt);w.tplId=nt.id;created=true}
@@ -2091,7 +2105,7 @@ function setWake(v){S.settings.wakeLock=v;save();render()}
 function setSound(v){S.settings.sound=v;save();render();if(v)chime(v)}
 function testSound(){unlockAudio();chime()}
 function tick(){if(!rest&&KA&&!emOn())keepAlive(false);if(emOn()&&!EM_T)emRun();
-  if(S.active){const t=dur(Date.now()-S.active.start);const a=$('#elapsed'),b=$('#elapsed2');if(a)a.textContent=t;if(b)b.textContent=t}
+  if(S.active){const t=dur(Date.now()-S.active.start);const a=$('#elapsed'),b=$('#elapsed2');if(a)a.textContent=t;if(b)b.textContent=durWords(Date.now()-S.active.start)}
   const rb=$('#rest');document.body.classList.toggle('resting',!!rest);
   if(rest){const left=Math.ceil((rest.end-Date.now())/1000);
     if(left<=0){const late=-left;lastRestEx=rest.ex||'';rest=null;rb.classList.remove('on');try{navigator.vibrate&&navigator.vibrate(REST_VIB)}catch(e){}chime();restNotif();toast(late>5?L(`Pihenő vége (${late<90?late+' mp':Math.round(late/60)+' perc'}e lejárt)`,`Rest ended ${late<90?late+' s':Math.round(late/60)+' min'} ago`):'Pihenő vége – következő sorozat')}
