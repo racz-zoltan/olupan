@@ -120,7 +120,7 @@ const DEF_TPL=[
 const TPL_NOTE={'Kettlebell szuperszett A – erő':'Szuperszett: a párok két gyakorlatát pihenő nélkül csináld egymás után, utána 60–90 mp pihenő, majd jöhet a pár következő köre. A párok ellentétes mozgásokat kötnek össze (láb + húzás, nyomás + csípő, oldalirányú törzs + elülső törzs), így az egyik izomcsoport pihen, amíg a másik dolgozik. Egykezes gyakorlatnál az ismétlésszám kezenként értendő.','Kettlebell szuperszett B – lendítés és erő':'Szuperszett: a párok két gyakorlatát pihenő nélkül csináld egymás után, utána 60–90 mp pihenő. Az első pár robbanékony csípőmunkát (swing) köt össze felsőtestes nyomással, a második nyomást húzással, a harmadik guggolást törzsmunkával. A swinget csak akkor tedd az edzés elejére ilyen formában, ha a technikád biztos; különben előbb gyakorold külön. Egykezes gyakorlatnál az ismétlésszám kezenként értendő.','R3 – Szerda: láb':'Ha marad idő, a végére jöhet egy kis vállkiegészítés (pl. oldalemelés).','Tabata (HIIT) – saját testsúly':'Tabata: gyakorlatonként 8 kör – 20 mp maximális tempó, 10 mp pihenő (a pihenőidő 10 mp-re van állítva). A gyakorlatok között 1 perc pihenő. Sorozatonként a 20 mp alatt elért ismétlésszámot rögzítsd.'};
 const TPL_VER=n=>n.startsWith('Kettlebell szuperszett')?9:/^R\d – /.test(n)?7:n.startsWith('Tabata')?6:n.startsWith('Kardió')?5:n.startsWith('Kézisúlyzó')?4:n.startsWith('Saját testsúly')?3:n.startsWith('Kettlebell')?2:0; // melyik adatverzióban jelent meg
 /* Az app kiadási száma (felhasználói verzió); a gyorsítótár-verzió ettől függetlenül a tartalom hash-e */
-const APP_VER='3.14';
+const APP_VER='3.15';
 const DATA_V=11;
 /* Beépített EMOM-sablonok: [név, {össz idő, kör utáni pihenő (perc)}, állomások: [[gyakorlat, ismétlés], …]]. A súlyt indításkor a saját harang-/súlyzólistából és az előzményekből tölti. */
 const DEF_EMOM=[
@@ -1231,10 +1231,12 @@ function vHome(){
 }
 /* Futó edzés jelző: lebegő, keskeny pirula a képernyő alján (minden nézetben, kivéve magát az edzést).
    Balra az elvetés (kétlépcsős megerősítéssel), középen az eltelt idő és az aktuális gyakorlat, jobbra a visszatérés főszínben. */
-function runPill(){let el=$('#runpill');const show=S.active&&tab!=='workout';document.body.classList.toggle('haspill',!!show);
+function runPill(){let el=$('#runpill');const show=S.active&&tab!=='workout',slot=show&&tab==='home'?$('#runslot'):null;document.body.classList.toggle('haspill',!!show&&!slot);
   if(!show){if(el)el.remove();return}
   const a=S.active;let nx='';for(const e of a.exercises){if(e.sets.some(x=>!x.done)){nx=exName(e.exId);break}}
-  if(!el){el=document.createElement('div');el.id='runpill';el.className='runpill';el.setAttribute('role','button');el.tabIndex=0;el.dataset.click="go('workout')";document.body.appendChild(el)}
+  if(!el){el=document.createElement('div');el.id='runpill';el.className='runpill';el.setAttribute('role','button');el.tabIndex=0;el.dataset.click="go('workout')"}
+  /* a főoldalon a naptárnapok alatt, a sorban áll; máshol lebeg a képernyő alján */
+  const host=slot||document.body;if(el.parentNode!==host)host.appendChild(el);el.classList.toggle('inl',!!slot);
   el.setAttribute('aria-label',L('Vissza a futó edzéshez','Back to the workout in progress'));
   if(el.querySelector('.armed'))return; // élesített elvetés gomb közben ne rajzoljuk újra
   el.innerHTML=`<button class="rpbtn rpdel" data-click="discardWorkout()" aria-label="${L('Edzés elvetése','Discard workout')}">${I('trash-2')}</button>

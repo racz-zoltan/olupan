@@ -477,4 +477,8 @@ html[data-theme="light"][data-soft] .card{background-image:linear-gradient(180de
 .rpdot{width:10px;height:10px;border-radius:50%;background:#5ec24a;box-shadow:0 0 0 4px rgba(94,194,74,.18);flex:none}
 .runpill{cursor:pointer}.rpbtn:active{transform:scale(.94)}.rpbtn.armed{display:flex;align-items:center;gap:6px;font-size:14px;border-radius:999px;height:48px;padding-left:14px!important;padding-right:14px!important}
 body.haspill main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.runpill.inl{position:relative;left:auto;bottom:auto;transform:none;width:auto;margin:0 0 12px;z-index:auto;animation:none}
+.runpill.inl:active{transform:none}
+[data-theme="dark"] .ftile .fti{color:var(--kj-blue);background:color-mix(in srgb,var(--kj-blue) 18%,transparent)}
+[data-theme="dark"] .emchip.ok{color:var(--kj-blue)}
 @media print{.runpill{display:none}}
