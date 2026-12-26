@@ -661,7 +661,7 @@ const DEF_TPL=[
 const TPL_NOTE={'Kettlebell szuperszett A – erő':'Szuperszett: a párok két gyakorlatát pihenő nélkül csináld egymás után, utána 60–90 mp pihenő, majd jöhet a pár következő köre. A párok ellentétes mozgásokat kötnek össze (láb + húzás, nyomás + csípő, oldalirányú törzs + elülső törzs), így az egyik izomcsoport pihen, amíg a másik dolgozik. Egykezes gyakorlatnál az ismétlésszám kezenként értendő.','Kettlebell szuperszett B – lendítés és erő':'Szuperszett: a párok két gyakorlatát pihenő nélkül csináld egymás után, utána 60–90 mp pihenő. Az első pár robbanékony csípőmunkát (swing) köt össze felsőtestes nyomással, a második nyomást húzással, a harmadik guggolást törzsmunkával. A swinget csak akkor tedd az edzés elejére ilyen formában, ha a technikád biztos; különben előbb gyakorold külön. Egykezes gyakorlatnál az ismétlésszám kezenként értendő.','R3 – Szerda: láb':'Ha marad idő, a végére jöhet egy kis vállkiegészítés (pl. oldalemelés).','Tabata (HIIT) – saját testsúly':'Tabata: gyakorlatonként 8 kör – 20 mp maximális tempó, 10 mp pihenő (a pihenőidő 10 mp-re van állítva). A gyakorlatok között 1 perc pihenő. Sorozatonként a 20 mp alatt elért ismétlésszámot rögzítsd.'};
 const TPL_VER=n=>n.startsWith('Kettlebell szuperszett')?9:/^R\d – /.test(n)?7:n.startsWith('Tabata')?6:n.startsWith('Kardió')?5:n.startsWith('Kézisúlyzó')?4:n.startsWith('Saját testsúly')?3:n.startsWith('Kettlebell')?2:0; // melyik adatverzióban jelent meg
 /* Az app kiadási száma (felhasználói verzió); a gyorsítótár-verzió ettől függetlenül a tartalom hash-e */
-const APP_VER='3.16';
+const APP_VER='3.17';
 const DATA_V=11;
 /* Beépített EMOM-sablonok: [név, {össz idő, kör utáni pihenő (perc)}, állomások: [[gyakorlat, ismétlés], …]]. A súlyt indításkor a saját harang-/súlyzólistából és az előzményekből tölti. */
 const DEF_EMOM=[
@@ -2034,6 +2034,9 @@ function gSteps(){const B=t=>`<b>${t}</b>`,sh=I('share'),add=I('square-plus'),do
     :[[dots,L('Koppints a böngésző menüjére.','Tap the browser menu.')],[add,L(`Válaszd: ${B('Alkalmazás telepítése')} vagy ${B('Hozzáadás a kezdőképernyőhöz')}.`,`Choose ${B('Install app')} or ${B('Add to Home screen')}.`)],launch];
   return[[add,L('A böngésző menüjében keresd a telepítés vagy a kezdőképernyőhöz adás lehetőségét.','Look for install or add to home screen in the browser menu.')]]}
 const tourHasData=()=>!!(S.workouts.length||S.meals.length||S.body.length);
+/* Böngészős továbblépés csak ott, ahol a telepített app ugyanazt a tárhelyet használja (Android, gép). iPhone-on (és alkalmazáson belüli böngészőben)
+   a főképernyőre tett app külön tárhelyet kap, ott a böngészőben rögzített adat a telepítés után nem látszana – ezért ott nincs ilyen gomb. */
+const gPass=()=>!G_IOS&&!G_INAPP;
 function gateHide(){const g=$('#gate');if(g){g.remove();document.body.classList.remove('noscroll')}}
 function gateShow(){if(isStandalone())return;gateHide();const d=document.createElement('div');d.id='gate';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
   const st=gSteps(),ttl=G_INAPP?L('Nyisd meg a böngésződben','Open it in your browser'):L('Tedd a főképernyőre','Add it to your home screen'),
@@ -2047,14 +2050,13 @@ function gateShow(){if(isStandalone())return;gateHide();const d=document.createE
       ${installEvt?`<div class="gb"><button type="button" class="btn p" id="gateInst">${I('monitor-down','sm')} ${L('Telepítés','Install')}</button></div>`:`<ol>${st.map(x=>`<li><span class="gt">${x[0]}</span><span>${x[1]}</span></li>`).join('')}</ol>`}
       ${ios}
       ${G_IOS&&!/CriOS|FxiOS|EdgiOS/.test(GUA)?`<div class="gx"><small>${L('Másik alkalmazásból nyitottad meg, és nincs ilyen gomb? Nyisd meg a böngészőben:','Opened it from another app and there’s no such button? Open it in the browser:')}</small><div class="gb">${ext}</div></div>`:''}`}
-    <div class="gb gfoot"><button type="button" class="linkbtn" id="gateTour">${L('Mit tud az Olupan?','What can Olupan do?')}</button><button type="button" class="linkbtn" id="gateLook">${L('Kipróbálom a böngészőben','Try it in the browser')}</button></div></div>`;
+    <div class="gb gfoot"><button type="button" class="linkbtn" id="gateTour">${L('Mit tud az Olupan?','What can Olupan do?')}</button>${gPass()?`<button type="button" class="linkbtn" id="gateLook">${L('Folytatom a böngészőben','Continue in the browser')}</button>`:''}</div>${gPass()?`<small style="margin-top:4px">${L('Ezen a készüléken a telepített app ugyanazokat az adatokat látja, amelyeket a böngészőben rögzítesz.','On this device the installed app sees the same data you log in the browser.')}</small>`:''}</div>`;
   document.body.appendChild(d);document.body.classList.add('noscroll');const Q=q=>d.querySelector(q);
   if(Q('#gateInst'))Q('#gateInst').onclick=async()=>{try{installEvt.prompt();await installEvt.userChoice}catch(e){}installEvt=null;gateShow()};
   if(Q('#gateCopy'))d.querySelectorAll('#gateCopy').forEach(b=>b.onclick=()=>gCopy(b));
   if(Q('#gateSave'))Q('#gateSave').onclick=()=>exportData();
   Q('#gateTour').onclick=()=>{gateHide();tourOpen({endText:L('Felteszem a telefonomra','Put it on my phone'),onEnd:gateShow})};
-  Q('#gateLook').onclick=()=>{try{sessionStorage.setItem('olupan.look','1')}catch(e){}gateHide()};
-  d.addEventListener('keydown',e=>{if(e.key==='Escape')Q('#gateLook').click()})}
+  if(Q('#gateLook')){Q('#gateLook').onclick=()=>{try{sessionStorage.setItem('olupan.look','1')}catch(e){}gateHide()};d.addEventListener('keydown',e=>{if(e.key==='Escape')Q('#gateLook').click()})}}
 window.addEventListener('appinstalled',()=>gateHide());
 /* Első böngészős látogatás: bemutató, a végén a telepítési útmutató. Főképernyőről indítva, meglévő adattal vagy a munkamenetben már egyszer látva nem jelenik meg. */
 let firstRunDone=false;
@@ -2062,7 +2064,7 @@ function firstRunLater(){if(firstRunDone)return;firstRunDone=true;setTimeout(()=
   if(isStandalone()||tourHasData()||S.active)return;let seen=false;try{seen=sessionStorage.getItem('olupan.look')==='1'||(isDesk()&&localStorage.getItem('olupan.tourDesk')==='1')}catch(e){}if(seen)return;
   const mark=()=>{try{sessionStorage.setItem('olupan.look','1');if(isDesk())localStorage.setItem('olupan.tourDesk','1')}catch(e){}};
   if(isDesk())tourOpen({endText:L('Kipróbálom a gépen','Try it on this computer'),onEnd:mark,onClose:mark});
-  else tourOpen({closeText:L('Kipróbálom','Try it'),endText:L('Felteszem a telefonomra','Put it on my phone'),onEnd:()=>{mark();gateShow()},onClose:mark})}catch(e){console.warn(e)}},400)}
+  else tourOpen({closeText:L('Kihagyom','Skip'),endText:L('Felteszem a telefonomra','Put it on my phone'),onEnd:gateShow,onClose:gateShow})}catch(e){console.warn(e)}},400)}
 let installEvt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if($('#gate'))gateShow();if(tab==='home')render()});
 window.addEventListener('appinstalled',()=>{installEvt=null;setTimeout(()=>askPersist(true),1500);if(tab==='home')render()});
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
