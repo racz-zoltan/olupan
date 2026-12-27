@@ -1238,7 +1238,6 @@ function vHome(){
   h+=kcalCard(M);
   h+=bodyCard(M);
   h+=workoutSection(M);
-  h+=`<div class="hint" style="text-align:center;margin-top:14px">Minden adatot ezen a készüléken tárol.</div>`;
   return h;
 }
 /* Futó edzés jelző: lebegő, keskeny pirula a képernyő alján (minden nézetben, kivéve magát az edzést).
@@ -3756,7 +3755,7 @@ function vStats(){
   const cut=statRange?Date.now()-statRange*DAY:-Infinity,inR=p=>p.x>=cut;
   const chips=[[30,'30 nap'],[90,'90 nap'],[365,'1 év'],[0,'Mind']].map(([v,l])=>`<button class="chip ${statRange===v?'on':''}" data-click="setRange(${v})">${l}</button>`).join('');
   const wAll=series('weight'),w=wAll.filter(inR),ma=movAvg(wAll).filter(inR),d7=deltaN(wAll,7),d30=deltaN(wAll,30),d90=deltaN(wAll,90),sl=slopeWeek(w);
-  let h=`<button class="setrow repbtn" data-click="goFrom('report')"><span>${I('clipboard-list','sm')} <b>${L('Összefoglaló az edzőmnek','Summary for my coach')}</b><br><span class="mut small">${L('Étkezés, test, edzés egy képernyőn – mutasd meg, vagy mentsd PDF-be','Food, body, training on one screen – show it or save it as a PDF')}</span></span>${I('chevron-right','sm')}</button>`+vTrend()+`<h3 style="margin:18px 2px 6px">Részletes nézet</h3><div class="rangebar"><span class="small mut">${L('Időszak','Period')}</span><div class="chips" style="margin:0">${chips}</div></div>
+  let h=`<button class="card hcard wrow replink" data-click="goFrom('report')"><span class="wbg">${I('clipboard-list')}</span><span class="wtx"><b>${L('Összefoglaló az edzőmnek','Summary for my coach')}</b><span class="small mut">${L('Étkezés, test, edzés egy képernyőn, PDF-be is','Food, body, training on one screen, also as PDF')}</span></span>${I('chevron-right','sm')}</button>`+vTrend()+`<h3 style="margin:18px 2px 6px">Részletes nézet</h3><div class="rangebar"><span class="small mut">${L('Időszak','Period')}</span><div class="chips" style="margin:0">${chips}</div></div>
   <div class="card"><h2>Testsúly</h2>${lineChart([{name:'Mérés',color:C.weight,points:w,dots:true,w:1.2},{name:'7 napos átlag',color:C.weight,points:ma,w:3.4}],{unit:' kg'})}
   <div class="grid3" style="margin-top:12px">${stat('Jelenlegi',wAll.length?fmtF(wAll[wAll.length-1].y)+' kg':null)}${stat('Δ 7 nap',d7==null?null:sgn(d7)+' kg',dcls(d7))}${stat('Δ 30 nap',d30==null?null:sgn(d30)+' kg',dcls(d30))}
   ${stat('Δ 90 nap',d90==null?null:sgn(d90)+' kg',dcls(d90))}${stat('Trend (kg/hét)',sl==null?null:sgn(sl,2),dcls(sl))}${stat('Min – max (kg)',w.length?fmt(Math.min(...w.map(p=>p.y)),0)+'–'+fmt(Math.max(...w.map(p=>p.y)),0):null)}</div>

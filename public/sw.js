@@ -1,5 +1,5 @@
 /* Olupan service worker – gyorsítótár: olupan-<tartalom-hash>. A buildet a tools/build.py generálja, ne szerkeszd kézzel. */
-const CACHE='olupan-3935401c8bf7';
+const CACHE='olupan-526b2c222701';
 const CORE=["/", "/index.html", "/manifest.webmanifest", "/scanner.html", "/utmutato.html", "/guide.html", "/adatvedelem.html", "/privacy.html", "/jogi-nyilatkozat.html", "/disclaimer.html", "/assets/app.css", "/assets/app.js", "/assets/apple-touch-icon.png", "/assets/argon2.js", "/assets/bemutato/izom.jpg", "/assets/bemutato/javaslat.jpg", "/assets/bemutato/kaloria.jpg", "/assets/bemutato/menu.jpg", "/assets/bemutato/offline.jpg", "/assets/bemutato/stat.jpg", "/assets/favicon.svg", "/assets/fonts/onest-400-hu.woff2", "/assets/fonts/onest-400.woff2", "/assets/fonts/onest-500-hu.woff2", "/assets/fonts/onest-500.woff2", "/assets/fonts/onest-600-hu.woff2", "/assets/fonts/onest-600.woff2", "/assets/icon-192.png", "/assets/icon-32.png", "/assets/icon-512.png", "/assets/icon-maskable-512.png", "/assets/legal.css", "/assets/legal.js", "/assets/olupan-szovedjegy-sotet-hatterre.svg", "/assets/olupan-szovedjegy-vilagos-hatterre.svg", "/assets/scanner.css", "/assets/scanner.js", "/assets/zxing-reader.js"];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(CACHE);

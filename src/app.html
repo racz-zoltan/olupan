@@ -459,7 +459,7 @@ main>.card[data-wid]{content-visibility:auto;contain-intrinsic-size:auto 220px}
 /* Kártyafény (a futó edzés pirula mintájára): felső élfény + hajszálvékony perem, világos lágy módban. Sötét éles módban csak a futó edzés pirula kap fényt. */
 /* Futó edzés pirula */
 .runpill{--rp-bg:#1d1e21;--rp-btn:#2b2c30;--rp-tx:#fff;--rp-mut:#8d9097;--rp-rim:rgba(255,255,255,.12);
- position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;width:min(calc(100% - 24px),480px);
+ position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 28px);z-index:40;width:min(calc(100% - 24px),480px);
  display:flex;align-items:center;gap:10px;padding:6px;border-radius:999px;background:linear-gradient(180deg,color-mix(in srgb,var(--rp-bg) 88%,#fff),var(--rp-bg) 45%);color:var(--rp-tx);
  box-shadow:inset 0 1px 0 var(--rp-rim),inset 0 0 0 1px rgba(255,255,255,.05),0 0 0 1px rgba(0,0,0,.55),0 12px 32px -10px rgba(0,0,0,.6);animation:rpin .28s var(--ease-out)}
 [data-theme="light"] .runpill{--rp-bg:#ffffff;--rp-btn:#f0f1f3;--rp-tx:#121417;--rp-mut:#6b717a;--rp-rim:rgba(255,255,255,1);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(20,30,45,.08),0 12px 30px -12px rgba(20,30,45,.35)}
@@ -474,7 +474,7 @@ main>.card[data-wid]{content-visibility:auto;contain-intrinsic-size:auto 220px}
 .rpl2{font-size:14px;color:var(--rp-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rpdot{width:10px;height:10px;border-radius:50%;background:#5ec24a;box-shadow:0 0 0 4px rgba(94,194,74,.18);flex:none}
 .runpill{cursor:pointer}.rpbtn:active{transform:scale(.94)}.rpbtn.armed{display:flex;align-items:center;gap:6px;font-size:14px;border-radius:999px;height:48px;padding-left:14px!important;padding-right:14px!important}
-body.haspill main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+body.haspill main{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
 .runpill.inl{position:relative;left:auto;bottom:auto;transform:none;width:auto;margin:0 0 12px;z-index:auto;animation:none}
 .runpill.inl:active{transform:none}
 [data-theme="dark"] .ftile .fti{color:var(--kj-blue);background:color-mix(in srgb,var(--kj-blue) 18%,transparent)}
@@ -578,6 +578,10 @@ body{font-variant-numeric:tabular-nums}
 .hbtns{display:flex;gap:8px;margin:4px 0 0}
 .hbtns .btn{height:50px;font-size:16px;padding:0 20px}.hbtns .btn.p{flex:1}
 .wdet{background:transparent;padding:0;margin:0}
+
+/* Összefoglaló link a statisztikában: ugyanaz a sorkártya, mint a főoldali edzéssor */
+.replink{width:100%;border:0;font:inherit;color:inherit;text-align:left}
+.replink .wtx .small{white-space:normal}
 </style>
 </head>
 <body>
@@ -1834,7 +1838,6 @@ function vHome(){
   h+=kcalCard(M);
   h+=bodyCard(M);
   h+=workoutSection(M);
-  h+=`<div class="hint" style="text-align:center;margin-top:14px">Minden adatot ezen a készüléken tárol.</div>`;
   return h;
 }
 /* Futó edzés jelző: lebegő, keskeny pirula a képernyő alján (minden nézetben, kivéve magát az edzést).
@@ -4352,7 +4355,7 @@ function vStats(){
   const cut=statRange?Date.now()-statRange*DAY:-Infinity,inR=p=>p.x>=cut;
   const chips=[[30,'30 nap'],[90,'90 nap'],[365,'1 év'],[0,'Mind']].map(([v,l])=>`<button class="chip ${statRange===v?'on':''}" data-click="setRange(${v})">${l}</button>`).join('');
   const wAll=series('weight'),w=wAll.filter(inR),ma=movAvg(wAll).filter(inR),d7=deltaN(wAll,7),d30=deltaN(wAll,30),d90=deltaN(wAll,90),sl=slopeWeek(w);
-  let h=`<button class="setrow repbtn" data-click="goFrom('report')"><span>${I('clipboard-list','sm')} <b>${L('Összefoglaló az edzőmnek','Summary for my coach')}</b><br><span class="mut small">${L('Étkezés, test, edzés egy képernyőn – mutasd meg, vagy mentsd PDF-be','Food, body, training on one screen – show it or save it as a PDF')}</span></span>${I('chevron-right','sm')}</button>`+vTrend()+`<h3 style="margin:18px 2px 6px">Részletes nézet</h3><div class="rangebar"><span class="small mut">${L('Időszak','Period')}</span><div class="chips" style="margin:0">${chips}</div></div>
+  let h=`<button class="card hcard wrow replink" data-click="goFrom('report')"><span class="wbg">${I('clipboard-list')}</span><span class="wtx"><b>${L('Összefoglaló az edzőmnek','Summary for my coach')}</b><span class="small mut">${L('Étkezés, test, edzés egy képernyőn, PDF-be is','Food, body, training on one screen, also as PDF')}</span></span>${I('chevron-right','sm')}</button>`+vTrend()+`<h3 style="margin:18px 2px 6px">Részletes nézet</h3><div class="rangebar"><span class="small mut">${L('Időszak','Period')}</span><div class="chips" style="margin:0">${chips}</div></div>
   <div class="card"><h2>Testsúly</h2>${lineChart([{name:'Mérés',color:C.weight,points:w,dots:true,w:1.2},{name:'7 napos átlag',color:C.weight,points:ma,w:3.4}],{unit:' kg'})}
   <div class="grid3" style="margin-top:12px">${stat('Jelenlegi',wAll.length?fmtF(wAll[wAll.length-1].y)+' kg':null)}${stat('Δ 7 nap',d7==null?null:sgn(d7)+' kg',dcls(d7))}${stat('Δ 30 nap',d30==null?null:sgn(d30)+' kg',dcls(d30))}
   ${stat('Δ 90 nap',d90==null?null:sgn(d90)+' kg',dcls(d90))}${stat('Trend (kg/hét)',sl==null?null:sgn(sl,2),dcls(sl))}${stat('Min – max (kg)',w.length?fmt(Math.min(...w.map(p=>p.y)),0)+'–'+fmt(Math.max(...w.map(p=>p.y)),0):null)}</div>
