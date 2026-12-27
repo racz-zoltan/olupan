@@ -44,6 +44,10 @@ for n in dict.fromkeys(ICONS):
     syms.append(f'<symbol id="i-{n}" viewBox="0 0 24 24">{re.sub(r"\s+", " ", inner).strip()}</symbol>')
 src = src.replace("<!--@ICONS@-->", '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + "".join(syms) + "</svg>")
 acts = sorted(set(re.findall(r'data-(?:click|input|change|submit|backdrop)="([A-Za-z_]\w*)', src)))   # műveletek engedélylistája
+# Ellenőrzés: kifejezéssel megadott data-* értékben ('${x?'f()':'g()'}') szereplő műveletnév nem kerül az engedélylistára –
+# ha máshol sem szerepel, a gomb csendben nem csinálna semmit (3.19-es hiba). Ilyenkor a build álljon meg.
+_dyn = set(re.findall(r"'([A-Za-z_]\w*)\(", " ".join(re.findall(r'data-(?:click|input|change|submit)="\$\{([^}]*)\}', src))))
+if _dyn - set(acts): raise SystemExit(f"Engedélylistán kívüli művelet kifejezésben: {sorted(_dyn - set(acts))}")
 src = src.replace("/*@ACTIONS@*/", json.dumps(acts))
 src = src.replace("/*@I18N@*/", "const EN=" + json.dumps(json.loads((SRC / "i18n" / "en.json").read_text(encoding="utf-8")),
                                                         ensure_ascii=False, separators=(",", ":")) + ";")

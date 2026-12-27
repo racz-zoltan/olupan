@@ -1903,7 +1903,8 @@ function workoutSection(M){
   h+=`<div class="secth"><h2>${L('Edzés','Training')}</h2><button class="linkbtn" data-click="go('workout')">${L('Edzések','Training')} ${I('chevron-right','sm')}</button></div>`;
   if(dw.length){h+=nav+dw.map(wRow).join('')}
   if(showPlan){const {lastOf}=lastUse(),sets=pt.items.reduce((n,i)=>n+(i.sets||0),0);
-    h+=`<div class="card hcard" data-click="go('workout')" role="button" tabindex="0" aria-label="Mai edzés">
+    /* ma a kártyára koppintva indul a betervezett edzés, más napon a tervező nyílik meg */
+    h+=`<div class="card hcard" ${isT?'data-click="startPlanned()"':'data-click="openPlan()"'} role="button" tabindex="0" aria-label="${isT?L('Mai edzés indítása','Start today’s workout'):L('Terv módosítása','Change plan')}">
     <div class="row" style="flex-wrap:nowrap;align-items:baseline"><div class="htitle" style="flex:1;min-width:0">${esc(T(pt.name))}</div><button class="linkbtn" style="margin:0;padding:0;width:auto;flex:none" data-click="openPlan()">${I('arrow-left-right','sm')} Csere</button></div>
     <div class="small mut" style="margin-top:4px">${pt.items.length} ${L('gyakorlat','exercises')} · ${sets} ${L('sorozat','sets')}${lastOf[pt.id]?' · '+L('utoljára','last')+' '+relDay(lastOf[pt.id]):''}</div>
     <div class="small mut" style="margin-top:8px;line-height:1.5">${pt.items.map(i=>esc(exName(i.exId))).join(' · ')}</div>
@@ -1913,7 +1914,7 @@ function workoutSection(M){
     <div class="htitle mut">${homeDay<td?'Nem volt edzés':'Pihenőnap'}</div>
     ${homeDay<td?'':`<div class="small mut" style="margin-top:4px">Erre a napra nincs tervezett edzés.</div><button class="btn block" style="margin-top:12px" data-click="openPlan()">${I('plus','sm')} Edzés tervezése</button>`}</div>`}
   /* ma: üres edzés és indítás (terv szerint, vagy a választóval); futó edzés közben nincs */
-  if(isT&&!S.active)h+=`<div class="hbtns"><button class="btn" data-click="planEmptyNow()">${L('Üres edzés','Empty workout')}</button><button class="btn p" data-click="${pt?'startPlanned()':'openPlan()'}">${I('flame','sm')} ${L('Edzés indítása','Start workout')}</button></div>`;
+  if(isT&&!S.active)h+=`<div class="hbtns"><button class="btn" data-click="planEmptyNow()">${L('Üres edzés','Empty workout')}</button><button class="btn p" ${pt?'data-click="startPlanned()"':'data-click="openPlan()"'}>${I('flame','sm')} ${L('Edzés indítása','Start workout')}</button></div>`;
   return h;
 }
 /* Elvégzett edzés a főoldalon: egy sor; koppintásra a részletek (ismétlés, sablonként, törlés) ablakban */
