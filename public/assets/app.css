@@ -569,10 +569,12 @@ body{font-variant-numeric:tabular-nums}
 .wrow .wtx b{font-size:16px;font-weight:600;letter-spacing:-.012em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wrow>.ic:last-child{color:var(--kj-muted)}
 .wpr{display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:600;color:var(--kj-gold)}
-.hbtns{display:flex;gap:8px;margin:4px 0 0}
-.hbtns .btn{height:50px;font-size:16px;padding:0 20px}.hbtns .btn.p{flex:1}
+.restbtns{gap:8px;margin-top:12px;flex-wrap:nowrap}.restbtns .btn{flex:1;height:44px;padding:0 12px}
+.btn.tplan{color:var(--kj-blue-line)}
+main>.restbtns{margin:-2px 0 12px}
 .wdet{background:transparent;padding:0;margin:0}
 
 /* Összefoglaló link a statisztikában: ugyanaz a sorkártya, mint a főoldali edzéssor */
 .replink{width:100%;border:0;font:inherit;color:inherit;text-align:left}
 .replink .wtx .small{white-space:normal}
+.restcard{background:var(--kj-card);border:0}
