@@ -8,7 +8,7 @@ Kimenet:
   public/sw.js                 service worker (a gyorsítótár verziója a tartalom hash-e)
   public/olupan-offline.html   egyetlen önálló fájl, beágyazott betűkkel (letölthető offline változat)
 
-Ikonok: Lucide (ISC). Betűk: Instrument Sans, Bricolage Grotesque, JetBrains Mono (SIL OFL 1.1) – @fontsource csomagokból.
+Ikonok: Lucide (ISC). Betű: Onest (SIL OFL 1.1) – @fontsource csomagokból.
 Használat (a repó gyökeréből):  python3 tools/build.py
 """
 import base64, hashlib, io, json, re, shutil, pathlib
@@ -21,12 +21,10 @@ ICONDIR = SRC / "icons"
 ICONS = ["dumbbell","arrow-up-down","snowflake","heart","star","gift","ghost","egg","flower","flower-2","party-popper","printer","repeat","calendar-plus","triangle-alert","lightbulb","calendar-days","chart-no-axes-combined","settings","plus","x","check",
          "chevron-left","chevron-right","chevron-down","chevron-up","arrow-up","arrow-down","timer","trophy","sun","moon","trash-2","rotate-ccw",
          "save","download","upload","pencil","party-popper","minus","flame","info","share","folder-open","smartphone","footprints","clipboard-paste",
-         "circle-help","utensils","target","copy","external-link","shield-check","wifi-off","square-plus","hard-drive","person-standing","archive","archive-restore","notebook-pen","drumstick","wheat","droplet","leaf","footprints","calendar-days","chevron-left","trending-up","disc","history","link","monitor-down","scan-barcode","search","sparkles","chef-hat","cooking-pot","shopping-basket","thumbs-up","thumbs-down","lock","lock-open","eye","eye-off","dices","clipboard-list","sliders-horizontal","arrow-left-right","list-plus","key-round","house","camera","map","play","pause","ellipsis-vertical"]
+         "circle-help","utensils","target","copy","external-link","shield-check","wifi-off","square-plus","hard-drive","person-standing","archive","archive-restore","notebook-pen","drumstick","wheat","droplet","leaf","footprints","calendar-days","chevron-left","trending-up","disc","history","link","monitor-down","scan-barcode","search","sparkles","chef-hat","cooking-pot","shopping-basket","thumbs-up","thumbs-down","lock","lock-open","eye","eye-off","dices","clipboard-list","sliders-horizontal","arrow-left-right","list-plus","key-round","house","camera","map","play","pause","ellipsis-vertical","scale"]
 LATIN = "U+0020-007E,U+00A0-00FF,U+2013,U+2014,U+2019,U+201C-201E,U+2026,U+2212,U+2022,U+2192,U+2191,U+2193,U+00D7,U+0394,U+2248,U+2264,U+2265"
 HU = "U+0150,U+0151,U+0170,U+0171"
-FONTS = [("Instrument Sans", w, "instrument-sans") for w in (400, 500, 600)] + \
-        [("Bricolage Grotesque", 600, "bricolage-grotesque")] + \
-        [("JetBrains Mono", w, "jetbrains-mono") for w in (400, 500, 600)]
+FONTS = [("Onest", w, "onest") for w in (400, 500, 600)]
 
 def rng(r):
     r = r.replace("U+", ""); a, _, b = r.partition("-"); return range(int(a, 16), int(b or a, 16) + 1)
@@ -166,7 +164,7 @@ head = f'''<meta http-equiv="Content-Security-Policy" content="default-src 'self
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Olupan">
-<link rel="preload" href="/assets/fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="/assets/fonts/onest-400.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 <link rel="stylesheet" href="/assets/app.css" integrity="{sri(css_d)}" crossorigin="anonymous">'''
 html = re.sub(r"<style>.*?</style>", lambda m: head, src, count=1, flags=re.S)
 html = html.replace("<title>Olupan</title>", "<title>Olupan – ingyenes offline edzésnapló és kalóriaszámláló</title>", 1)

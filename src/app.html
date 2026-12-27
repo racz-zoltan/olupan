@@ -7,25 +7,25 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="referrer" content="no-referrer">
 <title>Olupan</title>
-<!-- Ikonok: Lucide (ISC licenc) · Betűtípusok: Instrument Sans, Bricolage Grotesque, JetBrains Mono (SIL OFL 1.1) -->
+<!-- Ikonok: Lucide (ISC licenc) · Betűtípus: Onest (SIL OFL 1.1) -->
 <style>
 /*@FONTS@*/
 /* ===== Arculat: Kockajelszó / Táblajátékok színvilága ===== */
 :root{
-  --ui:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --display:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Consolas,Menlo,monospace;
+  --ui:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:var(--ui);
+  --mono:var(--ui); /* 3.19: egy betűtípus mindenhol, a számok egyforma szélesek (tabular-nums) */
   --kj-bg:#f6f7f9;
   --kj-bg-img:none;
-  --kj-text:#0f172a;--kj-muted:#52607a;
+  --kj-text:#0f172a;--kj-muted:#4a566e;
   --kj-border:rgba(15,23,42,.12);--kj-border-strong:rgba(15,23,42,.24);
   --kj-surface:rgba(15,23,42,.05);
   --kj-card:#ffffff;
   --kj-card-shadow:0 0 12px rgba(15,23,42,.07);--kj-card-line:rgba(15,23,42,.12);
   --kj-field:#ffffff;--kj-nav:rgba(246,247,249,.9);--kj-sheet:#ffffff;--kj-tt:#ffffff;
-  --kj-blue:#22d3ee;--kj-blue-ink:#04202a;--kj-blue-line:#0891b2;--kj-blue-soft:rgba(34,211,238,.14);
-  --kj-red:#e11d48;--kj-red-line:#f43f5e;--kj-red-soft:rgba(251,113,133,.14);--kj-red-fill:#fb7185;--kj-red-ink:#2b060d;
-  --kj-gold:#b45309;--kj-gold-line:#f59e0b;--kj-gold-soft:rgba(251,191,36,.16);
+  --kj-blue:#22d3ee;--kj-blue-ink:#04202a;--kj-blue-line:#155e75;--kj-blue-soft:rgba(34,211,238,.14);
+  --kj-red:#9f1239;--kj-red-line:#f43f5e;--kj-red-soft:rgba(251,113,133,.14);--kj-red-fill:#fb7185;--kj-red-ink:#2b060d;
+  --kj-gold:#92400e;--kj-gold-line:#f59e0b;--kj-gold-soft:rgba(251,191,36,.16);
   --kj-violet:#7c3aed;--kj-violet-soft:rgba(124,58,237,.12);
   --kj-green:#047857;--kj-green-line:#059669;--kj-green-soft:rgba(16,185,129,.14);--kj-green-fill:#34d399;--kj-green-ink:#022c22;
   --kj-track:rgba(15,23,42,.10);--kj-focus:rgba(34,211,238,.35);--kj-scrim:rgba(15,23,42,.45);
@@ -34,30 +34,31 @@
 [data-theme="dark"]{
   --kj-bg:#000000;
   --kj-bg-img:none;
-  --kj-text:#e6eaf0;--kj-muted:#9ba6b5;
+  --kj-text:#f5f5f7;--kj-muted:#a8a8ae;
   --kj-border:rgba(203,213,225,.12);--kj-border-strong:rgba(203,213,225,.26);
-  --kj-surface:rgba(255,255,255,.08);
-  --kj-card:#000000;
-  /* fekete háttéren fekete kártya, csak nagyon halvány szürke határvonallal (mint a napválasztó gombjai), derengés nélkül */
-  --kj-card-shadow:none;--kj-card-line:rgba(255,255,255,.10);
-  --kj-field:rgba(255,255,255,.06);--kj-nav:rgba(0,0,0,.86);--kj-sheet:#07090b;--kj-tt:#07090b;
+  --kj-surface:rgba(118,118,128,.24);
+  --kj-card:#1c1c1e;
+  /* 3.19: fekete háttéren sötétszürke kártya, perem és derengés nélkül */
+  --kj-card-shadow:none;--kj-card-line:transparent;
+  --kj-field:#2c2c2e;--kj-nav:rgba(0,0,0,.86);--kj-sheet:#0e0e10;--kj-tt:#1c1c1e;
   --kj-blue-line:#22d3ee;--kj-blue-soft:rgba(34,211,238,.12);
   --kj-red:#fb7185;--kj-red-line:#fb7185;--kj-red-soft:rgba(251,113,133,.12);
   --kj-gold:#fbbf24;--kj-gold-line:#fbbf24;--kj-gold-soft:rgba(251,191,36,.10);
   --kj-violet:#a78bfa;--kj-violet-soft:rgba(167,139,250,.14);
   --kj-green:#6ee7b7;--kj-green-line:#34d399;--kj-green-soft:rgba(16,185,129,.16);
   --kj-track:rgba(203,213,225,.16);--kj-focus:rgba(34,211,238,.30);--kj-scrim:rgba(8,10,14,.66);
-  --c-weight:#a3e635;--c-fat:#fb923c;--c-waist:#2dd4bf;--c-steps:#22d3ee;--c-workout:#fb7185;--c-kcal:#60a5fa;--c-protein:#a78bfa;--c-carb:#fbbf24;--c-fatm:#f472b6;--c-fiber:#34d399;--c-cardio:#f472b6;--c-volume:#dc2626;
+  --c-weight:#a3e635;--c-fat:#fb923c;--c-waist:#2dd4bf;--c-steps:#22d3ee;--c-workout:#fb7185;--c-kcal:#60a5fa;--c-protein:#a78bfa;--c-carb:#fbbf24;--c-fatm:#f472b6;--c-fiber:#34d399;--c-cardio:#f472b6;--c-volume:#ef4444;
 }
-[data-accent="orange"]{--kj-blue:#c2410c;--kj-blue-ink:#fff7ed;--kj-blue-line:#c2410c;--kj-blue-soft:rgba(234,88,12,.12);--kj-focus:rgba(234,88,12,.30)}
+[data-accent="orange"]{--kj-blue:#c2410c;--kj-blue-ink:#fff7ed;--kj-blue-line:#9a3412;--kj-blue-soft:rgba(234,88,12,.12);--kj-focus:rgba(234,88,12,.30)}
 /* Soft stílus: lágyabb, kevésbé kontrasztos – keret és fény nélküli kártyák */
-[data-theme="light"][data-soft]{--kj-bg:#d8dce1;--kj-card:#f6f6f3;--kj-sheet:#f6f6f3;--kj-tt:#f6f6f3;--kj-card-shadow:0 1px 2px rgba(15,23,42,.05);--kj-card-line:transparent;--kj-field:#ffffff;--kj-nav:rgba(216,220,225,.9)}
+/* 3.19: világos alap, szürke kártyák (inverz) */
+[data-theme="light"][data-soft]{--kj-bg:#ffffff;--kj-card:#f2f2f5;--kj-sheet:#ffffff;--kj-tt:#ffffff;--kj-card-shadow:none;--kj-card-line:transparent;--kj-field:#ffffff;--kj-nav:rgba(255,255,255,.88);--kj-text:#1c1c1e;--kj-muted:#5c5c63;--kj-surface:rgba(118,118,128,.12);--kj-border:rgba(60,60,67,.12);--kj-border-strong:rgba(60,60,67,.2);--kj-track:rgba(60,60,67,.1)}
 [data-theme="dark"][data-soft]{--kj-bg:#0f1318;--kj-card:#1e252e;--kj-sheet:#252d37;--kj-tt:#252d37;--kj-card-shadow:none;--kj-card-line:transparent;--kj-surface:rgba(255,255,255,.07);--kj-field:rgba(255,255,255,.06);--kj-nav:rgba(15,19,24,.9)}
 [data-soft] :is(.card,.reob).ssc{box-shadow:none}
 [data-theme="dark"][data-accent="orange"]{--kj-blue:#fb7a1e;--kj-blue-ink:#2a1003;--kj-blue-line:#fb923c;--kj-blue-soft:rgba(251,146,60,.16);--kj-focus:rgba(251,146,60,.34)}
-[data-accent="emerald"]{--kj-blue:#00A86B;--kj-blue-ink:#04241A;--kj-blue-line:#00A86B;--kj-blue-soft:rgba(0,168,107,.12);--kj-focus:rgba(0,168,107,.30)}
+[data-accent="emerald"]{--kj-blue:#00A86B;--kj-blue-ink:#04241A;--kj-blue-line:#006C47;--kj-blue-soft:rgba(0,168,107,.12);--kj-focus:rgba(0,168,107,.30)}
 [data-theme="dark"][data-accent="emerald"]{--kj-blue:#00D285;--kj-blue-ink:#04271B;--kj-blue-line:#00D285;--kj-blue-soft:rgba(0,210,133,.16);--kj-focus:rgba(0,210,133,.34)}
-[data-accent="pink"]{--kj-blue:#db2777;--kj-blue-ink:#ffffff;--kj-blue-line:#db2777;--kj-blue-soft:rgba(219,39,119,.12);--kj-focus:rgba(219,39,119,.30)}
+[data-accent="pink"]{--kj-blue:#db2777;--kj-blue-ink:#ffffff;--kj-blue-line:#9d174d;--kj-blue-soft:rgba(219,39,119,.12);--kj-focus:rgba(219,39,119,.30)}
 [data-theme="dark"][data-accent="pink"]{--kj-blue:#db2777;--kj-blue-ink:#ffffff;--kj-blue-line:#f472b6;--kj-blue-soft:rgba(244,114,182,.16);--kj-focus:rgba(244,114,182,.32)}
 .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}.sw-cyan{background:#22d3ee}.sw-orange{background:#c2410c}.sw-pink{background:#db2777}.sw-emerald{background:#00A86B}[data-theme=dark] .sw-emerald{background:#00D285}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -456,7 +457,6 @@ main>.card[data-wid]{content-visibility:auto;contain-intrinsic-size:auto 220px}
 /* ===== 3.12: üveg stílus újratervezése, kártyafény, futó edzés pirula =====
    Üveg: szemcsés, színes derengés (űrkorszak / éteri / japán-svájci plakátok hangulata). A szintvonalak helyett finom filmszemcse. */
 /* Kártyafény (a futó edzés pirula mintájára): felső élfény + hajszálvékony perem, világos lágy módban. Sötét éles módban csak a futó edzés pirula kap fényt. */
-html[data-theme="light"][data-soft] .card{background-image:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0) 50%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(20,30,45,.06),0 1px 2px rgba(20,30,45,.06),0 12px 26px -16px rgba(20,30,45,.26)}
 /* Futó edzés pirula */
 .runpill{--rp-bg:#1d1e21;--rp-btn:#2b2c30;--rp-tx:#fff;--rp-mut:#8d9097;--rp-rim:rgba(255,255,255,.12);
  position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;width:min(calc(100% - 24px),480px);
@@ -508,6 +508,76 @@ body.noscroll{overflow:hidden}
 #gate .gnote{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--kj-muted);background:var(--kj-surface);border-radius:12px;padding:10px 12px;margin-top:8px}#gate .gnote .ic{flex:none;margin-top:2px;stroke:var(--kj-blue-line)}
 #gate .gfoot{justify-content:space-between;margin-top:14px}#gate .gfoot .linkbtn{width:auto;margin:0;padding:0 2px;min-height:40px}
 @media (prefers-reduced-motion:reduce){.bem-d button::before,.bem-p video{transition:none}#bemO,#gate{animation:none}}
+.tblw{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.tblw>table{min-width:100%}
+tr.click:focus-visible{outline:2px solid var(--kj-blue);outline-offset:-2px}
+
+/* ===== 3.19: finomabb felület – vékonyabb ikonok, kitöltött kapszulagombok, szorosabb címek, gyűrűs makrók ===== */
+
+.ic{stroke-width:1.5}
+:root{--r-card:22px}
+@supports (corner-shape:squircle){:root{--r-card:28px}}
+.card{padding:18px;margin-bottom:12px}
+header h1{font-size:22px;letter-spacing:-.02em}
+h2{letter-spacing:-.02em}
+.htitle,.hd1,.ex-title{letter-spacing:-.015em}
+.bignum{font-size:40px;letter-spacing:-.035em}
+.midnum{font-size:22px;letter-spacing:-.025em;line-height:1.15}
+.midnum small{font-size:13px;font-weight:500;color:var(--kj-muted);letter-spacing:0;margin-left:2px}
+.dc b{font-size:24px;letter-spacing:-.03em}
+.dc span{color:var(--kj-text)}
+.stat b{letter-spacing:-.02em}
+/* gombok: keret nélküli, halványan kitöltött kapszulák; a fő művelet kiemelőszínű */
+.btn{border-color:transparent;border-radius:999px;corner-shape:round;font-weight:500}
+.btn.sm{padding:7px 14px}
+.hbtn{border:0;background:var(--kj-surface);border-radius:999px;font-weight:500}
+.hico,.iconbtn{border-color:transparent;background:var(--kj-surface)}
+/* heti sáv: dobozok helyett betű és szám; a kiválasztott nap kitöltött kör, alatta a napi pöttyök */
+.wk{gap:2px;margin-bottom:16px}
+.wk .d{border:0;background:none;padding:2px 0;gap:3px;border-radius:12px}
+.wk .d.t,.wk .d.sel:not(.t){background:none;border:0;box-shadow:none}
+.wk .dn{font:500 17px var(--ui);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.wk .d.t .dn{color:var(--kj-blue-line);font-weight:600}
+.wk .d.sel .dn{background:var(--kj-blue);color:var(--kj-blue-ink);font-weight:600}
+.wk .d:active .dn{transform:scale(.94)}
+.wk .dots{height:4px;gap:3px}.wk .dots i{width:4px;height:4px}
+/* testadat-kártya */
+.bk{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--kj-muted);margin-bottom:6px;white-space:nowrap}
+.bk .ic{width:15px;height:15px;vertical-align:0}
+.stp{height:4px;border-radius:2px;background:var(--kj-track);margin-top:8px;overflow:hidden}.stp i{display:block;height:100%;border-radius:2px;background:var(--c-steps)}
+/* makrók: gyűrű + szám, két oszlopban */
+.macs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin-top:18px}
+.mac{flex-direction:row;align-items:center;gap:10px}
+.mring{position:relative;width:42px;height:42px;flex:none;display:grid;place-items:center;color:var(--mc)}
+.mring>svg:first-child{position:absolute;inset:0;width:42px;height:42px}
+.mring .ic{width:17px;height:17px;vertical-align:0}
+.mtr{fill:none;stroke:color-mix(in srgb,var(--mc) 16%,transparent);stroke-width:3}
+.mpr{fill:none;stroke:var(--mc);stroke-width:3;stroke-linecap:round;transition:stroke-dasharray .4s var(--ease-out)}
+.mtx{display:flex;flex-direction:column;min-width:0}
+.ml{font-size:12px}
+.mv{font:600 16px var(--ui);color:var(--kj-text);letter-spacing:-.015em}.mv b{font-weight:600}.mv small{font-size:12px;font-weight:400;color:var(--kj-muted);letter-spacing:0}
+.mac.over .mv b{color:var(--kj-red)}
+.mbadge{position:static;display:inline-block;margin-left:2px;padding:0 6px;border-radius:999px;background:var(--kj-red-soft);color:var(--kj-red);font:600 11px/17px var(--ui);vertical-align:1px}
+@media (prefers-reduced-motion:reduce){.mpr{transition:none}}
+
+body{font-variant-numeric:tabular-nums}
+/* 3.19b: a vázlat szerinti főoldal – „Olupan” cím, gombok jobbra, „Edzés” szakasz egysoros kártyákkal */
+.onhome header{border-bottom-color:transparent}
+.onhome #hdr{display:flex;gap:8px;align-items:center}
+.hd1.brand{font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.onhome .hico{width:38px;height:38px;border-radius:50%}
+.secth{display:flex;align-items:baseline;justify-content:space-between;margin:20px 4px 8px}
+.secth h2{margin:0;font-size:20px;font-weight:600;letter-spacing:-.025em}
+.secth .linkbtn{width:auto;margin:0;padding:0;font-weight:500}
+.wrow{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+.wrow .wbg{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--kj-blue-soft);color:var(--kj-blue-line)}
+.wrow .wtx{flex:1;min-width:0;display:flex;flex-direction:column}
+.wrow .wtx b{font-size:16px;font-weight:600;letter-spacing:-.012em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrow>.ic:last-child{color:var(--kj-muted)}
+.wpr{display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:600;color:var(--kj-gold)}
+.hbtns{display:flex;gap:8px;margin:4px 0 0}
+.hbtns .btn{height:50px;font-size:16px;padding:0 20px}.hbtns .btn.p{flex:1}
+.wdet{background:transparent;padding:0;margin:0}
 </style>
 </head>
 <body>
@@ -571,7 +641,8 @@ function applyLang(){LANG=S.settings.lang||detectLang();document.documentElement
   const am=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(am)am.content=nm;trWatch();trNode(document.body)}
 function setLang(v){if(!['hu','en'].includes(v))return;S.settings.lang=v;save();location.reload()}
 const fmtF=(n,d=1)=>n==null||isNaN(n)?'–':(+n).toLocaleString(LOC(),{minimumFractionDigits:d,maximumFractionDigits:d});
-const fmt=(n,d=1)=>n==null||isNaN(n)?'–':(+n).toLocaleString(LOC(),{maximumFractionDigits:d});
+/* 3.19: a négyjegyű számokat is tagoljuk (1 240), mint a vázlatban; a magyar alapbeállítás csak 10 000-től tagol */
+const fmt=(n,d=1)=>{if(n==null||isNaN(n))return'–';let t=(+n).toLocaleString(LOC(),{maximumFractionDigits:d});if(LANG!=='en')t=t.replace(/^(-?)(\d)(\d{3})(?=$|,)/,'$1$2\u00a0$3');return t};
 const sgn=(n,d=1)=>{if(n==null||isNaN(n))return'–';const r=Math.round(n*10**d)/10**d;return(r>0?'+':r<0?'−':'±')+fmtF(Math.abs(r),d)};
 const fmtShort=v=>v>=1e4?fmt(v/1000,0)+'k':v>=1000?fmt(v/1000,1)+'k':fmt(v,1);
 const e1rm=(w,r)=>!w||!r?0:(r===1?w:w*(1+r/30)); // Epley
@@ -646,7 +717,7 @@ const DEF_TPL=[
 const TPL_NOTE={'Kettlebell szuperszett A – erő':'Szuperszett: a párok két gyakorlatát pihenő nélkül csináld egymás után, utána 60–90 mp pihenő, majd jöhet a pár következő köre. A párok ellentétes mozgásokat kötnek össze (láb + húzás, nyomás + csípő, oldalirányú törzs + elülső törzs), így az egyik izomcsoport pihen, amíg a másik dolgozik. Egykezes gyakorlatnál az ismétlésszám kezenként értendő.','Kettlebell szuperszett B – lendítés és erő':'Szuperszett: a párok két gyakorlatát pihenő nélkül csináld egymás után, utána 60–90 mp pihenő. Az első pár robbanékony csípőmunkát (swing) köt össze felsőtestes nyomással, a második nyomást húzással, a harmadik guggolást törzsmunkával. A swinget csak akkor tedd az edzés elejére ilyen formában, ha a technikád biztos; különben előbb gyakorold külön. Egykezes gyakorlatnál az ismétlésszám kezenként értendő.','R3 – Szerda: láb':'Ha marad idő, a végére jöhet egy kis vállkiegészítés (pl. oldalemelés).','Tabata (HIIT) – saját testsúly':'Tabata: gyakorlatonként 8 kör – 20 mp maximális tempó, 10 mp pihenő (a pihenőidő 10 mp-re van állítva). A gyakorlatok között 1 perc pihenő. Sorozatonként a 20 mp alatt elért ismétlésszámot rögzítsd.'};
 const TPL_VER=n=>n.startsWith('Kettlebell szuperszett')?9:/^R\d – /.test(n)?7:n.startsWith('Tabata')?6:n.startsWith('Kardió')?5:n.startsWith('Kézisúlyzó')?4:n.startsWith('Saját testsúly')?3:n.startsWith('Kettlebell')?2:0; // melyik adatverzióban jelent meg
 /* Az app kiadási száma (felhasználói verzió); a gyorsítótár-verzió ettől függetlenül a tartalom hash-e */
-const APP_VER='3.17';
+const APP_VER='3.19';
 const DATA_V=11;
 /* Beépített EMOM-sablonok: [név, {össz idő, kör utáni pihenő (perc)}, állomások: [[gyakorlat, ismétlés], …]]. A súlyt indításkor a saját harang-/súlyzólistából és az előzményekből tölti. */
 const DEF_EMOM=[
@@ -1416,6 +1487,15 @@ function addFreq(i){const m=qList[i];if(!m)return;S.meals.push(Object.assign({},
 /* ===== Saját párbeszédablakok (alert/confirm/prompt helyett) ===== */
 let dlgResolve=null,dlgDefault=null;
 function dlg(html,def=null){if(dlgResolve)dlgClose(dlgDefault);return new Promise(res=>{dlgResolve=res;dlgDefault=def;$('#dlgBox').innerHTML=html;$('#dlg').classList.add('on');setTimeout(()=>{const f=$('#dlgBox [autofocus]')||$('#dlgBox .btn.p,#dlgBox .btn.danger');f&&f.focus()},40)})}
+/* Akadálymentesség: amíg párbeszédablak (modális lap, megerősítés, bemutató, telepítési útmutató) van nyitva, a mögötte lévő rész inert:
+   Tabbal nem lehet kiszökni belőle, és a képernyőolvasó sem olvassa a takart tartalmat. A megerősítő ablak a modális lapot is letakarja. */
+function syncInert(){const dlg=$('#dlg')?.classList.contains('on'),top=!!($('#bemO')||$('#gate')),mod=$('#modal')?.classList.contains('on'),any=dlg||top||mod;
+  for(const el of [document.querySelector('header'),$('main'),$('#restbar'),$('#runpill')])if(el)el.inert=!!any;
+  const m=$('#modal');if(m)m.inert=!!(dlg||top);if(top){const d=$('#dlg');if(d)d.inert=false}}
+new MutationObserver(syncInert).observe(document.body,{childList:true,subtree:false,attributes:true,attributeFilter:['class'],attributeOldValue:false});
+document.addEventListener('DOMContentLoaded',()=>{for(const id of ['modal','dlg']){const el=$('#'+id);if(el)new MutationObserver(syncInert).observe(el,{attributes:true,attributeFilter:['class']})}});
+/* Billentyűzet: a nem gomb, de kattintható elemek (pl. táblázatsorok) Enterrel és Szóközzel is működnek */
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-click][tabindex]:not(button):not(a):not(input):not(select):not(textarea)')){e.preventDefault();e.target.click()}});
 function dlgClose(v){$('#dlg').classList.remove('on');const r=dlgResolve;dlgResolve=null;r&&r(v)}
 function ask(msg,{title='Megerősítés',ok='Rendben',cancel='Mégse',danger=false,okSecondary=false}={}){
   return dlg(`<h2>${esc(title)}</h2><p>${msg}</p><div class="row end">${cancel===false?'':`<button class="btn" data-click="dlgClose(false)">${cancel}</button>`}<button class="btn ${danger?'danger':okSecondary?'':'p'}" data-click="dlgClose(true)">${ok}</button></div>`,false)}
@@ -1657,9 +1737,11 @@ const BACK_LBL={home:'Ma',food:'Étkezés',workout:'Edzések',body:'Test',stats:
 function render(){document.documentElement.classList.toggle('onhome',tab==='home');
   const home=tab==='home';
   if(home){const d=pYmd(homeDay),wd=d.toLocaleDateString(LOC(),{weekday:'long'});
-    $('#hl').innerHTML=`<button class="hico" data-click="go('more')" aria-label="Beállítások">${I('settings','sm')}</button><button class="hico" data-click="go('stats')" aria-label="Statisztika">${I('chart-no-axes-combined','sm')}</button>${(S.shop||[]).some(x=>!x.done)?`<button class="hico" data-click="openShop()" aria-label="${L('Bevásárlólista','Shopping list')}">${I('shopping-basket','sm')}</button>`:''}${menuHdrBtn()}`;
-    $('#title').innerHTML=`<span class="hd1">${esc(wd.charAt(0).toUpperCase()+wd.slice(1))}</span><span class="hd2">${esc(d.toLocaleDateString(LOC(),menuActive()&&(S.shop||[]).some(x=>!x.done)?{month:'short',day:'numeric'}:{year:'numeric',month:'long',day:'numeric'}))}</span>`;
-    $('#hdr').innerHTML=`<button class="hbtn" data-click="todayOrCal()" aria-label="${homeDay===today()?L('Naptár megnyitása','Open calendar'):L('Ugrás a mai napra','Go to today')}">${I('calendar-days','sm')}<span>Ma</span></button>`;
+    $('#hl').innerHTML='';
+    const hBtns=`${(S.shop||[]).some(x=>!x.done)?`<button class="hico" data-click="openShop()" aria-label="${L('Bevásárlólista','Shopping list')}">${I('shopping-basket','sm')}</button>`:''}${menuHdrBtn()}<button class="hico" data-click="go('stats')" aria-label="Statisztika">${I('chart-no-axes-combined','sm')}</button><button class="hico" data-click="go('more')" aria-label="Beállítások">${I('settings','sm')}</button>`;
+    /* 3.19: a főoldalon az app neve a cím; más napon alatta a nap, mert a heti sáv csak a napszámot mutatja */
+    $('#title').innerHTML=`<span class="hd1 brand">Olupan</span>${homeDay!==today()?`<span class="hd2">${esc(d.toLocaleDateString(LOC(),{month:'long',day:'numeric'}))}, ${esc(wd)}</span>`:''}`;
+    $('#hdr').innerHTML=hBtns+`<button class="hbtn" data-click="todayOrCal()" aria-label="${homeDay===today()?L('Naptár megnyitása','Open calendar'):L('Ugrás a mai napra','Go to today')}">${I('calendar-days','sm')}<span>Ma</span></button>`;
   }else{
     const toSet=tab==='more'&&setSub;
     $('#hl').innerHTML='';const backB=backHtml();
@@ -1746,7 +1828,7 @@ function vHome(){
   const dn=LANG==='en'?['Mo','Tu','We','Th','Fr','Sa','Su']:['H','K','Sze','Cs','P','Szo','V'];
   let h=deskCard()+holiChip()+`<div class="wk">`;
   for(let i=0;i<7;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-off+i),k=ymd(x);
-    h+=`<button class="d${k===td?' t':''}${k===homeDay?' sel':''}${k>td?' f':''}" data-click="setDay('${k}')" aria-label="${esc(x.toLocaleDateString(LOC(),{month:'long',day:'numeric',weekday:'long'}))}" aria-current="${k===homeDay?'date':'false'}"><span class="dw">${dn[i]}</span><span class="dn">${x.getDate()}</span></button>`}
+    h+=`<button class="d${k===td?' t':''}${k===homeDay?' sel':''}${k>td?' f':''}" data-click="setDay('${k}')" aria-label="${esc(x.toLocaleDateString(LOC(),{month:'long',day:'numeric',weekday:'long'}))}" aria-current="${k===homeDay?'date':'false'}"><span class="dw">${dn[i]}</span><span class="dn">${x.getDate()}</span><span class="dots">${dayDots(k,M)}</span></button>`}
   h+=`</div>`;
   if(isT)h+=installCard()+notices();
   h+=kcalCard(M);
@@ -1783,8 +1865,8 @@ function kcalViz(ms,head){
   const s=sumMeals(ms),t=targets(),g=t.kcal;
   const rem=g?g-s.kcal:null,pct=g?Math.max(0,Math.min(100,rem/g*100)):(s.kcal?0:100),over=g?s.kcal-g:0,big=!!g&&over>g*.1;
   const center=!g?`<b>–</b><span>${L('nincs keret','no target')}</span>`:rem>=0?`<b>${fmt(rem,0)}</b><span>kcal maradt</span>`:`<b>${Math.round(s.kcal/g*100)}%</b><span>a keretből</span>`;
-  const macs=MACS.map(([k,l,ic,cv])=>{const v=s[k]||0,goal=t[k],p=goal?Math.min(100,v/goal*100):0,ov=goal&&k!=='fib'&&v>goal?Math.round(v-goal):0;
-    return`<div class="mac${ov?' over':''}" style="--mc:var(${cv})"><div class="mbox"><div class="mfill" style="transform:scaleY(${(p/100).toFixed(3)})"></div><div class="mic">${I(ic)}<div class="mclip" style="height:${p.toFixed(1)}%"><svg class="ic filled"><use href="#i-${ic}"/></svg></div></div>${ov?`<span class="mbadge">+${ov}</span>`:''}</div><span class="ml">${l}</span><span class="mv"><b>${fmt(v,0)}</b>${goal?`/${goal}`:''} g</span></div>`}).join('');
+  const macs=MACS.map(([k,l,ic,cv])=>{const v=s[k]||0,goal=t[k],p=goal?Math.min(100,v/goal*100):0,ov=goal&&k!=='fib'&&v>goal?Math.round(v-goal):0,C=2*Math.PI*18;
+    return`<div class="mac${ov?' over':''}" style="--mc:var(${cv})"><span class="mring"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="18" class="mtr"/><circle cx="21" cy="21" r="18" class="mpr" stroke-dasharray="${(C*p/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 21 21)"/></svg>${I(ic)}</span><span class="mtx"><span class="ml">${l}</span><span class="mv"><b>${fmt(v,0)}</b>${goal?` <small>/ ${goal} g</small>`:' <small>g</small>'}${ov?` <span class="mbadge">+${ov}</span>`:''}</span></span></div>`}).join('');
   return`<div class="kc"><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px">
     ${head}
     <div><div class="bignum">${fmt(s.kcal,0)}</div><div class="small mut">kcal elfogyasztva</div></div>
@@ -1800,14 +1882,14 @@ function kcalCard(M){
 }
 function bodyCard(M){const b=M.bMap[homeDay],list=S.body.filter(x=>hasMeas(x)||x.steps!=null).map(x=>x.date);
   const st=b?.steps,goal=S.settings.stepGoal||0;
-  const stepC=`<div><div class="midnum">${st!=null?fmt(st,0):'–'}</div><div class="small mut">${goal?`/ ${fmt(goal,0)} `:''}lépés</div></div>`;
+  const stepC=`<div><div class="bk">${I('footprints','sm')}${L('Lépés','Steps')}</div><div class="midnum">${st!=null?fmt(st,0):'–'}</div>${goal?`<div class="small mut">/ ${fmt(goal,0)}</div><div class="stp"><i style="width:${st!=null?Math.min(100,st/goal*100).toFixed(1):0}%"></i></div>`:''}</div>`;
 
   let inner;
   if(hasMeas(b)){const prev=S.body.filter(x=>x.date<homeDay&&x.weight!=null).sort((x,y)=>x.date<y.date?1:-1)[0];
     const dw=b.weight!=null&&prev?b.weight-prev.weight:null;
-    const c=(v,u,extra='')=>`<div><div class="midnum">${v==null?'–':hu(v,1)}</div><div class="small mut">${u}${extra}</div></div>`;
-    inner=`<div class="grid3h">${c(b.weight,'kg',dw!=null&&Math.abs(dw)>=.05?` · <span style="color:${dw<0?'var(--kj-green)':'var(--kj-gold)'}">${sgn(dw)}</span>`:'')}${c(b.fat,'% testzsír')}${stepC}</div>`}
-  else{const lw=lastWeight();inner=`<div class="grid3h"><div style="grid-column:span 2"><div class="midnum" style="color:var(--kj-muted)">${lw?hu(lw,1):'–'}</div><div class="small mut">${lw?L('kg · utolsó mérés','kg · last weigh-in'):L('nincs mérés','no weigh-in')}</div></div>${stepC}</div>`}
+    const c=(k,v,u,extra='')=>`<div><div class="bk">${k}</div><div class="midnum">${v==null?'–':hu(v,1)+`<small>${u}</small>`}</div>${extra}</div>`;
+    inner=`<div class="grid3h">${c(I('scale','sm')+L('Testsúly','Weight'),b.weight,'kg',dw!=null&&Math.abs(dw)>=.05?`<div class="small" style="color:${dw<0?'var(--kj-green)':'var(--kj-gold)'}">${sgn(dw)}</div>`:'')}${c(L('Testzsír','Body fat'),b.fat,'%')}${stepC}</div>`}
+  else{const lw=lastWeight();inner=`<div class="grid3h"><div style="grid-column:span 2"><div class="bk">${I('scale','sm')}${lw?L('Utolsó mérés','Last weigh-in'):L('Testsúly','Weight')}</div><div class="midnum" style="color:var(--kj-muted)">${lw?hu(lw,1):'–'}${lw?'<small>kg</small>':''}</div>${lw?'':`<div class="small mut">${L('nincs mérés','no weigh-in')}</div>`}</div>${stepC}</div>`}
 
   const br=bodyRange(),tc=targetCheck(S.profile.targetWeight);
   const rng=br&&tc&&tc.lvl==='bad'?`<div class="small" style="color:var(--kj-red);margin-top:14px">${I('triangle-alert','sm')} ${L('A célsúlyod az egészséges tartomány alatt van – nézd meg a profilban.','Your target weight is below the healthy range – check your profile.')}</div>`:'';
@@ -1818,21 +1900,26 @@ function workoutSection(M){
   const nav=dayNav(Object.keys(M.wDay)),pl=plans()[homeDay],pt=pl&&S.templates.find(t=>t.id===pl);
   let h='';
   const showPlan=pt&&(future||(isT&&!S.active));
-  if(dw.length){h+=nav+dw.map(w=>workoutCard(w,true,true)).join('')}
+  h+=`<div class="secth"><h2>${L('Edzés','Training')}</h2><button class="linkbtn" data-click="go('workout')">${L('Edzések','Training')} ${I('chevron-right','sm')}</button></div>`;
+  if(dw.length){h+=nav+dw.map(wRow).join('')}
   if(showPlan){const {lastOf}=lastUse(),sets=pt.items.reduce((n,i)=>n+(i.sets||0),0);
     h+=`<div class="card hcard" data-click="go('workout')" role="button" tabindex="0" aria-label="Mai edzés">
     <div class="row" style="flex-wrap:nowrap;align-items:baseline"><div class="htitle" style="flex:1;min-width:0">${esc(T(pt.name))}</div><button class="linkbtn" style="margin:0;padding:0;width:auto;flex:none" data-click="openPlan()">${I('arrow-left-right','sm')} Csere</button></div>
     <div class="small mut" style="margin-top:4px">${pt.items.length} ${L('gyakorlat','exercises')} · ${sets} ${L('sorozat','sets')}${lastOf[pt.id]?' · '+L('utoljára','last')+' '+relDay(lastOf[pt.id]):''}</div>
     <div class="small mut" style="margin-top:8px;line-height:1.5">${pt.items.map(i=>esc(exName(i.exId))).join(' · ')}</div>
-    ${isT?`<button class="btn p block" style="margin-top:12px" data-click="startPlanned()">${I('flame','sm')} Edzés indítása</button>`:''}</div>`}
-  if(!showPlan&&!dw.length&&!(S.active&&isT)){
+</div>`}
+  if(!showPlan&&!dw.length&&!isT){
     h+=`<div class="card restcard" data-click="go('workout')" role="button" tabindex="0" aria-label="${L('Edzések','Training')}">${nav}
     <div class="htitle mut">${homeDay<td?'Nem volt edzés':'Pihenőnap'}</div>
-    ${homeDay<td?'':`<div class="small mut" style="margin-top:4px">${future?'Erre a napra nincs tervezett edzés.':'Ma nincs tervezett edzés.'}</div><button class="btn block" style="margin-top:12px;border-color:var(--kj-blue-line);color:var(--kj-blue-line)" data-click="openPlan()">${I('plus','sm')} ${isT?'Tervezd meg a mai edzést':'Edzés tervezése'}</button>`}</div>`}
-  if(isT&&dw.length&&!S.active&&!showPlan)h+=`<button class="linkbtn" data-click="openPlan()">${I('plus','sm')} Még egy edzés</button>`;
-  h+=`<div class="row" style="justify-content:center;gap:18px;flex-wrap:nowrap"><button class="linkbtn" style="width:auto" data-click="go('workout')">Edzések ${I('chevron-right','sm')}</button>${S.workouts.length?`<button class="linkbtn" style="width:auto" data-click="openHist()">${I('history','sm')} Edzéstörténet</button>`:''}</div>`;
+    ${homeDay<td?'':`<div class="small mut" style="margin-top:4px">Erre a napra nincs tervezett edzés.</div><button class="btn block" style="margin-top:12px" data-click="openPlan()">${I('plus','sm')} Edzés tervezése</button>`}</div>`}
+  /* ma: üres edzés és indítás (terv szerint, vagy a választóval); futó edzés közben nincs */
+  if(isT&&!S.active)h+=`<div class="hbtns"><button class="btn" data-click="planEmptyNow()">${L('Üres edzés','Empty workout')}</button><button class="btn p" data-click="${pt?'startPlanned()':'openPlan()'}">${I('flame','sm')} ${L('Edzés indítása','Start workout')}</button></div>`;
   return h;
 }
+/* Elvégzett edzés a főoldalon: egy sor; koppintásra a részletek (ismétlés, sablonként, törlés) ablakban */
+function wRow(w){const mins=Math.max(1,Math.round((w.end-w.start)/60000)),v=wVolume(w),cm=wCardioMin(w);
+  return`<div class="card hcard wrow" data-click="openWDet('${w.id}')" role="button" tabindex="0" aria-label="${esc(w.name)} – ${L('részletek','details')}"><span class="wbg">${I('check')}</span><span class="wtx"><b>${esc(w.name)}</b><span class="small mut">${w.exercises.length} ${L('gyakorlat','exercises')} · ${mins} perc${v?` · ${fmt(v,0)} kg`:cm?` · ${fmt(cm,0)} perc kardió`:''}</span></span>${w.prs?.length?`<span class="wpr" aria-label="${w.prs.length} ${L('rekord','PRs')}">${I('trophy','sm')}${w.prs.length}</span>`:''}${I('chevron-right','sm')}</div>`}
+function openWDet(id){const w=S.workouts.find(x=>x.id===id);if(w)openModal(workoutCard(w,true).replace('<div class="card"','<div class="card wdet"'))}
 function openFood(){foodDate=homeDay;go('food')}
 function openBody(){bodyDate=homeDay;go('body')}
 /* Mai edzés tervezése: sablon kiválasztása az Edzéseim és a Sablonok közül */
@@ -1933,10 +2020,10 @@ function vMethods(){const en=LANG==='en',X=(h,e)=>en?e:h,f=v=>String(v).replace(
   return`<div class="hint" style="margin:0 4px 12px">${X('Az Olupan minden számítása nyílt: alább a képletek, a szorzók és a korlátok, pontosan azokkal az értékekkel, amelyekkel az app számol. Ezek becslések, nem orvosi vagy dietetikai mérések.','Every calculation in Olupan is open: below are the formulas, factors and limits, with exactly the values the app uses. These are estimates, not medical or dietetic measurements.')}</div>`
   +sec(X('Energiaigény','Energy needs'),`<p>${X('Alapanyagcsere (BMR): Mifflin–St Jeor-egyenlet.','Basal metabolic rate (BMR): Mifflin–St Jeor equation.')}</p>
   ${fx(X('Férfi: BMR = 10 × súly (kg) + 6,25 × magasság (cm) − 5 × életkor + 5\nNő:    BMR = 10 × súly (kg) + 6,25 × magasság (cm) − 5 × életkor − 161\n\nNapi energiaigény (TDEE) = BMR × aktivitási szorzó','Male:   BMR = 10 × weight (kg) + 6.25 × height (cm) − 5 × age + 5\nFemale: BMR = 10 × weight (kg) + 6.25 × height (cm) − 5 × age − 161\n\nDaily energy needs (TDEE) = BMR × activity factor'))}
-  <table class="tbl"><tr><th>${X('Aktivitás','Activity')}</th><th>${X('Szorzó','Factor')}</th></tr>${ACT_LV.map(([v,l])=>`<tr><td>${esc(T(l))}</td><td class="mono">${f(v)}</td></tr>`).join('')}</table>
+  <div class="tblw"><table class="tbl"><tr><th>${X('Aktivitás','Activity')}</th><th>${X('Szorzó','Factor')}</th></tr>${ACT_LV.map(([v,l])=>`<tr><td>${esc(T(l))}</td><td class="mono">${f(v)}</td></tr>`).join('')}</table></div>
   <p>${X('A súly a legutóbbi mérés. A javaslat csak felnőttekre (18+) vonatkozik.','Weight is the latest measurement. The suggestion applies to adults (18+) only.')}</p>`)
   +sec(X('Napi keret és makrók','Daily target and macros'),`${fx(X('Javasolt napi érték = TDEE + célkorrekció, 50 kcal-ra kerekítve\nMinimum: nő 1200 kcal, férfi 1500 kcal\nSaját érték: legalább '+KCAL_MIN+' kcal, és legfeljebb '+DEF_MAX+' kcal-lal a TDEE alatt; ha 500 kcal-lal a javasolt alatt van, megerősítést kér','Suggested daily value = TDEE + goal adjustment, rounded to 50 kcal\nMinimum: female 1200 kcal, male 1500 kcal\nCustom value: at least '+KCAL_MIN+' kcal, and at most '+DEF_MAX+' kcal below TDEE; asks for confirmation if 500 kcal below the suggestion'))}
-  <table class="tbl"><tr><th>${X('Cél','Goal')}</th><th>${X('Korrekció (kcal, enyhe/közepes/gyors)','Adjustment (kcal, mild/moderate/fast)')}</th><th>${X('Fehérje g/ttkg','Protein g/kg')}</th><th>${X('Zsír','Fat')}</th></tr>${goals}</table>
+  <div class="tblw"><table class="tbl"><tr><th>${X('Cél','Goal')}</th><th>${X('Korrekció (kcal, enyhe/közepes/gyors)','Adjustment (kcal, mild/moderate/fast)')}</th><th>${X('Fehérje g/ttkg','Protein g/kg')}</th><th>${X('Zsír','Fat')}</th></tr>${goals}</table></div>
   ${fx(X('Fehérje = referencia-testsúly × g/ttkg\n  referencia-testsúly = min(súly, 27,5 × magasság(m)²)\nZsír = keret × zsírarány ÷ 9, de legalább 0,6 g/ttkg\nSzénhidrát = (keret − fehérje × 4 − zsír × 9) ÷ 4\nRost = keret ÷ 1000 × 14 g, de legalább 25 g\nEnergiatartalom: fehérje és szénhidrát 4, zsír 9 kcal/g','Protein = reference weight × g/kg\n  reference weight = min(weight, 27.5 × height(m)²)\nFat = target × fat share ÷ 9, but at least 0.6 g/kg\nCarbs = (target − protein × 4 − fat × 9) ÷ 4\nFiber = target ÷ 1000 × 14 g, but at least 25 g\nEnergy: protein and carbs 4, fat 9 kcal/g'))}
   <p>${X('A referencia-testsúly (BMI 27,5 felett) gyakorlati közelítés, hogy túlsúlynál ne a teljes testsúlyra számoljunk fehérjét. A napi bevitel a keret ±10%-án belül számít „rendben”-nek.','The reference weight (above BMI 27.5) is a practical approximation so protein isn’t calculated on total body weight when overweight. Daily intake within ±10% of the target counts as “on track”.')}</p>`)
   +sec(X('Adaptív keret','Adaptive target'),`${fx(X('Tényleges energiaigény = átlagos bevitel − súlytrend (kg/hét) × 7700 ÷ 7\n\nFeltétel: az elmúlt 28 napból ≥ 14 rögzített nap (≥ 800 kcal),\n          ≥ 8 mérés legalább 14 nap alatt\nÚj keret = tényleges energiaigény + célkorrekció\nLépésenként legfeljebb ±250 kcal; alsó korlát: a minimum és a képlet szerinti\nenergiaigény 70%-a közül a nagyobb\nHa a becslés a BMR alatt van (valószínűleg hiányos napló), nem javasol csökkentést','Actual energy needs = average intake − weight trend (kg/week) × 7700 ÷ 7\n\nRequires: in the last 28 days ≥ 14 logged days (≥ 800 kcal),\n          ≥ 8 weigh-ins over at least 14 days\nNew target = actual energy needs + goal adjustment\nAt most ±250 kcal per step; lower limit: the larger of the minimum and\n70% of the formula energy needs\nIf the estimate is below BMR (probably incomplete log), no decrease is suggested'))}
@@ -2472,12 +2559,12 @@ function vActive(){
     <button class="restbtn ${custom?'custom':''}" data-click="setExRest('${e.exId}')" title="Pihenőidő ennél a gyakorlatnál">${I('timer','sm')} ${fmtSec(exRest(e.exId))}${custom?'':' · alap'}</button></div>
     ${a.exercises.length>1?`<button type="button" class="btn sm ico" data-reo="${i}" aria-label="${L('Áthelyezés: tartsd nyomva, majd húzd','Reorder: press and hold, then drag')}" title="${L('Tartsd nyomva az áthelyezéshez','Press and hold to reorder')}">${I('arrow-up-down','sm')}</button>`:''}<button class="btn sm ico" data-click="swapEx(${i})" aria-label="${L('Csere másik gyakorlatra','Swap for another exercise')}" title="${L('Csere','Swap')}">${I('arrow-left-right','sm')}</button><button class="btn sm ico d" data-click="rmEx(${i})" aria-label="Eltávolítás">${I('x','sm')}</button></div>
     ${(()=>{const sg=suggestFor(e.exId,e.reps,e.sets.filter(s=>!s.wu).length);return sg?`<div class="sugg">${I('trending-up','sm')}<span><span>Javaslat:</span> <b class="mono">${sg.txt}</b><br><span class="mut small">${sg.why}</span></span><button class="btn sm" data-click="applySugg(${i})">Kitöltés</button></div>`:''})()}
-    <table class="sets"><tr><th>#</th><th>Előző</th><th>${cd?'km':kd==='strength'?'kg':'+kg'}</th><th>${cd?'Perc':kd==='time'?'Mp':'Ism.'}</th><th></th></tr>
+    <div class="tblw"><table class="sets"><tr><th>#</th><th>Előző</th><th>${cd?'km':kd==='strength'?'kg':'+kg'}</th><th>${cd?'Perc':kd==='time'?'Mp':'Ism.'}</th><th></th></tr>
     ${(()=>{let k=0,wi=0,ni=0;const pW=prev.filter(x=>x.wu),pN=prev.filter(x=>!x.wu);return e.sets.map((s,j)=>{const pj=s.wu?pW[wi++]:pN[ni++],p=pj||(s.wu?null:pN[pN.length-1]),no=s.wu?'B':(++k,SET_TAG[s.st]||k);return `<tr class="${s.done?'done':''}${s.wu?' wu':s.st==='d'?' dr':s.st==='f'?' fl':''}" id="r${i}_${j}"><td><button class="setno" data-click="toggleWu(${i},${j})" aria-label="${s.wu?L('Bemelegítő sorozat – koppints: drop','Warm-up set – tap: drop set'):s.st==='d'?L('Drop sorozat – koppints: failure','Drop set – tap: failure'):s.st==='f'?L('Failure sorozat – koppints: normál','Failure set – tap: normal'):L('Koppints: bemelegítő sorozat','Tap: warm-up set')}">${no}</button></td><td class="mut pvc"><span class="pv">${pj?setStr(pj,cd,kd):'–'}</span><button class="rmx" data-click="rmSetAt(${i},${j})" aria-label="${L('Sorozat törlése','Delete set')}">${I('x','sm')}</button></td>
       <td><input type="text" inputmode="decimal" autocomplete="off" value="${hu(s.w,2)}" placeholder="${p?hu(p.w,2):''}" class="clr" data-input="setVal(${i},${j},'w',this.value)" aria-label="${cd?'Táv (km)':kd==='strength'?'Súly':'Pluszsúly'}"></td>
       <td><input type="number" inputmode="numeric" step="1" min="0" value="${s.r}" placeholder="${p?p.r:''}" class="clr" data-input="setVal(${i},${j},'r',this.value)" aria-label="${cd?'Idő (perc)':kd==='time'?'Idő (mp)':'Ismétlés'}"></td>
       <td>${swRow===`${i}_${j}`?`<button class="chk rmsw" data-click="rmSetAt(${i},${j})" aria-label="${L('Sorozat eltávolítása','Remove set')}">${I('x','sm')}</button>`:`<button class="chk" data-click="toggleSet(${i},${j})" aria-label="Sorozat kész">${I('check','sm')}</button>`}</td></tr>`}).join('')})()}
-    </table><div class="row" style="margin-top:8px"><button class="btn sm" data-click="addSet(${i})">${I('plus','sm')} Sorozat</button>${isBarbell(e.exId)?`<button class="btn sm" data-click="plateCalc(${i})">${I('disc','sm')} Tárcsák</button>`:kd==='strength'&&!cd&&['db','mach','kb'].includes(exEquip(e.exId))?`<button class="btn sm" data-click="warmCalc(${i})">${I('flame','sm')} Bemelegítés</button>`:''}${i<a.exercises.length-1?`<button class="btn sm${e.ss?' sson':''}" data-click="toggleSS(${i})" aria-pressed="${!!e.ss}" aria-label="Szuperszett a következő gyakorlattal">${I('link','sm')}</button>`:''}<span class="sp"></span>
+    </table></div><div class="row" style="margin-top:8px"><button class="btn sm" data-click="addSet(${i})">${I('plus','sm')} Sorozat</button>${isBarbell(e.exId)?`<button class="btn sm" data-click="plateCalc(${i})">${I('disc','sm')} Tárcsák</button>`:kd==='strength'&&!cd&&['db','mach','kb'].includes(exEquip(e.exId))?`<button class="btn sm" data-click="warmCalc(${i})">${I('flame','sm')} Bemelegítés</button>`:''}${i<a.exercises.length-1?`<button class="btn sm${e.ss?' sson':''}" data-click="toggleSS(${i})" aria-pressed="${!!e.ss}" aria-label="Szuperszett a következő gyakorlattal">${I('link','sm')}</button>`:''}<span class="sp"></span>
     <span class="mut small">${pb&&cd?`${I('trophy','sm')} <span class="mono">${pb.w?fmt(pb.w,1)+' km · ':''}${pb.r} perc</span>`:pb&&kd==='time'?`${I('trophy','sm')} <span class="mono">${pb.r} mp</span>`:pb&&kd==='reps'?`${I('trophy','sm')} <span class="mono">${pb.r} ism.${pb.w?' · +'+fmt(pb.w)+' kg':''}</span>`:pb?(pb.w?`${I('trophy','sm')} <span class="mono">${fmt(pb.w)} kg · 1RM ~${fmt(pb.e,0)}</span>`:`${I('trophy','sm')} <span class="mono">${pb.r} ism.</span>`):'Első alkalom'}</span></div>${cd&&setaWalk(e.exId)?setaLink('route'):''}</div>`;
   });
   h+=`<button class="btn block gold" data-click="pickForActive()">${I('plus')} Gyakorlat hozzáadása</button>
@@ -2574,10 +2661,10 @@ function swapTpl(){const p=swapPending;swapPending=null;const t=p&&S.templates.f
   for(const x of p.list)for(const it of t.items)if(it.exId===x.from)it.exId=x.to;save();render();const bx=$('#sheet .issbox');if(bx)bx.outerHTML=`<div class="hint">${I('check','sm')} ${L('A sablon frissítve a cserével.','Template updated with the swap.')}</div>`;toast(L('Sablon frissítve','Template updated'))}
 function swapSkip(){swapPending=null;const bx=$('#sheet .issbox');if(bx)bx.outerHTML=`<div class="hint">${L('A sablon változatlan, csak ez az edzés lett így mentve.','Template unchanged; only this workout was saved this way.')}</div>`}
 function updateTplFrom(wid){const w=S.workouts.find(x=>x.id===wid),t=S.templates.find(x=>x.id===w.tplId);if(!t)return;t.items=w.exercises.map(e=>({exId:e.exId,sets:e.sets.length,...(e.ss?{ss:true}:{}),...(t.items.find(i=>i.exId===e.exId)?.reps?{reps:t.items.find(i=>i.exId===e.exId).reps}:{})}));save();closeModal();toast('Sablon frissítve');render()}
-function repeatWorkout(wid){const w=S.workouts.find(x=>x.id===wid);startWorkout({id:w.tplId&&S.templates.some(t=>t.id===w.tplId)?w.tplId:null,name:w.name,items:w.exercises.map(e=>({exId:e.exId,sets:e.sets.length,...(e.ss?{ss:true}:{})}))})}
+function repeatWorkout(wid){const w=S.workouts.find(x=>x.id===wid);if($('#modal')?.classList.contains('on'))closeModal();startWorkout({id:w.tplId&&S.templates.some(t=>t.id===w.tplId)?w.tplId:null,name:w.name,items:w.exercises.map(e=>({exId:e.exId,sets:e.sets.length,...(e.ss?{ss:true}:{})}))})}
 async function saveAsTemplate(wid){const w=S.workouts.find(x=>x.id===wid);const r=await form('Mentés sablonként',[{id:'name',label:'Sablon neve',value:w.name}]);if(!r||!r.name)return;
   S.templates.push({id:uid(),name:r.name,items:w.exercises.map(e=>({exId:e.exId,sets:e.sets.length,...(e.ss?{ss:true}:{})}))});save();toast('Sablon mentve');render()}
-async function delWorkout(wid){const w=S.workouts.find(x=>x.id===wid);if(!armedOk()&&!await ask(`Törlöd ${az(w.name)} <b>${esc(w.name)}</b> edzést (${fmtDate(w.start)})?`,{title:'Edzés törlése',ok:'Törlés',danger:true}))return;S.workouts=S.workouts.filter(x=>x.id!==wid);save();render()}
+async function delWorkout(wid){const w=S.workouts.find(x=>x.id===wid);if(!armedOk()&&!await ask(`Törlöd ${az(w.name)} <b>${esc(w.name)}</b> edzést (${fmtDate(w.start)})?`,{title:'Edzés törlése',ok:'Törlés',danger:true}))return;S.workouts=S.workouts.filter(x=>x.id!==wid);save();if($('#modal')?.classList.contains('on'))closeModal();render()}
 
 /* ===== Pihenőidő ===== */
 /* A pihenő után következő gyakorlat: szuperszettben a kör elejére (az első gyakorlatra, amelyiknek még van hátra sorozata),
@@ -4085,8 +4172,8 @@ function vBody(){
   <div class="grid3" style="margin-bottom:12px">${(()=>{const ss=series('steps'),t=S.body.find(b=>b.date===today())?.steps,g=S.settings.stepGoal;return stat('Ma'+(g?` · cél ${fmtShort(g)}`:''),t!=null?fmt(t,0):null)+stat('7 napos átlag',ss.length?fmt(avgLast(ss,7),0):null)+stat('30 napos átlag',ss.length?fmt(avgLast(ss,30),0):null)})()}</div>
   <div class="hint" style="margin:-4px 2px 14px">A trend a mérésekre illesztett lineáris regresszió meredeksége heti változásra vetítve – kevésbé érzékeny a napi ingadozásra, mint két mérés különbsége.</div>`;
   const rows=[];let pw=null;for(const b of sorted){rows.push({b,d:b.weight!=null&&pw!=null?b.weight-pw:null});if(b.weight!=null)pw=b.weight}
-  h+=`<div class="card"><h2>Előzmények</h2>${rows.length?`<table class="tbl"><tr><th>Dátum</th><th>Súly</th><th>Δ</th><th>Zsír</th><th>Derék</th><th>Lépés</th></tr>
-  ${rows.reverse().slice(0,90).map(({b,d})=>`<tr class="click" data-click="editBodyRow('${b.date}')"><td>${fmtDate(b.date)}</td><td>${fmtF(b.weight)}</td><td class="mut">${d==null?'':sgn(d)}</td><td>${fmt(b.fat)}</td><td>${fmt(b.waist)}</td><td>${b.steps!=null?fmtShort(b.steps):'–'}</td></tr>`).join('')}</table>`:'<div class="empty">Még nincs mérés.</div>'}</div>`;
+  h+=`<div class="card"><h2>Előzmények</h2>${rows.length?`<div class="tblw"><table class="tbl"><tr><th>Dátum</th><th>Súly</th><th>Δ</th><th>Zsír</th><th>Derék</th><th>Lépés</th></tr>
+  ${rows.reverse().slice(0,90).map(({b,d})=>`<tr class="click" tabindex="0" role="button" data-click="editBodyRow('${b.date}')"><td>${fmtDate(b.date)}</td><td>${fmtF(b.weight)}</td><td class="mut">${d==null?'':sgn(d)}</td><td>${fmt(b.fat)}</td><td>${fmt(b.waist)}</td><td>${b.steps!=null?fmtShort(b.steps):'–'}</td></tr>`).join('')}</table></div>`:'<div class="empty">Még nincs mérés.</div>'}</div>`;
   return h;
 }
 function saveBody(){
@@ -4335,13 +4422,13 @@ function vStats(){
   }
   h+=`</div>`;
   const pr=allPRs(),allIds=Object.keys(pr).filter(exById).sort((a,b)=>exName(a).localeCompare(exName(b),'hu')),ids=allIds.filter(id=>!isCardio(id)),cids=allIds.filter(isCardio);
-  h+=`<div class="card"><h2>Személyes rekordok</h2>${ids.length?`<table class="tbl"><tr><th>Gyakorlat</th><th>Max súly</th><th>Becs. 1RM</th><th>Max ism.</th><th>Legjobb sorozat</th></tr>
-  ${ids.map(id=>{const r=pr[id];return `<tr class="click" data-click="showStr('${id}')"><td>${esc(exName(id))}<small>${r.n} alkalom</small></td>
+  h+=`<div class="card"><h2>Személyes rekordok</h2>${ids.length?`<div class="tblw"><table class="tbl"><tr><th>Gyakorlat</th><th>Max súly</th><th>Becs. 1RM</th><th>Max ism.</th><th>Legjobb sorozat</th></tr>
+  ${ids.map(id=>{const r=pr[id];return `<tr class="click" tabindex="0" role="button" data-click="showStr('${id}')"><td>${esc(exName(id))}<small>${r.n} alkalom</small></td>
   <td>${r.w.v?fmt(r.w.v)+' kg<small>'+fmtDate(r.w.d)+'</small>':'–'}</td><td>${r.e.v?fmt(r.e.v,1)+' kg<small>'+fmtDate(r.e.d)+'</small>':'–'}</td>
-  <td>${r.r.v}${exKind(id)==='time'?' mp':''}<small>${fmtDate(r.r.d)}</small></td><td>${r.v.v?setStr(r.v.s)+'<small>'+fmtDate(r.v.d)+'</small>':setStr(r.r.s,false,exKind(id))}</td></tr>`}).join('')}</table>
-  ${cids.length?`<h3 style="margin-top:16px;color:var(--c-cardio)">Kardió</h3><table class="tbl"><tr><th>Gyakorlat</th><th>Leghosszabb táv</th><th>Leghosszabb idő</th><th>Összesen</th></tr>
+  <td>${r.r.v}${exKind(id)==='time'?' mp':''}<small>${fmtDate(r.r.d)}</small></td><td>${r.v.v?setStr(r.v.s)+'<small>'+fmtDate(r.v.d)+'</small>':setStr(r.r.s,false,exKind(id))}</td></tr>`}).join('')}</table></div>
+  ${cids.length?`<h3 style="margin-top:16px;color:var(--kj-text)">Kardió</h3><div class="tblw"><table class="tbl"><tr><th>Gyakorlat</th><th>Leghosszabb táv</th><th>Leghosszabb idő</th><th>Összesen</th></tr>
   ${cids.map(id=>{const r=pr[id],tot=S.workouts.reduce((a,w)=>a+w.exercises.filter(e=>e.exId===id).reduce((b,e)=>b+e.sets.reduce((c,s)=>c+(s.w||0),0),0),0);
-    return `<tr class="click" data-click="showStr('${id}')"><td>${esc(exName(id))}<small>${r.n} alkalom</small></td><td>${r.w.v?fmt(r.w.v,2)+' km<small>'+fmtDate(r.w.d)+'</small>':'–'}</td><td>${r.r.v?r.r.v+' perc<small>'+fmtDate(r.r.d)+'</small>':'–'}</td><td>${tot?fmt(tot,1)+' km':'–'}</td></tr>`}).join('')}</table>`:''}
+    return `<tr class="click" tabindex="0" role="button" data-click="showStr('${id}')"><td>${esc(exName(id))}<small>${r.n} alkalom</small></td><td>${r.w.v?fmt(r.w.v,2)+' km<small>'+fmtDate(r.w.d)+'</small>':'–'}</td><td>${r.r.v?r.r.v+' perc<small>'+fmtDate(r.r.d)+'</small>':'–'}</td><td>${tot?fmt(tot,1)+' km':'–'}</td></tr>`}).join('')}</table></div>`:''}
   <div class="hint" style="margin-top:10px">Becsült 1RM: Epley-képlet (súly × (1 + ism./30)). Koppints egy sorra az erőtrendhez.</div>`:'<div class="empty">Még nincs rekord.</div>'}</div>`;
   return h;
 }
@@ -4417,7 +4504,7 @@ function vTrend(){
   const n=trendRng,D=trendData(n),xs=D.days.map(d=>pYmd(d).getTime());
   const series=[],chips=[];
   for(const T of TRENDS){const z=zNorm(D.sm[T.k]),off=trendHide.has(T.k);
-    chips.push(`<button class="chip tchip ${off||!z?'off':''}" style="${off||!z?'':`color:${T.color};border-color:${T.color}`}" aria-pressed="${!(off||!z)}" data-click="toggleTrend('${T.k}')" ${z?'':'disabled'} title="${z?'':'Kevés adat'}"><svg width="22" height="8" aria-hidden="true" style="vertical-align:1px;margin-right:5px"><line x1="2" y1="4" x2="20" y2="4" style="stroke:currentColor;stroke-width:2.6;stroke-linecap:round${T.dash?';stroke-dasharray:'+T.dash.split(' ').map(x=>x/2).join(' '):''}"/></svg>${T.name}</button>`);
+    chips.push(`<button class="chip tchip ${off||!z?'off':''}" style="${off||!z?'':`border-color:${T.color}`}" aria-pressed="${!(off||!z)}" data-click="toggleTrend('${T.k}')" ${z?'':'disabled'} title="${z?'':'Kevés adat'}"><svg width="22" height="8" aria-hidden="true" style="vertical-align:1px;margin-right:5px"><line x1="2" y1="4" x2="20" y2="4" style="stroke:${off||!z?'currentColor':T.color};stroke-width:2.6;stroke-linecap:round${T.dash?';stroke-dasharray:'+T.dash.split(' ').map(x=>x/2).join(' '):''}"/></svg>${T.name}</button>`);
     if(!z||off)continue;
     const pts=[];let prev=false;z.forEach((v,i)=>{if(v==null){prev=false;return}pts.push({x:xs[i],y:v,gap:false,t:fmt(D.sm[T.k][i],T.dec)+T.unit});prev=true});
     series.push({name:T.name,color:T.color,points:pts,w:T.k==='kcal'?3.6:T.k==='weight'?3:2.6,dash:T.dash});}
@@ -4432,7 +4519,7 @@ function vTrend(){
   const cell=x=>x.r==null?(x.n<20?`<td class="mut" title="${L('Legalább 20 nap kell, amelyen mindkét érték megvan','Needs at least 20 days with both values')}"><span class="mono">${x.n}/20</span><small>${L('nap','days')}</small></td>`:`<td class="mut">${L('nincs változás','no variation')}</td>`):`<td><b style="color:${Math.abs(x.r)<.2?'var(--kj-muted)':'var(--kj-text)'}">${sgn(x.r,2)}</b><small>${rWord(x.r)}</small></td>`;
   const best=rows.filter(r=>r.w.r!=null).sort((a,b)=>Math.abs(b.w.r)-Math.abs(a.w.r))[0];
   h+=`<div class="row" style="flex-wrap:nowrap;margin:16px 0 4px"><h3 style="flex:1;margin:0">Összefüggések (${n} nap)</h3>${infoBtn('corr')}</div>
-  <table class="tbl"><tr><th>Tényező</th><th>Testsúly heti változása</th><th>Testzsír 2 heti változása</th></tr>${rows.map(r=>`<tr><td>${r.l}</td>${cell(r.w)}${cell(r.f)}</tr>`).join('')}</table>
+  <div class="tblw"><table class="tbl"><tr><th>Tényező</th><th>Testsúly heti változása</th><th>Testzsír 2 heti változása</th></tr>${rows.map(r=>`<tr><td>${r.l}</td>${cell(r.w)}${cell(r.f)}</tr>`).join('')}</table></div>
   ${best&&Math.abs(best.w.r)>=.2?`<div class="small" style="margin-top:10px">Ebben az időszakban a testsúly változásával leginkább ${az(T(best.l))} <b>${T(best.l).split(' (')[0].toLowerCase()}</b> mozgott együtt (r = ${sgn(best.w.r,2)}, ${rWord(best.w.r)}${best.w.r>0?' – ha nőtt, a testsúly is inkább nőtt':' – ha nőtt, a testsúly inkább csökkent'}).</div>`:''}
   ${infoOpen.has('corr')?`<div class="hint">Korrelációs együttható (r, −1…+1): az adott tényező szintje és az ugyanarra az időszakra eső súly-, illetve zsírváltozás együttmozgása. Pozitív: együtt nőnek; negatív: ellentétesen mozognak. Legalább 20 közös nap kell hozzá, és az együttmozgás nem bizonyít ok-okozatot – egy-egy rendhagyó hét (betegség, utazás) is erősen befolyásolhatja. A testzsír-mérés (főleg otthoni mérlegnél) zajos, ott a jelzés óvatosabban értelmezendő.</div>`:''}`;
   // testösszetétel
@@ -4720,7 +4807,7 @@ function vSetMenu(){
   +grp('Egészség',row('Lépés, súly, testzsír az iPhone-ról','',`data-click="stepsHelp()"`))
   +grp('Adatok',row('Mentés',st.lastBackup?fmtDate(st.lastBackup):L('még nem volt','never'),`data-click="openSub('data')"`)+row('Export CSV-be','',`data-click="openSub('data','csv')"`)+row('Importálás','',`data-click="openSub('data','strong')"`)+row('Minden adat törlése','',`data-click="resetAll()"`,' danger'))
   +grp('Tudnivalók',pages.map(([h,l])=>`<a class="setrow" href="${base}${h}"><span>${l}</span>${I('chevron-right','sm')}</a>`).join('')+row(L('Mit tud az Olupan?','What can Olupan do?'),'',`data-click="tourOpen()"`)+row('Adatvédelem és offline működés','',`data-click="openSub('info')"`)+row('Számítási módszerek','',`data-click="openSub('methods')"`))
-  +`<div class="hint" style="text-align:center;margin:16px 0 4px">Az Olupan nem orvosi alkalmazás; a javasolt értékek tájékoztató becslések.</div><div class="hint" style="text-align:center;margin:4px 0">Olupan ${APP_VER} · © 2026 Rácz Zoltán · Ikonok: Lucide (ISC) · Betűk: Instrument Sans, Bricolage Grotesque, JetBrains Mono (OFL)<br>Titkosítás: hash-wasm (MIT) · Jelszómérő: zxcvbn-ts (MIT) és magyar Diceware-szólisták (Rácz Zoltán, CC BY-SA 4.0) · Vonalkód: zxing-wasm (MIT) · QR: qrcode-generator (MIT) · Élelmiszer-adatok: USDA FoodData Central (CC0), Open Food Facts (ODbL)</div>`;
+  +`<div class="hint" style="text-align:center;margin:16px 0 4px">Az Olupan nem orvosi alkalmazás; a javasolt értékek tájékoztató becslések.</div><div class="hint" style="text-align:center;margin:4px 0">Olupan ${APP_VER} · © 2026 Rácz Zoltán · Ikonok: Lucide (ISC) · Betű: Onest (OFL)<br>Titkosítás: hash-wasm (MIT) · Jelszómérő: zxcvbn-ts (MIT) és magyar Diceware-szólisták (Rácz Zoltán, CC BY-SA 4.0) · Vonalkód: zxing-wasm (MIT) · QR: qrcode-generator (MIT) · Élelmiszer-adatok: USDA FoodData Central (CC0), Open Food Facts (ODbL)</div>`;
 }
 async function editEx(id){const e=exById(id);const r=await form('Gyakorlat szerkesztése',exFields(e));if(!r||!r.name)return;
   if(S.exercises.some(x=>x.id!==id&&x.name.toLowerCase()===r.name.toLowerCase())){toast('Már létezik ilyen nevű gyakorlat');return}applyEx(e,r);save();render()}
