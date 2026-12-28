@@ -121,7 +121,7 @@ const DEF_TPL=[
 const TPL_NOTE={'Kettlebell szuperszett A – erő':'Szuperszett: a párok két gyakorlatát pihenő nélkül csináld egymás után, utána 60–90 mp pihenő, majd jöhet a pár következő köre. A párok ellentétes mozgásokat kötnek össze (láb + húzás, nyomás + csípő, oldalirányú törzs + elülső törzs), így az egyik izomcsoport pihen, amíg a másik dolgozik. Egykezes gyakorlatnál az ismétlésszám kezenként értendő.','Kettlebell szuperszett B – lendítés és erő':'Szuperszett: a párok két gyakorlatát pihenő nélkül csináld egymás után, utána 60–90 mp pihenő. Az első pár robbanékony csípőmunkát (swing) köt össze felsőtestes nyomással, a második nyomást húzással, a harmadik guggolást törzsmunkával. A swinget csak akkor tedd az edzés elejére ilyen formában, ha a technikád biztos; különben előbb gyakorold külön. Egykezes gyakorlatnál az ismétlésszám kezenként értendő.','R3 – Szerda: láb':'Ha marad idő, a végére jöhet egy kis vállkiegészítés (pl. oldalemelés).','Tabata (HIIT) – saját testsúly':'Tabata: gyakorlatonként 8 kör – 20 mp maximális tempó, 10 mp pihenő (a pihenőidő 10 mp-re van állítva). A gyakorlatok között 1 perc pihenő. Sorozatonként a 20 mp alatt elért ismétlésszámot rögzítsd.'};
 const TPL_VER=n=>n.startsWith('Kettlebell szuperszett')?9:/^R\d – /.test(n)?7:n.startsWith('Tabata')?6:n.startsWith('Kardió')?5:n.startsWith('Kézisúlyzó')?4:n.startsWith('Saját testsúly')?3:n.startsWith('Kettlebell')?2:0; // melyik adatverzióban jelent meg
 /* Az app kiadási száma (felhasználói verzió); a gyorsítótár-verzió ettől függetlenül a tartalom hash-e */
-const APP_VER='3.19';
+const APP_VER='3.20';
 const DATA_V=11;
 /* Beépített EMOM-sablonok: [név, {össz idő, kör utáni pihenő (perc)}, állomások: [[gyakorlat, ismétlés], …]]. A súlyt indításkor a saját harang-/súlyzólistából és az előzményekből tölti. */
 const DEF_EMOM=[
@@ -869,24 +869,36 @@ function quickLog(){qMeal=foodDate===today()?guessMeal():'ebed';const lim=ymd(ne
   const g=new Map();for(const m of S.meals){if(m.date===foodDate||m.date<ymd(new Date(Date.now()-14*DAY)))continue;const k=m.date+'|'+m.meal;(g.get(k)||g.set(k,[]).get(k)).push(m)}
   qGroups=[...g.entries()].sort((a,b)=>a[0]<b[0]?1:-1).slice(0,8).map(([k,items])=>({date:k.split('|')[0],meal:k.split('|')[1],items}));
   renderQuick()}
-function renderQuick(){
-  openModal(`<h2>Gyors rögzítés</h2><div class="hint" style="margin-top:-4px">${esc(fmtDate(foodDate))} · ${L(`korábbi étkezések és gyakori tételek, ${AI()} nélkül`,`earlier meals and frequent items, without ${AI()}`)}</div>
-  ${qGroups.length?`<div class="grp">Korábbi étkezések</div>${qGroups.map((g,i)=>`<div class="qrow"><span><b>${esc(mealLbl(g.meal))}</b> <span class="mut small">· ${esc(relDay(pYmd(g.date).getTime()))}</span><br><span class="small mut">${esc(g.items.map(m=>m.name).join(' · '))}</span></span><span class="mono small">${fmt(sumMeals(g.items).kcal,0)}</span><button class="btn sm" data-click="copyGroup(${i})">Ismét</button></div>`).join('')}`:''}
-  ${qFreq.length?`<div class="grp">Gyakori tételek</div><label for="qmeal" style="margin-top:0">Étkezés</label><select id="qmeal" data-change="qMealSet(this.value)">${MEALS.map(([k,l])=>`<option value="${k}" ${k===qMeal?'selected':''}>${l}</option>`).join('')}</select>
-  <input id="qq" type="search" autocomplete="off" style="margin-top:10px" placeholder="${L('Keresés a korábbi tételeid között…','Search your earlier items…')}" data-input="qSearch(this.value)"><div id="qlist">${qRows(qFreq)}</div>`:''}
-  ${!qGroups.length&&!qFreq.length?'<div class="empty">Még nincs korábbi étkezés.</div>':''}
-  <div class="row" style="margin-top:14px"><span class="sp"></span><button class="btn p" data-click="closeModal()">Kész</button></div>`)}
-function qRows(l){qList=l;return l.map((m,i)=>`<div class="qrow"><span>${esc(m.name)}<br><span class="small mut mono">F ${fmt(m.p,0)} · Sz ${fmt(m.c,0)} · Zs ${fmt(m.f,0)} g</span></span><span class="mono small">${fmt(m.kcal,0)}</span><button class="btn sm ico" data-click="addFreq(${i})" aria-label="Hozzáadás">${I('plus','sm')}</button></div>`).join('')}
+/* 3.20: új szerkezet. Felül (ragadósan) a keresés és az étkezés-kapszulák, alatta a gyakori tételek csoportos listában,
+   majd a korábbi étkezések vízszintesen lapozható kártyákon; alul ragadós sáv az itt hozzáadottak összegével és a Kész gombbal.
+   A lap fix magas, így szűréskor sem ugrik, és a találatok nem csúsznak a gombok alá. Az étkezés-kapszula mindenre vonatkozik, amit itt adsz hozzá. */
+let qAdd={n:0,kcal:0};
+function renderQuick(){qAdd={n:0,kcal:0};
+  openModal(`<div class="qhead"><div class="qtit"><h2>Gyors rögzítés</h2><span class="small mut">${esc(fmtDate(foodDate))}</span></div>
+  ${qFreq.length||qGroups.length?`<input id="qq" type="search" autocomplete="off" enterkeyhint="search" aria-label="${L('Keresés a korábbi tételeid között','Search your earlier items')}" placeholder="${L('Keresés a korábbi tételeid között','Search your earlier items')}" data-input="qSearch(this.value)">`:''}
+  <div class="qchips" role="radiogroup" aria-label="${L('Étkezés','Meal')}">${MEALS.map(([k,l])=>`<button class="qchip${k===qMeal?' on':''}" role="radio" aria-checked="${k===qMeal}" data-click="qMealSet('${k}')">${esc(L(l.replace(' / egyéb',''),EN[l]||l))}</button>`).join('')}</div></div>
+  <div id="qbody">${qBody()}</div>
+  ${!qGroups.length&&!qFreq.length?`<div class="empty">${L('Még nincs korábbi étkezés.','No earlier meals yet.')}</div>`:''}
+  <div class="qbar"><span class="small mut" id="qsum">${L('Koppints a + jelre a hozzáadáshoz','Tap + to add')}</span><button class="btn p" data-click="closeModal()">${L('Kész','Done')}</button></div>`,true)}
+function qBody(){return`${qFreq.length?`<div class="qsec"><span>${L('Gyakori tételek','Frequent items')}</span><span>kcal</span></div><div class="qlst" id="qlist">${qRows(qFreq)}</div>`:''}
+  ${qGroups.length?`<div class="qsec" id="qgh"><span>${L('Korábbi étkezések','Earlier meals')}</span><span>${L('egészben','as a whole')}</span></div><div class="qhs" id="qgs">${qGroups.map((g,i)=>`<div class="qmc"><div><b>${esc(mealLbl(g.meal))}</b> <span class="small mut">· ${esc(relDay(pYmd(g.date).getTime()))}</span></div><div class="small mut qms">${esc(qMerge(g.items))}</div><div class="qmr"><b class="small">${fmt(sumMeals(g.items).kcal,0)} kcal</b><button class="btn sm" data-click="copyGroup(${i},this)">${L('Ismét','Again')}</button></div></div>`).join('')}</div>`:''}`}
+/* azonos tételek összevonása a kártyán: „Hot Fries ×2” */
+function qMerge(items){const m=new Map();for(const x of items)m.set(x.name,(m.get(x.name)||0)+1);return[...m].map(([n,c])=>c>1?`${n} ×${c}`:n).join(' · ')}
+function qRows(l){qList=l;return l.map((m,i)=>`<div class="qit"><span class="qn"><span class="qnm">${esc(m.name)}</span><span class="small mut">F ${fmt(m.p,0)} · Sz ${fmt(m.c,0)} · Zs ${fmt(m.f,0)} g</span></span><span class="qk">${fmt(m.kcal,0)}</span><button class="qadd" data-click="addFreq(${i},this)" aria-label="${L('Hozzáadás: ','Add: ')}${esc(m.name)}">${I('plus','sm')}</button></div>`).join('')}
 let qList=[];
-/* Keresés az összes korábbi (egyedi név+kcal) tétel között, nem csak a 12 leggyakoribb között */
-function qSearch(q){const box=$('#qlist');if(!box)return;const toks=deacc(q).split(/\s+/).filter(Boolean);if(!toks.length){box.innerHTML=qRows(qFreq);return}
+/* Keresés az összes korábbi (egyedi név+kcal) tétel között, nem csak a 12 leggyakoribb között; keresés közben a korábbi étkezések rejtve */
+function qSearch(q){const box=$('#qlist');if(!box)return;const toks=deacc(q).split(/\s+/).filter(Boolean);for(const id of['#qgh','#qgs']){const e=$(id);if(e)e.hidden=!!toks.length}
+  if(!toks.length){box.innerHTML=qRows(qFreq);return}
   const seen=new Map();for(const m of S.meals){const n=deacc(m.name);if(!toks.every(t=>n.includes(t)))continue;const k=n+'|'+m.kcal,c=seen.get(k);if(c){c.n++;if(m.date>c.m.date)c.m=m}else seen.set(k,{n:1,m})}
   const l=[...seen.values()].sort((a,b)=>b.n-a.n||(a.m.date<b.m.date?1:-1)).slice(0,30).map(x=>x.m);
-  box.innerHTML=l.length?qRows(l):`<div class="mut small" style="padding:10px 0">${L('Nincs ilyen korábbi tétel.','No such earlier item.')} <button class="linkbtn" style="display:inline;width:auto;padding:0" data-click="qToEntry()">${L('Keresés az élelmiszerek között','Search the food list')}</button></div>`}
+  box.innerHTML=l.length?qRows(l):`<div class="qempty small mut">${L('Nincs ilyen korábbi tétel.','No such earlier item.')} <button class="linkbtn" style="display:inline;width:auto;padding:0;margin:0" data-click="qToEntry()">${L('Keresés az élelmiszerek között','Search the food list')}</button></div>`}
+/* visszajelzés: a gomb 1,4 mp-ig pipa, utána újra hozzá lehet adni; az alsó sáv összesít */
+function qFlash(btn,html){if(!btn)return;const o=btn.innerHTML;clearTimeout(btn._t);btn.classList.add('ok');btn.innerHTML=html;btn._t=setTimeout(()=>{btn.classList.remove('ok');btn.innerHTML=o},1400)}
+function qNote(n,kcal){qAdd.n+=n;qAdd.kcal+=kcal;const e=$('#qsum');if(e)e.textContent=L(`${qAdd.n} tétel hozzáadva · ${fmt(qAdd.kcal,0)} kcal`,`${qAdd.n} item(s) added · ${fmt(qAdd.kcal,0)} kcal`)}
 function qToEntry(){const q=($('#qq')||{}).value||'';openFoodEntry();const i=$('#mfq');if(i&&q){i.value=q;mfSearch(q)}}
-function qMealSet(v){qMeal=v}
-function copyGroup(i){const g=qGroups[i];if(!g)return;for(const m of g.items){const x=Object.assign({},m,{id:uid(),date:foodDate});S.meals.push(x)}save();render();toast(L(`${g.items.length} tétel hozzáadva`,`${g.items.length} item(s) added`))}
-function addFreq(i){const m=qList[i];if(!m)return;S.meals.push(Object.assign({},m,{id:uid(),date:foodDate,meal:qMeal||m.meal}));save();render();toast(L('Hozzáadva: ','Added: ')+m.name)}
+function qMealSet(v){qMeal=v;document.querySelectorAll('.qchip').forEach(b=>{const on=b.getAttribute('data-click')===`qMealSet('${v}')`;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})}
+function copyGroup(i,btn){const g=qGroups[i];if(!g)return;for(const m of g.items){const x=Object.assign({},m,{id:uid(),date:foodDate,meal:qMeal||m.meal});S.meals.push(x)}save();render();qFlash(btn,I('check','sm')+' '+L('Kész','Done'));qNote(g.items.length,sumMeals(g.items).kcal)}
+function addFreq(i,btn){const m=qList[i];if(!m)return;S.meals.push(Object.assign({},m,{id:uid(),date:foodDate,meal:qMeal||m.meal}));save();render();qFlash(btn,I('check','sm'));qNote(1,m.kcal||0)}
 
 /* ===== Saját párbeszédablakok (alert/confirm/prompt helyett) ===== */
 let dlgResolve=null,dlgDefault=null;
@@ -1283,16 +1295,20 @@ function kcalCard(M){
   ${kcalViz(ms,dayNav(M.mDay))}
   ${!g?`<div class="hint" style="margin-top:10px">Kalóriakeret: Beállítások → Profil és célok.</div>`:''}${todayMenuCard(homeDay,true)}</div>`;
 }
+/* 3.20: a Test kártyán ikonok és csík nélkül, mindhárom adat ugyanúgy: érték, alatta az eltérés.
+   Testsúly és testzsír: az előző méréshez képest (csökkenés zöld, növekedés sárga). Lépés: a napi célhoz képest (elérve zöld). */
 function bodyCard(M){const b=M.bMap[homeDay],list=S.body.filter(x=>hasMeas(x)||x.steps!=null).map(x=>x.date);
   const st=b?.steps,goal=S.settings.stepGoal||0;
-  const stepC=`<div><div class="bk">${I('footprints','sm')}${L('Lépés','Steps')}</div><div class="midnum">${st!=null?fmt(st,0):'–'}</div>${goal?`<div class="small mut">/ ${fmt(goal,0)}</div><div class="stp"><i style="width:${st!=null?Math.min(100,st/goal*100).toFixed(1):0}%"></i></div>`:''}</div>`;
-
+  const prevOf=k=>S.body.filter(x=>x.date<homeDay&&x[k]!=null).sort((x,y)=>x.date<y.date?1:-1)[0];
+  const dl=(d,good,txt)=>d==null||Math.abs(d)<.05?'':`<div class="small bdl" style="color:${good?'var(--kj-green)':'var(--kj-gold)'}">${txt}</div>`;
+  const cell=(k,v,u,dec,extra)=>`<div><div class="bk">${k}</div><div class="midnum">${v==null?'–':hu(v,dec)+(u?`<small>${u}</small>`:'')}</div>${extra||''}</div>`;
+  const ds=st!=null&&goal?st-goal:null;
+  const stepC=`<div><div class="bk">${L('Lépés','Steps')}</div><div class="midnum">${st!=null?fmt(st,0):'–'}</div>${ds!=null&&ds!==0?`<div class="small bdl" style="color:${ds>0?'var(--kj-green)':'var(--kj-gold)'}" title="${L('a napi célhoz képest','compared with the daily goal')}">${ds>0?'+':'−'}${fmt(Math.abs(ds),0)}</div>`:''}</div>`;
   let inner;
-  if(hasMeas(b)){const prev=S.body.filter(x=>x.date<homeDay&&x.weight!=null).sort((x,y)=>x.date<y.date?1:-1)[0];
-    const dw=b.weight!=null&&prev?b.weight-prev.weight:null;
-    const c=(k,v,u,extra='')=>`<div><div class="bk">${k}</div><div class="midnum">${v==null?'–':hu(v,1)+`<small>${u}</small>`}</div>${extra}</div>`;
-    inner=`<div class="grid3h">${c(I('scale','sm')+L('Testsúly','Weight'),b.weight,'kg',dw!=null&&Math.abs(dw)>=.05?`<div class="small" style="color:${dw<0?'var(--kj-green)':'var(--kj-gold)'}">${sgn(dw)}</div>`:'')}${c(L('Testzsír','Body fat'),b.fat,'%')}${stepC}</div>`}
-  else{const lw=lastWeight();inner=`<div class="grid3h"><div style="grid-column:span 2"><div class="bk">${I('scale','sm')}${lw?L('Utolsó mérés','Last weigh-in'):L('Testsúly','Weight')}</div><div class="midnum" style="color:var(--kj-muted)">${lw?hu(lw,1):'–'}${lw?'<small>kg</small>':''}</div>${lw?'':`<div class="small mut">${L('nincs mérés','no weigh-in')}</div>`}</div>${stepC}</div>`}
+  if(hasMeas(b)){const pw=prevOf('weight'),pf=prevOf('fat');
+    const dw=b.weight!=null&&pw?b.weight-pw.weight:null,df=b.fat!=null&&pf?b.fat-pf.fat:null;
+    inner=`<div class="grid3h">${cell(L('Testsúly','Weight'),b.weight,'kg',1,dl(dw,dw<0,sgn(dw)))}${cell(L('Testzsír','Body fat'),b.fat,'%',1,dl(df,df<0,sgn(df)))}${stepC}</div>`}
+  else{const lw=lastWeight();inner=`<div class="grid3h"><div style="grid-column:span 2"><div class="bk">${lw?L('Utolsó mérés','Last weigh-in'):L('Testsúly','Weight')}</div><div class="midnum" style="color:var(--kj-muted)">${lw?hu(lw,1):'–'}${lw?'<small>kg</small>':''}</div>${lw?'':`<div class="small mut bdl">${L('nincs mérés','no weigh-in')}</div>`}</div>${stepC}</div>`}
 
   const br=bodyRange(),tc=targetCheck(S.profile.targetWeight);
   const rng=br&&tc&&tc.lvl==='bad'?`<div class="small" style="color:var(--kj-red);margin-top:14px">${I('triangle-alert','sm')} ${L('A célsúlyod az egészséges tartomány alatt van – nézd meg a profilban.','Your target weight is below the healthy range – check your profile.')}</div>`:'';
@@ -3224,6 +3240,12 @@ let waistOpen=false;function toggleWaist(){waistOpen=!waistOpen;render()}
 let foodRng=30;
 
 /* ===== Claude-projekt útmutató ===== */
+/* 3.20: Claude-ban a visszakérdezés kis űrlapon jöhet (előre kitöltött, szerkeszthető feltevések, „Nem tudom, becsülj”),
+   hogy ne kelljen gépelni. Ha a beszélgetésben nincs interaktív megjelenítés, marad a számozott lista a tippekkel. */
+function claudeFormHu(){return `
+   Ha ebben a beszélgetésben tudsz interaktív widgetet megjeleníteni, a kérdéseket ne szövegben tedd fel, hanem egy kis űrlapon: soronként egy feltevés (legfeljebb 4 sor), előre kitöltve a tippeddel, szerkeszthető mezővel (szám, vagy választás a szokásos változatok közül, pl. normál / light / zsírszegény), és minden sorban két kapcsolóval: „Nem tudom, becsülj” (pl. éttermi ételnél) és „Nincs benne” (ha a tipped téves, és az a tétel nincs az ételben; ilyenkor hagyd ki a számolásból). Telefonon is olvasható legyen: soronként a megnevezés felül, alatta teljes szélességben a mező, a két kapcsoló egymás mellett a mező alatt; semmi ne kerüljön egymás mellé, ami összecsúszhat. Az űrlap alján egy „Mehet” gomb egyetlen üzenetben küldje vissza a végleges értékeket; ebből számolj, és add meg a kódblokkot. Ha nem tudsz widgetet megjeleníteni, számozott listában kérdezz a tippjeiddel; ilyenkor az „ok” azt jelenti, hogy a tippek stimmelnek.`}
+function claudeFormEn(){return `
+   If you can show an interactive widget in this chat, ask in a small form instead of text: one assumption per row (at most 4 rows), pre-filled with your guess, with an editable field (a number, or a choice between the usual variants, e.g. regular / light / low-fat), and two toggles on every row: “Don’t know, estimate” (e.g. for restaurant food) and “Not in it” (if your guess is wrong and that item isn’t in the dish; then leave it out of the calculation). Make it readable on a phone: in each row the label on top, the field full-width below it, and the two toggles side by side under the field; don’t put things side by side that could overlap. A “Go” button at the bottom should send the final values back as one message; calculate from those and give the code block. If you can’t show a widget, ask in a numbered list with your guesses; then “ok” means the guesses are right.`}
 function claudeInstr(){
   if(LANG!=='en')return claudeInstrHu();
   const t=targets(),g=EN[GOALS.find(x=>x[0]===t.goal)?.[1]||'Szinten tartás']||'Maintain';
@@ -3231,6 +3253,7 @@ function claudeInstr(){
 
 When I send a photo of food, or describe what I ate:
 1. Identify the foods and estimate the portions. If a portion or the preparation (oil, butter, sauce, sugar) is genuinely uncertain, ask briefly first – at most 2 questions. If I give grams, use them.
+   When you ask, state your assumption for each uncertain point with a concrete value (e.g. 3 medium eggs, 5 g oil), so I only need to confirm or change it.${aiSvc().id==='claude'?claudeFormEn():''}
 2. For each item, calculate energy (kcal), macros (protein, carbs, fat) and fiber, in grams. Use standard European nutrient values, and take into account whether the weight is raw or cooked. If the product variant matters (e.g. 0% vs full-fat Greek yoghurt, light vs regular sour cream) and I don't say, use the usual variant and state it in the name (e.g. Greek yoghurt 10% 150 g).
    Give carbohydrates as on EU labels, excluding fibre; calories: 4 × protein + 4 × carbs + 9 × fat + 2 × fibre.
    Alcohol: for alcoholic drinks, include the energy from alcohol in the calories (7 kcal/g; 1% ABV ≈ 0.79 g alcohol per 100 ml, e.g. 500 ml of 5% beer ≈ 20 g alcohol ≈ 140 kcal). Alcohol is not a macro and needs no column of its own, but it must be in the kcal.
@@ -3269,6 +3292,7 @@ function claudeInstrHu(){
 
 Amikor fotót küldök az ételről, vagy leírom/elmondom, mit ettem:
 1. Azonosítsd az ételeket, és becsüld meg az adagokat. Ha egy adag vagy az elkészítés (olaj, vaj, szósz, cukor) érdemben bizonytalan, előbb kérdezz vissza röviden, legfeljebb 2 kérdéssel. Ha grammban megadom, azzal számolj.
+   Visszakérdezésnél minden bizonytalan pontnál írd le a feltevésedet konkrét értékkel (pl. 3 db M-es tojás, 5 g olaj), hogy elég legyen jóváhagynom vagy átírnom.${aiSvc().id==='claude'?claudeFormHu():''}
 2. Tételenként számold ki az energiát (kcal), a makrókat (fehérje, szénhidrát, zsír) és a rostot, grammban. Magyar/európai tápanyagértékekkel számolj, és vedd figyelembe, hogy nyers vagy főtt tömegről van-e szó. Ha a termék változata érdemben számít (pl. 12% vagy 20% tejföl, 0%-os vagy görög joghurt, sovány vagy zsíros túró) és nem mondom meg, a szokásos változattal számolj, és a megnevezésben jelöld (pl. Tejföl 20% 50 g).
    A szénhidrátot az EU-s címkék szerint rost nélkül add meg; a kalória: 4 × fehérje + 4 × szénhidrát + 9 × zsír + 2 × rost.
    Alkohol: alkoholos italnál a kalóriába számold bele az alkohol energiáját is (7 kcal/g; 1 tf% ≈ 0,79 g alkohol 100 ml-ben, pl. 5 dl 5%-os sör ≈ 20 g alkohol ≈ 140 kcal). Az alkohol nem makró, külön oszlopban nem kell megadni, de a kcal-ban benne legyen.

@@ -23,7 +23,7 @@
   --kj-violet:#7c3aed;--kj-violet-soft:rgba(124,58,237,.12);
   --kj-green:#047857;--kj-green-line:#059669;--kj-green-soft:rgba(16,185,129,.14);--kj-green-fill:#34d399;--kj-green-ink:#022c22;
   --kj-track:rgba(15,23,42,.10);--kj-focus:rgba(34,211,238,.35);--kj-scrim:rgba(15,23,42,.45);
-  --c-weight:#65a30d;--c-fat:#ea580c;--c-waist:#0d9488;--c-steps:#0891b2;--c-workout:#e11d48;--c-kcal:#2563eb;--c-protein:#7c3aed;--c-carb:#d97706;--c-fatm:#db2777;--c-fiber:#059669;--c-cardio:#db2777;--c-volume:#991b1b;
+  --c-weight:#65a30d;--c-fat:#ea580c;--c-waist:#0d9488;--c-steps:#0891b2;--c-workout:#e11d48;--c-kcal:#007aff;--c-protein:#7c3aed;--c-carb:#d97706;--c-fatm:#db2777;--c-fiber:#059669;--c-cardio:#db2777;--c-volume:#991b1b;
 }
 [data-theme="dark"]{
   --kj-bg:#000000;
@@ -41,7 +41,7 @@
   --kj-violet:#a78bfa;--kj-violet-soft:rgba(167,139,250,.14);
   --kj-green:#6ee7b7;--kj-green-line:#34d399;--kj-green-soft:rgba(16,185,129,.16);
   --kj-track:rgba(203,213,225,.16);--kj-focus:rgba(34,211,238,.30);--kj-scrim:rgba(8,10,14,.66);
-  --c-weight:#a3e635;--c-fat:#fb923c;--c-waist:#2dd4bf;--c-steps:#22d3ee;--c-workout:#fb7185;--c-kcal:#60a5fa;--c-protein:#a78bfa;--c-carb:#fbbf24;--c-fatm:#f472b6;--c-fiber:#34d399;--c-cardio:#f472b6;--c-volume:#ef4444;
+  --c-weight:#a3e635;--c-fat:#fb923c;--c-waist:#2dd4bf;--c-steps:#22d3ee;--c-workout:#fb7185;--c-kcal:#0a84ff;--c-protein:#a78bfa;--c-carb:#fbbf24;--c-fatm:#f472b6;--c-fiber:#34d399;--c-cardio:#f472b6;--c-volume:#ef4444;
 }
 [data-accent="orange"]{--kj-blue:#c2410c;--kj-blue-ink:#fff7ed;--kj-blue-line:#9a3412;--kj-blue-soft:rgba(234,88,12,.12);--kj-focus:rgba(234,88,12,.30)}
 /* Soft stílus: lágyabb, kevésbé kontrasztos – keret és fény nélküli kártyák */
@@ -319,8 +319,8 @@ body.home header h1{display:flex;flex-direction:column;line-height:1.15}
 .grid3h{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .kc{display:flex;align-items:center;gap:12px}
 .discw{position:relative;width:120px;height:120px;flex:none}
-.disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--c-kcal) 6%,transparent);border:1px solid color-mix(in srgb,var(--c-kcal) 22%,transparent)}
-.disc .lvl{position:absolute;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--c-kcal) 20%,transparent);transition:transform .25s var(--ease-out);height:100%;transform-origin:bottom}
+.disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--c-kcal) 8%,transparent);border:1px solid color-mix(in srgb,var(--c-kcal) 30%,transparent)}
+.disc .lvl{position:absolute;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--c-kcal) 32%,transparent);transition:transform .25s var(--ease-out);height:100%;transform-origin:bottom}
 .discw .dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .dc b{font:600 22px var(--mono)}.dc span{font-size:12px;color:var(--kj-muted)}
 .discw.over .disc{border:1.5px solid #be123c}.discw.over .dc b{color:var(--kj-red)}
@@ -578,3 +578,35 @@ main>.restbtns{margin:-2px 0 12px}
 .replink{width:100%;border:0;font:inherit;color:inherit;text-align:left}
 .replink .wtx .small{white-space:normal}
 .restcard{background:var(--kj-card);border:0}
+
+/* 3.20: Gyors rögzítés */
+.qhead{position:sticky;top:-20px;z-index:2;background:var(--kj-sheet);margin:-20px -16px 0;padding:20px 16px 10px}
+.qtit{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.qtit h2{margin:0}
+.qhead input[type=search]{margin-top:12px}
+.qchips{display:flex;gap:6px;overflow-x:auto;margin:10px -16px 0;padding:0 16px 2px;scrollbar-width:none}.qchips::-webkit-scrollbar{display:none}
+.qchip{flex:none;height:34px;padding:0 14px;border-radius:999px;border:0;background:var(--kj-surface);color:var(--kj-text);font:500 14px var(--ui);cursor:pointer}
+.qchip.on{background:var(--kj-text);color:var(--kj-bg);font-weight:600}
+.qsec{display:flex;justify-content:space-between;font-size:13px;color:var(--kj-muted);margin:14px 4px 6px}
+.qlst{background:var(--kj-card);border-radius:16px}
+.qit{display:flex;align-items:center;gap:10px;padding:10px 12px;position:relative}
+.qit+.qit::before{content:"";position:absolute;left:12px;right:0;top:0;border-top:.5px solid var(--kj-border)}
+.qn{flex:1;min-width:0;display:flex;flex-direction:column}.qnm{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qk{font-size:14px;color:var(--kj-muted)}
+.qadd{flex:none;width:34px;height:34px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--kj-blue-soft);color:var(--kj-blue-line);cursor:pointer;transition:background-color .15s var(--ease),color .15s var(--ease),transform .1s}
+.qadd:active{transform:scale(.92)}
+.qadd.ok,.qmr .btn.ok{background:var(--kj-blue);color:var(--kj-blue-ink)}
+.qempty{padding:12px}
+.qhs{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}.qhs::-webkit-scrollbar{display:none}
+.qmc{flex:none;width:210px;background:var(--kj-card);border-radius:16px;padding:12px;scroll-snap-align:start;display:flex;flex-direction:column}
+.qms{margin:4px 0 10px;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.qmr{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qbar{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));z-index:2;background:var(--kj-sheet);margin:14px -16px calc(-20px - env(safe-area-inset-bottom));padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:.5px solid var(--kj-border);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.qbar .small{min-width:0}
+
+.bdl{margin-top:4px}
+/* Séta-link: visszafogott sor a kártyán belül, nem kiemelt gomb */
+.setalink,[data-theme=dark] .setalink{background:var(--kj-surface);color:var(--kj-text)}
+.setalink>.ic:first-child{color:var(--kj-blue-line)}.setalink small{color:var(--kj-muted);opacity:1}.setalink>.ic:last-child{color:var(--kj-muted)}
+/* Étkezés rögzítése: az étkezés-választó és a Keresés / Új tétel kapcsoló egy magasságban */
+#mfmeal,.mftabs{height:46px;box-sizing:border-box}
+.mftabs button{padding-top:0;padding-bottom:0}
