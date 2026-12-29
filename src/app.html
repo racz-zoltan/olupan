@@ -616,6 +616,41 @@ main>.restbtns{margin:-2px 0 12px}
 /* Étkezés rögzítése: az étkezés-választó és a Keresés / Új tétel kapcsoló egy magasságban */
 #mfmeal,.mftabs{height:46px;box-sizing:border-box}
 .mftabs button{padding-top:0;padding-bottom:0}
+
+/* ===== 3.21: domború (soft UI / neumorf) felület – kapcsolható, világosban és sötétben is =====
+   Egy anyag: háttér = kártya. Ami megnyomható vagy keret, az kiemelkedik (két árnyék), ami kitölthető (mező, korong, gyűrű), az bemélyed.
+   A kiemelőszín a beállított marad; a fő gomb itt domború, kiemelőszínű felirattal. */
+html[data-neu][data-theme="light"]{--kj-bg:#e8ebf0;--kj-card:#e8ebf0;--kj-sheet:#e8ebf0;--kj-tt:#eef0f4;--kj-nav:rgba(232,235,240,.92);--kj-field:#e2e6ec;--kj-text:#2a2f3a;--kj-muted:#5a6170;--kj-surface:#e8ebf0;--kj-border:rgba(42,47,58,.10);--kj-track:rgba(42,47,58,.08);--neu-hi:#ffffff;--neu-lo:#c1c7d1}
+html[data-neu][data-theme="dark"]{--kj-bg:#23262d;--kj-card:#23262d;--kj-sheet:#23262d;--kj-tt:#2b2e36;--kj-nav:rgba(35,38,45,.92);--kj-field:#1f2228;--kj-text:#e9ecf2;--kj-muted:#a3aab8;--kj-surface:#23262d;--kj-border:rgba(255,255,255,.07);--kj-track:rgba(0,0,0,.25);--neu-hi:#30343d;--neu-lo:#15171b}
+html[data-neu]{--neu-up:6px 6px 14px var(--neu-lo),-6px -6px 14px var(--neu-hi);--neu-up-s:3px 3px 7px var(--neu-lo),-3px -3px 7px var(--neu-hi);--neu-in:inset 3px 3px 7px var(--neu-lo),inset -3px -3px 7px var(--neu-hi);--neu-in-s:inset 2px 2px 5px var(--neu-lo),inset -2px -2px 5px var(--neu-hi)}
+html[data-neu] header{border-bottom-color:transparent}
+html[data-neu] .card,html[data-neu] .qlst,html[data-neu] .qmc{background:var(--kj-bg);border:0;box-shadow:var(--neu-up)}
+html[data-neu] main{padding-left:18px;padding-right:18px}
+html[data-neu] .card{margin-bottom:18px}
+html[data-neu] .btn,html[data-neu] .hico,html[data-neu] .hbtn,html[data-neu] .iconbtn,html[data-neu] .qadd,html[data-neu] .chip,html[data-neu] .qchip,html[data-neu] .setalink{background:var(--kj-bg);border-color:transparent;box-shadow:var(--neu-up-s)}
+html[data-neu] .btn:active,html[data-neu] .hico:active,html[data-neu] .hbtn:active,html[data-neu] .iconbtn:active,html[data-neu] .qadd:active,html[data-neu] .chip:active,html[data-neu] .qchip:active{box-shadow:var(--neu-in-s);transform:none}
+html[data-neu] .btn.p{background:var(--kj-bg);color:var(--kj-blue-line)}
+html[data-neu] .btn.danger{background:var(--kj-bg)}
+html[data-neu] .chip.on,html[data-neu] .qchip.on,html[data-neu] .qadd.ok,html[data-neu] .qmr .btn.ok{background:var(--kj-field);color:var(--kj-blue-line);box-shadow:var(--neu-in-s);font-weight:600}
+html[data-neu] input,html[data-neu] select,html[data-neu] textarea{background:var(--kj-field);border-color:transparent;box-shadow:var(--neu-in-s)}
+html[data-neu] input:focus-visible,html[data-neu] select:focus-visible,html[data-neu] textarea:focus-visible{box-shadow:var(--neu-in-s),0 0 0 2px var(--kj-blue-line)}
+html[data-neu] .mftabs{background:var(--kj-field);border-color:transparent;box-shadow:var(--neu-in-s)}
+html[data-neu] .mftabs button.on{background:var(--kj-bg);box-shadow:var(--neu-up-s)}
+/* kalóriakorong: domború gyűrűben bemélyedt tál */
+html[data-neu] .discw{border-radius:50%;box-shadow:var(--neu-up-s)}
+html[data-neu] .disc{inset:9px;background:var(--kj-field);border:0;box-shadow:var(--neu-in)}
+html[data-neu] .disc .lvl{background:linear-gradient(color-mix(in srgb,var(--c-kcal) 50%,transparent),color-mix(in srgb,var(--c-kcal) 32%,transparent));border-top:1.5px solid color-mix(in srgb,var(--c-kcal) 75%,transparent)}
+html[data-neu] .discw.over .disc{box-shadow:var(--neu-in),inset 0 0 0 1.5px #be123c}
+/* makrógyűrűk: bemélyedt vályú */
+html[data-neu] .mring{width:46px;height:46px;border-radius:50%;background:var(--kj-field);box-shadow:var(--neu-in-s)}
+html[data-neu] .mring>svg:first-child{width:46px;height:46px}
+html[data-neu] .mtr{stroke:transparent}
+/* heti sáv: a kiválasztott nap bemélyed, kiemelőszínű számmal */
+html[data-neu] .wk .d.sel .dn{background:var(--kj-field);color:var(--kj-blue-line);box-shadow:var(--neu-in-s)}
+html[data-neu] .stp{background:var(--kj-field);box-shadow:var(--neu-in-s)}
+html[data-neu] .wrow .wbg{background:var(--kj-field);box-shadow:var(--neu-in-s)}
+html[data-neu] .qhead,html[data-neu] .qbar{background:var(--kj-sheet)}
+@media (prefers-contrast:more){html[data-neu] .card,html[data-neu] .btn,html[data-neu] input,html[data-neu] select{outline:1px solid var(--kj-border-strong)}}
 </style>
 </head>
 <body>
@@ -755,7 +790,7 @@ const DEF_TPL=[
 const TPL_NOTE={'Kettlebell szuperszett A – erő':'Szuperszett: a párok két gyakorlatát pihenő nélkül csináld egymás után, utána 60–90 mp pihenő, majd jöhet a pár következő köre. A párok ellentétes mozgásokat kötnek össze (láb + húzás, nyomás + csípő, oldalirányú törzs + elülső törzs), így az egyik izomcsoport pihen, amíg a másik dolgozik. Egykezes gyakorlatnál az ismétlésszám kezenként értendő.','Kettlebell szuperszett B – lendítés és erő':'Szuperszett: a párok két gyakorlatát pihenő nélkül csináld egymás után, utána 60–90 mp pihenő. Az első pár robbanékony csípőmunkát (swing) köt össze felsőtestes nyomással, a második nyomást húzással, a harmadik guggolást törzsmunkával. A swinget csak akkor tedd az edzés elejére ilyen formában, ha a technikád biztos; különben előbb gyakorold külön. Egykezes gyakorlatnál az ismétlésszám kezenként értendő.','R3 – Szerda: láb':'Ha marad idő, a végére jöhet egy kis vállkiegészítés (pl. oldalemelés).','Tabata (HIIT) – saját testsúly':'Tabata: gyakorlatonként 8 kör – 20 mp maximális tempó, 10 mp pihenő (a pihenőidő 10 mp-re van állítva). A gyakorlatok között 1 perc pihenő. Sorozatonként a 20 mp alatt elért ismétlésszámot rögzítsd.'};
 const TPL_VER=n=>n.startsWith('Kettlebell szuperszett')?9:/^R\d – /.test(n)?7:n.startsWith('Tabata')?6:n.startsWith('Kardió')?5:n.startsWith('Kézisúlyzó')?4:n.startsWith('Saját testsúly')?3:n.startsWith('Kettlebell')?2:0; // melyik adatverzióban jelent meg
 /* Az app kiadási száma (felhasználói verzió); a gyorsítótár-verzió ettől függetlenül a tartalom hash-e */
-const APP_VER='3.20';
+const APP_VER='3.21';
 const DATA_V=11;
 /* Beépített EMOM-sablonok: [név, {össz idő, kör utáni pihenő (perc)}, állomások: [[gyakorlat, ismétlés], …]]. A súlyt indításkor a saját harang-/súlyzólistából és az előzményekből tölti. */
 const DEF_EMOM=[
@@ -845,7 +880,7 @@ function idbSave(rec){idbNext=rec;if(idbBusy)return;idbBusy=true;
       try{localStorage.setItem(KEY,r.json);localStorage.setItem(KEY+'.ts',String(r.ts));mirrorFull=false}catch(e2){toast('Mentés sikertelen (tárhely?)')}}}
     idbBusy=false})()}
 function save(){const json=JSON.stringify(S),ts=Date.now();
-  try{localStorage.setItem('olupan.ui',JSON.stringify({theme:S.settings.theme||null,accent:S.settings.accent||'emerald'}))}catch(e){}
+  try{localStorage.setItem('olupan.ui',JSON.stringify({theme:S.settings.theme||null,accent:S.settings.accent||'emerald',neu:S.settings.neu===true}))}catch(e){}
   let lsOk=false;if(!mirrorFull){try{localStorage.setItem(KEY,json);localStorage.setItem(KEY+'.ts',String(ts));lsOk=true}catch(e){mirrorFull=true}}
   if(IDB.state==='ok')idbSave({json,ts});else if(IDB.state==='pending')IDB.dirty=true;else if(!lsOk)toast('Mentés sikertelen (tárhely?)')}
 async function bootStore(){
@@ -889,7 +924,7 @@ const LOOKS=['soft','contrast','glass',...Object.keys(FUN_LOOK)];
 /* Két mód van: a világos mindig lágy, a sötét mindig éles (a korábbi stílusválasztás és a szórakoztató stílusok megszűntek) */
 function curTheme(){return S.settings.theme==='light'||S.settings.theme==='dark'?S.settings.theme:(mq.matches?'dark':'light')}
 function curLook(){return curTheme()==='light'?'soft':''}
-function applyTheme(){const lk=curLook(),t=curTheme(),de=document.documentElement,soft=lk==='soft';de.dataset.theme=t;de.toggleAttribute('data-soft',soft);if(lk&&!soft)de.dataset.look=lk;else delete de.dataset.look;de.dataset.accent=['orange','pink','cyan'].includes(S.settings.accent)?S.settings.accent:'emerald';$('#themeColor').content={code:'#020604',synth:'#14062a'}[lk]||(lk==='glass'?(t==='dark'?'#070a1c':'#F7EEDC'):'')||(t==='dark'?(soft?'#0f1318':'#000000'):(soft?'#d8dce1':'#f6f7f9'));applyHoliday(t)}
+function applyTheme(){const lk=curLook(),t=curTheme(),de=document.documentElement,soft=lk==='soft';de.dataset.theme=t;de.toggleAttribute('data-soft',soft);de.toggleAttribute('data-neu',S.settings.neu===true);if(lk&&!soft)de.dataset.look=lk;else delete de.dataset.look;de.dataset.accent=['orange','pink','cyan'].includes(S.settings.accent)?S.settings.accent:'emerald';$('#themeColor').content=S.settings.neu===true?(t==='dark'?'#23262d':'#e8ebf0'):{code:'#020604',synth:'#14062a'}[lk]||(lk==='glass'?(t==='dark'?'#070a1c':'#F7EEDC'):'')||(t==='dark'?(soft?'#0f1318':'#000000'):(soft?'#d8dce1':'#f6f7f9'));applyHoliday(t)}
 mq.addEventListener?.('change',()=>{if(!S.settings.theme&&!FUN_LOOK[curLook()])applyTheme()});
 
 /* ===== Állapot ===== */
@@ -1677,6 +1712,8 @@ function decoShow(force){return;if(!force&&(S.settings.deco!==true||S.active||FU
   el.innerHTML=h;el.addEventListener('pointerdown',decoHide,{once:true});document.body.appendChild(el);decoT=setTimeout(decoHide,10000)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>30*60*1000){hiddenAt=0;applyTheme();render();decoShow()}});
 function setTheme(v){S.settings.theme=v;save();applyTheme();render()}
+/* 3.21: domború (soft UI / neumorf) felület, világos és sötét témában is; a kiemelőszín a beállított marad */
+function setNeu(v){S.settings.neu=v===true;save();applyTheme();render()}
 function setLook(v){S.settings.look=LOOKS.includes(v)?v:'contrast';save();applyTheme();render()}
 function setAccent(v){if(!['cyan','orange','pink','emerald'].includes(v))return;S.settings.accent=v;save();applyTheme();render()}
 function openImport(){$('#imp').click()}
@@ -1735,7 +1772,7 @@ function setAiSvc(id){if(!AI_SVC.some(x=>x.id===id))return;if(S.settings.claudeU
 function sanitizeState(d){
   if(!d||typeof d!=='object'||!Array.isArray(d.exercises)||!Array.isArray(d.workouts))throw new Error('format');
   const map={},fix=id=>{const k=String(id);if(!map[k])map[k]=ID_RE.test(k)?k:uid();return map[k]};
-  const o={v:num(d.v,1,99)||2,settings:{rest:num(d.settings?.rest,0,1800)??90,sound:num(d.settings?.sound,0,3)??3,claudeUrl:typeof d.settings?.claudeUrl==='string'&&aiOfUrl(d.settings.claudeUrl)?d.settings.claudeUrl.slice(0,300):null,aiSvc:AI_SVC.some(x=>x.id===d.settings?.aiSvc)?d.settings.aiSvc:null,stepGoal:num(d.settings?.stepGoal,0,100000)??0,wakeLock:d.settings?.wakeLock!==false,uiSound:d.settings?.uiSound===true,typeSound:d.settings?.typeSound===true,doneSound:d.settings?.doneSound!==false,haptic:d.settings?.haptic!==false,restNotify:d.settings?.restNotify!==false,accent:['orange','pink','emerald'].includes(d.settings?.accent)?d.settings.accent:'cyan',lang:['hu','en'].includes(d.settings?.lang)?d.settings.lang:null,startTab:START_TABS.some(x=>x[0]===d.settings?.startTab)?d.settings.startTab:'workout',theme:['light','dark'].includes(d.settings?.theme)?d.settings.theme:null,lastBackup:num(d.settings?.lastBackup,0,9e15)||undefined,installHide:num(d.settings?.installHide,0,9e15)||undefined,adaptSeen:typeof d.settings?.adaptSeen==='string'&&DATE_RE.test(d.settings.adaptSeen)?d.settings.adaptSeen:undefined,bar:[20,15,10,7].includes(+d.settings?.bar)?+d.settings.bar:undefined,plates:Array.isArray(d.settings?.plates)?d.settings.plates.map(Number).filter(v=>[25,20,15,10,5,2.5,1.25,0.5].includes(v)):undefined,dbs:Array.isArray(d.settings?.dbs)?[...new Set(fixWList(d.settings.dbs).filter(v=>v>0&&v<=200))].sort((x,y)=>x-y).slice(0,40):undefined,kbs:Array.isArray(d.settings?.kbs)?(()=>{const c={};return fixWList(d.settings.kbs).filter(v=>v>0&&v<=100).sort((x,y)=>x-y).filter(w=>(c[w]=(c[w]||0)+1)<=4).slice(0,60)})():undefined,foodPrefs:(()=>{const f=d.settings?.foodPrefs;if(!f||typeof f!=='object')return undefined;const keys=(a,list)=>(Array.isArray(a)?a:[]).filter(x=>list.some(y=>y[0]===x));
+  const o={v:num(d.v,1,99)||2,settings:{rest:num(d.settings?.rest,0,1800)??90,sound:num(d.settings?.sound,0,3)??3,claudeUrl:typeof d.settings?.claudeUrl==='string'&&aiOfUrl(d.settings.claudeUrl)?d.settings.claudeUrl.slice(0,300):null,aiSvc:AI_SVC.some(x=>x.id===d.settings?.aiSvc)?d.settings.aiSvc:null,stepGoal:num(d.settings?.stepGoal,0,100000)??0,wakeLock:d.settings?.wakeLock!==false,uiSound:d.settings?.uiSound===true,typeSound:d.settings?.typeSound===true,doneSound:d.settings?.doneSound!==false,haptic:d.settings?.haptic!==false,restNotify:d.settings?.restNotify!==false,accent:['orange','pink','emerald'].includes(d.settings?.accent)?d.settings.accent:'cyan',lang:['hu','en'].includes(d.settings?.lang)?d.settings.lang:null,startTab:START_TABS.some(x=>x[0]===d.settings?.startTab)?d.settings.startTab:'workout',theme:['light','dark'].includes(d.settings?.theme)?d.settings.theme:null,neu:d.settings?.neu===true,lastBackup:num(d.settings?.lastBackup,0,9e15)||undefined,installHide:num(d.settings?.installHide,0,9e15)||undefined,adaptSeen:typeof d.settings?.adaptSeen==='string'&&DATE_RE.test(d.settings.adaptSeen)?d.settings.adaptSeen:undefined,bar:[20,15,10,7].includes(+d.settings?.bar)?+d.settings.bar:undefined,plates:Array.isArray(d.settings?.plates)?d.settings.plates.map(Number).filter(v=>[25,20,15,10,5,2.5,1.25,0.5].includes(v)):undefined,dbs:Array.isArray(d.settings?.dbs)?[...new Set(fixWList(d.settings.dbs).filter(v=>v>0&&v<=200))].sort((x,y)=>x-y).slice(0,40):undefined,kbs:Array.isArray(d.settings?.kbs)?(()=>{const c={};return fixWList(d.settings.kbs).filter(v=>v>0&&v<=100).sort((x,y)=>x-y).filter(w=>(c[w]=(c[w]||0)+1)<=4).slice(0,60)})():undefined,foodPrefs:(()=>{const f=d.settings?.foodPrefs;if(!f||typeof f!=='object')return undefined;const keys=(a,list)=>(Array.isArray(a)?a:[]).filter(x=>list.some(y=>y[0]===x));
   return{diet:keys(f.diet,PREF_DIET),cuisine:(()=>{const c=keys(f.cuisine,PREF_CUISINE);if(Array.isArray(f.style)&&f.style.includes('hu')&&!c.includes('hu'))c.unshift('hu');return c})(),style:keys(f.style,PREF_STYLE),avoid:str(f.avoid||'',300),wish:str(f.wish||'',300),eq:keys(f.eq,PREF_EQUIP),skill:PREF_SKILL.some(y=>y[0]===f.skill)?f.skill:'intermediate',people:num(f.people,1,8)||1,cook:num(f.cook,1,4)||2,meals:num(f.meals,1,6)||4,equipment:str(f.equipment||'',300)}})()}};
   o.exercises=d.exercises.filter(e=>e&&e.name).map(e=>{const x={id:fix(e.id),name:str(e.name,100),cat:str(e.cat||'Egyéb',40)};if(['cardio','reps','time'].includes(e.kind))x.kind=e.kind;if(MUSCLES.some(m=>m[0]===e.mu))x.mu=e.mu;if(Array.isArray(e.mu2)){const a=[...new Set(e.mu2.filter(k=>k!==x.mu&&MUSCLES.some(m=>m[0]===k)))];if(a.length)x.mu2=a}if(EQUIP.some(q=>q[0]===e.eq))x.eq=e.eq;if(HANDS.some(q=>q[0]===e.hands))x.hands=e.hands;if(e.m===1)x.m=1;const r=num(e.rest,0,1800);if(r!=null&&e.rest!==''&&e.rest!=null)x.rest=r;return x});
   o.exercises.forEach(e=>{if(/^KB /.test(e.name)&&KB_RENAME.has(e.name.slice(3)))e.name='Kettlebell '+e.name.slice(3)});o.exercises.forEach(fillMeta);o.exercises.forEach(fixCalf);
@@ -4786,6 +4823,9 @@ function vMore(){
   <div class="chips" style="margin:0" translate="no">${[['hu','Magyar'],['en','English']].map(([v,l])=>`<button class="chip ${LANG===v?'on':''}" data-click="setLang('${v}')">${l}</button>`).join('')}</div>
   <label>Megjelenés</label>
   <div class="chips" style="margin:0">${[[null,'Rendszer szerint'],['light','Világos'],['dark','Sötét']].map(([v,l])=>`<button class="chip ${S.settings.theme===v?'on':''}" data-click="setTheme(${v?`'${v}'`:'null'})">${l}</button>`).join('')}</div>
+  <label>${L('Felület','Surface')}</label>
+  <div class="chips" style="margin:0"><button class="chip ${S.settings.neu?'':'on'}" data-click="setNeu(false)">${L('Sima','Flat')}</button><button class="chip ${S.settings.neu?'on':''}" data-click="setNeu(true)">${L('Domború','Soft UI')}</button></div>
+  <div class="hint">${L('A domború felületen a kártyák és a gombok kiemelkednek, a mezők és a korongok bemélyednek.','On the soft UI surface, cards and buttons are raised, fields and rings are recessed.')}</div>
   <label>Kiemelőszín</label>
   <div class="chips" style="margin:0">${[['emerald','Smaragd'],['cyan','Ciánkék'],['orange','Narancs'],['pink','Rózsaszín']].map(([v,l])=>`<button class="chip ${(S.settings.accent||'emerald')===v?'on':''}" data-click="setAccent('${v}')"><span class="sw sw-${v}"></span>${l}</button>`).join('')}</div>
   <div class="hint">A gombok, a kiválasztott elemek és az aktív menüpont színe, világos és sötét módban is.</div>
@@ -4860,7 +4900,7 @@ function vSetMenu(){
   const base=location.protocol==='file:'?'https://olupan.com/':'/';
   const acc=st.accent||'emerald';
   return grp('Profil és célok',row('Profil',[p.height?p.height+' cm':'',p.birthYear||''].filter(Boolean).join(' · ')||(profileMissing().length?L('hiányos','incomplete'):''),`data-click="openSub('profile')"`)+row('Kalória- és makrócélok',t.kcal?fmt(t.kcal,0)+' kcal':'',`data-click="openSub('profile','pkc')"`)+row('Napi lépéscél',st.stepGoal?fmt(st.stepGoal,0):'',`data-click="openSub('profile','stepgoal')"`))
-  +grp('Megjelenés',row('Téma',({light:L('Világos','Light'),dark:L('Sötét','Dark')}[st.theme]||L('Rendszer szerint','System')),`data-click="openSub('look')"`)
+  +grp('Megjelenés',row('Téma',({light:L('Világos','Light'),dark:L('Sötét','Dark')}[st.theme]||L('Rendszer szerint','System'))+(st.neu?' · '+L('domború','soft UI'):''),`data-click="openSub('look')"`)
     +`<div class="setrow sw3"><span>Kiemelőszín</span>${[['emerald','Smaragd'],['cyan','Ciánkék'],['orange','Narancs'],['pink','Rózsaszín']].map(([v,l])=>`<button class="swb sw-${v}${acc===v?' on':''}" data-click="setAccent('${v}')" aria-label="${l}" aria-pressed="${acc===v}"></button>`).join('')}</div>`
     +row('Nyelv',LANG==='en'?'English':'Magyar',`data-click="openSub('look')"`))
   +grp('Hangok és kijelző',row('Hangok és rezgés',onoff((st.sound??3)>0||st.uiSound!==false),`data-click="openSub('fx')"`)+row('Értesítés a pihenő végén',onoff(st.restNotify===true&&notifSupported()&&Notification.permission==='granted'),`data-click="openSub('fx')"`)+row('Képernyő ébren tartása',onoff(st.wakeLock!==false),`data-click="openSub('fx')"`))

@@ -610,3 +610,38 @@ main>.restbtns{margin:-2px 0 12px}
 /* Étkezés rögzítése: az étkezés-választó és a Keresés / Új tétel kapcsoló egy magasságban */
 #mfmeal,.mftabs{height:46px;box-sizing:border-box}
 .mftabs button{padding-top:0;padding-bottom:0}
+
+/* ===== 3.21: domború (soft UI / neumorf) felület – kapcsolható, világosban és sötétben is =====
+   Egy anyag: háttér = kártya. Ami megnyomható vagy keret, az kiemelkedik (két árnyék), ami kitölthető (mező, korong, gyűrű), az bemélyed.
+   A kiemelőszín a beállított marad; a fő gomb itt domború, kiemelőszínű felirattal. */
+html[data-neu][data-theme="light"]{--kj-bg:#e8ebf0;--kj-card:#e8ebf0;--kj-sheet:#e8ebf0;--kj-tt:#eef0f4;--kj-nav:rgba(232,235,240,.92);--kj-field:#e2e6ec;--kj-text:#2a2f3a;--kj-muted:#5a6170;--kj-surface:#e8ebf0;--kj-border:rgba(42,47,58,.10);--kj-track:rgba(42,47,58,.08);--neu-hi:#ffffff;--neu-lo:#c1c7d1}
+html[data-neu][data-theme="dark"]{--kj-bg:#23262d;--kj-card:#23262d;--kj-sheet:#23262d;--kj-tt:#2b2e36;--kj-nav:rgba(35,38,45,.92);--kj-field:#1f2228;--kj-text:#e9ecf2;--kj-muted:#a3aab8;--kj-surface:#23262d;--kj-border:rgba(255,255,255,.07);--kj-track:rgba(0,0,0,.25);--neu-hi:#30343d;--neu-lo:#15171b}
+html[data-neu]{--neu-up:6px 6px 14px var(--neu-lo),-6px -6px 14px var(--neu-hi);--neu-up-s:3px 3px 7px var(--neu-lo),-3px -3px 7px var(--neu-hi);--neu-in:inset 3px 3px 7px var(--neu-lo),inset -3px -3px 7px var(--neu-hi);--neu-in-s:inset 2px 2px 5px var(--neu-lo),inset -2px -2px 5px var(--neu-hi)}
+html[data-neu] header{border-bottom-color:transparent}
+html[data-neu] .card,html[data-neu] .qlst,html[data-neu] .qmc{background:var(--kj-bg);border:0;box-shadow:var(--neu-up)}
+html[data-neu] main{padding-left:18px;padding-right:18px}
+html[data-neu] .card{margin-bottom:18px}
+html[data-neu] .btn,html[data-neu] .hico,html[data-neu] .hbtn,html[data-neu] .iconbtn,html[data-neu] .qadd,html[data-neu] .chip,html[data-neu] .qchip,html[data-neu] .setalink{background:var(--kj-bg);border-color:transparent;box-shadow:var(--neu-up-s)}
+html[data-neu] .btn:active,html[data-neu] .hico:active,html[data-neu] .hbtn:active,html[data-neu] .iconbtn:active,html[data-neu] .qadd:active,html[data-neu] .chip:active,html[data-neu] .qchip:active{box-shadow:var(--neu-in-s);transform:none}
+html[data-neu] .btn.p{background:var(--kj-bg);color:var(--kj-blue-line)}
+html[data-neu] .btn.danger{background:var(--kj-bg)}
+html[data-neu] .chip.on,html[data-neu] .qchip.on,html[data-neu] .qadd.ok,html[data-neu] .qmr .btn.ok{background:var(--kj-field);color:var(--kj-blue-line);box-shadow:var(--neu-in-s);font-weight:600}
+html[data-neu] input,html[data-neu] select,html[data-neu] textarea{background:var(--kj-field);border-color:transparent;box-shadow:var(--neu-in-s)}
+html[data-neu] input:focus-visible,html[data-neu] select:focus-visible,html[data-neu] textarea:focus-visible{box-shadow:var(--neu-in-s),0 0 0 2px var(--kj-blue-line)}
+html[data-neu] .mftabs{background:var(--kj-field);border-color:transparent;box-shadow:var(--neu-in-s)}
+html[data-neu] .mftabs button.on{background:var(--kj-bg);box-shadow:var(--neu-up-s)}
+/* kalóriakorong: domború gyűrűben bemélyedt tál */
+html[data-neu] .discw{border-radius:50%;box-shadow:var(--neu-up-s)}
+html[data-neu] .disc{inset:9px;background:var(--kj-field);border:0;box-shadow:var(--neu-in)}
+html[data-neu] .disc .lvl{background:linear-gradient(color-mix(in srgb,var(--c-kcal) 50%,transparent),color-mix(in srgb,var(--c-kcal) 32%,transparent));border-top:1.5px solid color-mix(in srgb,var(--c-kcal) 75%,transparent)}
+html[data-neu] .discw.over .disc{box-shadow:var(--neu-in),inset 0 0 0 1.5px #be123c}
+/* makrógyűrűk: bemélyedt vályú */
+html[data-neu] .mring{width:46px;height:46px;border-radius:50%;background:var(--kj-field);box-shadow:var(--neu-in-s)}
+html[data-neu] .mring>svg:first-child{width:46px;height:46px}
+html[data-neu] .mtr{stroke:transparent}
+/* heti sáv: a kiválasztott nap bemélyed, kiemelőszínű számmal */
+html[data-neu] .wk .d.sel .dn{background:var(--kj-field);color:var(--kj-blue-line);box-shadow:var(--neu-in-s)}
+html[data-neu] .stp{background:var(--kj-field);box-shadow:var(--neu-in-s)}
+html[data-neu] .wrow .wbg{background:var(--kj-field);box-shadow:var(--neu-in-s)}
+html[data-neu] .qhead,html[data-neu] .qbar{background:var(--kj-sheet)}
+@media (prefers-contrast:more){html[data-neu] .card,html[data-neu] .btn,html[data-neu] input,html[data-neu] select{outline:1px solid var(--kj-border-strong)}}
