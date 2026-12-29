@@ -647,6 +647,11 @@ html[data-neu] .mftabs button.on{background:var(--kj-bg);box-shadow:var(--neu-up
 html[data-neu] .discw{border-radius:50%;box-shadow:var(--neu-up-s)}
 html[data-neu] .disc{inset:9px;background:var(--kj-field);border:0;box-shadow:var(--neu-in)}
 html[data-neu] .disc .lvl{background:linear-gradient(color-mix(in srgb,var(--c-kcal) 50%,transparent),color-mix(in srgb,var(--c-kcal) 32%,transparent));border-top:1.5px solid color-mix(in srgb,var(--c-kcal) 75%,transparent)}
+/* futó edzés sávja: ugyanabból az anyagból; a gombok domborúak, a folytatás kiemelőszínű ikonnal */
+html[data-neu] .runpill{--rp-bg:var(--kj-bg);--rp-btn:var(--kj-bg);--rp-tx:var(--kj-text);--rp-mut:var(--kj-muted);background:var(--kj-bg);box-shadow:var(--neu-up)}
+html[data-neu] .rpbtn{background:var(--kj-bg);box-shadow:var(--neu-up-s)}
+html[data-neu] .rpbtn:active{box-shadow:var(--neu-in-s);transform:none}
+html[data-neu] .rpgo{background:var(--kj-bg);color:var(--kj-blue-line)}
 html[data-neu] .discw.over .disc{box-shadow:var(--neu-in),inset 0 0 0 1.5px #be123c}
 /* makrógyűrűk: bemélyedt vályú */
 html[data-neu] .mring{width:46px;height:46px;border-radius:50%;background:var(--kj-field);box-shadow:var(--neu-in-s)}
@@ -658,6 +663,11 @@ html[data-neu] .stp{background:var(--kj-field);box-shadow:var(--neu-in-s)}
 html[data-neu] .wrow .wbg{background:var(--kj-field);box-shadow:var(--neu-in-s)}
 html[data-neu] .qhead,html[data-neu] .qbar{background:var(--kj-sheet)}
 @media (prefers-contrast:more){html[data-neu] .card,html[data-neu] .btn,html[data-neu] input,html[data-neu] select{outline:1px solid var(--kj-border-strong)}}
+
+/* 3.21: a futó edzés sávja ugyanolyan széles és ugyanolyan sarkú, mint a kártyák; a belső gombok sarka koncentrikus (külső sugár − belső térköz) */
+.runpill{width:min(calc(100% - 32px),728px);border-radius:var(--r-card);corner-shape:squircle}
+html[data-neu] .runpill{width:min(calc(100% - 36px),724px)}
+.rpbtn{border-radius:calc(var(--r-card) - 6px);corner-shape:squircle}
 </style>
 </head>
 <body>
