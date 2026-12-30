@@ -1,0 +1,3061 @@
+{
+ "halo": {
+  "aria": "a grey statue in a white Olupan shirt moves an upside-down kettlebell around its head.",
+  "sub": "Shoulder mobility and core stability.",
+  "ticks": [
+   [
+    "Front",
+    0
+   ],
+   [
+    "Left ear",
+    25
+   ],
+   [
+    "Back",
+    50
+   ],
+   [
+    "Right ear",
+    75
+   ],
+   [
+    "Front",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Front",
+    "Hold it by the horns with both hands, base facing up. Elbows by your sides, wrists straight."
+   ],
+   [
+    "Up past the ear",
+    "The bell passes your ear and tips backwards. The opposite arm rises in front of your forehead."
+   ],
+   [
+    "Over the crown",
+    "The opposite elbow reaches the height of your crown and the forearm passes over your head. Your head stays still."
+   ],
+   [
+    "Behind the head",
+    "The bell has tipped over and hangs behind your upper back. Both elbows point up, ribs down."
+   ]
+  ],
+  "errors": {
+   "arch": [
+    "Arched back",
+    "Mistake: arched back",
+    "The ribs flare and the lower back caves in, so the spine bends instead of the shoulders. Brace your abs and glutes, or go lighter."
+   ],
+   "wide": [
+    "Circle too wide",
+    "Mistake: circle too wide",
+    "The bell drifts away from your head, the lever arm grows and momentum takes over. Keep it close around your head."
+   ],
+   "lean": [
+    "Leaning sideways",
+    "Mistake: leaning sideways",
+    "The torso leans and turns towards the bell. The motion comes from the shoulders; hips and chest face forward."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Feet hip-width apart, soft knees, glutes and abs braced.",
+     "Turn the kettlebell base-up and hold it by the horns with both hands, close to the bell.",
+     "Hold it in front of your chest. Elbows point down, close to your body."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Lift the bell past one ear while its base turns backwards.",
+     "The opposite elbow rises in front of your forehead and the forearm passes over your crown.",
+     "Behind your head both elbows point up and the bell hangs behind your upper back.",
+     "Bring it back past the other ear to your chest. Head and torso stay still throughout."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "Start with a weight you can hold securely upside down.",
+     "Work slowly and evenly, and switch direction.",
+     "If the bell only fits behind you when you arch, make the movement smaller.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "Athlemove",
+    "https://athlemove.com/exercises/kettlebell-halo"
+   ],
+   [
+    "Redefining Strength",
+    "https://redefiningstrength.com/exercises/halos/"
+   ],
+   [
+    "Protocol",
+    "https://stayonprotocol.com/exercises/kettlebell-halo"
+   ],
+   [
+    "BarBend",
+    "https://barbend.com/kettlebell-halo"
+   ],
+   [
+    "Peloton",
+    "https://www.onepeloton.com/blog/kettlebell-halos"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "swing": {
+  "aria": "a grey statue in a white Olupan shirt swings a kettlebell with both hands from between its legs to chest height.",
+  "sub": "Two-hand swing to chest height. An explosive hip movement, not a squat.",
+  "ticks": [
+   [
+    "Back",
+    0
+   ],
+   [
+    "Hip snap",
+    22
+   ],
+   [
+    "Top",
+    50
+   ],
+   [
+    "Return",
+    76
+   ],
+   [
+    "Back",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Bottom, behind you",
+    "Hips back, flat back, knees slightly bent. Forearms between your thighs, the bell stays above your knees."
+   ],
+   [
+    "Hip snap",
+    "As if you were about to jump: drive your heels down, squeeze your glutes and stand up fast. Your arms are just ropes."
+   ],
+   [
+    "Top",
+    "Straight body, abs and glutes tight, like a standing plank. The bell floats on momentum, almost weightless."
+   ],
+   [
+    "Swinging back",
+    "Let the bell fall. Push your hips back only when your arms are about to reach your torso."
+   ]
+  ],
+  "errors": {
+   "squat": [
+    "Squatting",
+    "Mistake: squatting",
+    "The knees bend deeply and the hips don’t go back. Push your hips back and keep your shins close to vertical."
+   ],
+   "arms": [
+    "Lifting with the arms",
+    "Mistake: lifting with the arms",
+    "The shoulders and bent elbows pull the bell up while the hips don’t fully extend. The hip snap provides the height."
+   ],
+   "lean": [
+    "Leaning back",
+    "Mistake: leaning back",
+    "At the top the lower back arches and the shoulders end up behind the hips. Finish upright, glutes tight, ribs down."
+   ],
+   "round": [
+    "Rounded back",
+    "Mistake: rounded back",
+    "At the bottom the spine bends instead of the hips. Go less deep, open your chest, and learn the hip hinge without weight first."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Feet slightly wider than shoulder width, toes turned out a little.",
+     "The bell is on the floor a step in front of you. Hinge at the hips and grab it with both hands.",
+     "Tilt it towards you, brace your back and abs."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Hike the bell back between your thighs, high, above the knees.",
+     "Snap your hips forward in one fast movement, as if you were jumping. That is what launches the bell.",
+     "Let it float to chest height with straight, relaxed arms.",
+     "Wait for it to fall, then push your hips back and go straight into the next rep."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "Heels stay on the floor and your neck stays in line with your spine.",
+     "The bell’s pendulum sets the rhythm. The animation runs at real tempo; slow motion is easier to follow.",
+     "Go heavier only when your back stays flat on every rep.",
+     "Keep the space in front of you clear. If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "Back et al., ISBS 2016",
+    "https://ojs.ub.uni-konstanz.de/cpa/article/view/6911/6206"
+   ],
+   [
+    "Van Gelder et al., IJSPT 2015",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4637916"
+   ],
+   [
+    "Bullock et al., IJSPT 2017",
+    "https://pubmed.ncbi.nlm.nih.gov/28593086/"
+   ],
+   [
+    "Experience Life",
+    "https://experiencelife.lifetime.life/?p=31988"
+   ],
+   [
+    "Gear Patrol",
+    "https://www.gearpatrol.com/fitness/kettlebell-swing-tips/"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: joint angles and rhythm follow the measurements above, and pendulum dynamics set the bell’s path. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "squat": {
+  "aria": "a grey statue in a white Olupan shirt squats with a kettlebell held in front of its chest.",
+  "sub": "A squat with the weight held under your chin. The torso stays upright and the hips drop between the legs.",
+  "ticks": [
+   [
+    "Stand",
+    0
+   ],
+   [
+    "Down",
+    24
+   ],
+   [
+    "Bottom",
+    48
+   ],
+   [
+    "Up",
+    70
+   ],
+   [
+    "Stand",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Stand",
+    "The bell is under your chin, tight to your chest. Pull your elbows together below it, forearms vertical."
+   ],
+   [
+    "Down",
+    "Sit between your legs with an upright torso, don’t lean forward. Knees open in line with your toes, elbows stay closed."
+   ],
+   [
+    "Bottom",
+    "Thighs at least horizontal, heels down. Shoulders over hips, elbows together between your knees."
+   ],
+   [
+    "Up",
+    "Push the floor away with your whole foot. Hips and chest rise together, torso stays upright."
+   ]
+  ],
+  "errors": {
+   "lean": [
+    "Leaning forward",
+    "Mistake: leaning forward",
+    "The hips slide back, the torso tips forward and the bell pulls on your lower back. Take a wider stance, knees out, and sit between your legs."
+   ],
+   "valgus": [
+    "Knees caving in",
+    "Mistake: knees caving in",
+    "The knees fall inwards relative to the feet. Push them out in line with your toes, or go lighter."
+   ],
+   "heel": [
+    "Heels lifting",
+    "Mistake: heels lifting",
+    "Weight shifts to your toes and the knees travel far forward. Sit between your legs, or put a thin wedge under your heels."
+   ],
+   "round": [
+    "Rounded back",
+    "Mistake: rounded back",
+    "The pelvis tucks under, the chest caves in and the bell pulls you forward. Only go as deep as your back stays flat."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Stance a bit wider than your shoulders, feet turned out about 30 degrees.",
+     "Hold the bell with both hands on the two side horns, not on the top of the handle: that lets you squeeze it hard. Keep it under your chin, tight to your chest.",
+     "Pull your elbows together below the bell as far as you can. Brace your abs, look ahead."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Take a breath and brace your abs.",
+     "Lower yourself slowly between your legs with an upright torso. Knees follow your toes.",
+     "Go to at least horizontal thighs if your heels stay down and your back stays flat.",
+     "Push the floor away and stand up fully. Breathe out at the top."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "Keep your shoulders over your hips. If you tip forward, stand wider or put a thin wedge under your heels.",
+     "Don’t let the elbows open. The bell stays at your chest throughout.",
+     "Your mobility sets the depth, not a target.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "Straub and Powers, IJSPT 2024",
+    "https://ijspt.org/wp-content/uploads/2024/03/11-Straub.pdf"
+   ],
+   [
+    "Deep squat measurements, PMC7276781",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7276781/"
+   ],
+   [
+    "Centre of mass in the squat, PMC11307177",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11307177/"
+   ],
+   [
+    "Onnit",
+    "https://www.onnit.com/academy/kettlebell-goblet-squat-how-to-do-it-get-ripped"
+   ],
+   [
+    "Experience Life",
+    "https://experiencelife.lifetime.life/article/3-expert-cues-to-fine-tune-your-goblet-squat/"
+   ],
+   [
+    "NASM",
+    "https://www.nasm.org/resource-center/blog/training/the-goblet-squat-a-trainers-coaching-and-programming-guide"
+   ],
+   [
+    "Breaking Muscle",
+    "https://breakingmuscle.com/fitness/how-to-do-the-perfect-goblet-squat"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: joint angles follow the measurements above, the torso is near vertical, and balance sets the shin angle. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "deadlift": {
+  "aria": "a grey statue in a white Olupan shirt lifts a kettlebell from the floor with both hands until it stands upright.",
+  "sub": "The basic hip hinge. The bell travels straight up and down and the back stays flat.",
+  "ticks": [
+   [
+    "Bottom",
+    0
+   ],
+   [
+    "Up",
+    21
+   ],
+   [
+    "Stand",
+    46
+   ],
+   [
+    "Down",
+    73
+   ],
+   [
+    "Bottom",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Stand",
+    "Straight body, glutes tight, shoulders down. Arms hang loose, the bell is in front of your thighs."
+   ],
+   [
+    "Down",
+    "Push your hips back as if closing a door with them. Knees bend only slightly, the bell drops straight down."
+   ],
+   [
+    "Bottom",
+    "The bell touches down between your ankles. Flat back, shoulders over the bell, shins close to vertical."
+   ],
+   [
+    "Up",
+    "Press your heels down and drive your hips forward. Hips and shoulders rise together, the arms don’t pull."
+   ]
+  ],
+  "errors": {
+   "round": [
+    "Rounded back",
+    "Mistake: rounded back",
+    "The spine bends instead of the hips. Push your hips further back, or put the bell on a low platform."
+   ],
+   "squat": [
+    "Squatting",
+    "Mistake: squatting",
+    "The knees travel forward and bend deeply while the torso stays upright. The hips should go back, not down."
+   ],
+   "lean": [
+    "Leaning back at the top",
+    "Mistake: leaning back at the top",
+    "The lower back arches at the end. Finish upright with your ribs over your pelvis."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Feet shoulder-width or slightly wider, the bell between your ankles.",
+     "Push your hips back and reach down with a flat back. Hold the handle with both hands side by side.",
+     "Brace your abs and pull your shoulders down."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Push the floor away with your whole foot and stand up. The bell stays close to your body.",
+     "Squeeze your glutes at the top and stand tall.",
+     "Push your hips back and return the bell to the same spot.",
+     "Touch the floor, brace again, and go into the next rep."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "Arms stay straight: they hold the bell, they don’t pull it.",
+     "Your neck stays in line with your spine, eyes a few steps ahead.",
+     "If your back rounds at the bottom for lack of flexibility, raise the surface under the bell.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "BarBend",
+    "https://barbend.com/kettlebell-deadlift"
+   ],
+   [
+    "NASM",
+    "https://www.nasm.org/resource-center/exercise-library/kettlebell-deadlift"
+   ],
+   [
+    "Gymreapers",
+    "https://www.gymreapers.com/blogs/news/kettlebell-deadlift"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "row": {
+  "aria": "a grey statue in a white Olupan shirt with a tilted torso, pulls a kettlebell to its hip with one hand.",
+  "sub": "One-arm row with a tilted torso. The elbow pulls towards the hip and the torso doesn’t turn.",
+  "ticks": [
+   [
+    "Bottom",
+    0
+   ],
+   [
+    "Pull",
+    21
+   ],
+   [
+    "Top",
+    44
+   ],
+   [
+    "Return",
+    72
+   ],
+   [
+    "Bottom",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Bottom",
+    "Tilted torso, flat back. The bell hangs below your shoulder on a straight arm, the other hand rests on your front thigh."
+   ],
+   [
+    "Pull",
+    "Take your elbow back towards your hip, close to your torso. The shoulder blade moves back too."
+   ],
+   [
+    "Top",
+    "The bell is beside your waist, forearm vertical. Both shoulders level, chest facing the floor."
+   ],
+   [
+    "Return",
+    "Lower slowly to a fully straight arm. The torso angle doesn’t change."
+   ]
+  ],
+  "errors": {
+   "twist": [
+    "Twisting the torso",
+    "Mistake: twisting the torso",
+    "The shoulder turns up and the lower back twists the weight up. Keep both shoulders level, or go lighter."
+   ],
+   "flare": [
+    "Elbow flaring out",
+    "Mistake: elbow flaring out",
+    "The elbow goes sideways and the bell ends up at your chest. Pull towards your hip and keep the elbow close."
+   ],
+   "round": [
+    "Rounded back",
+    "Mistake: rounded back",
+    "The spine rounds under the weight. Push your hips further back, open your chest and brace your abs."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Step back with the leg on the side of the bell, so it fits beside your leg. Front knee bent.",
+     "Push your hips back until your torso leans at least 45 degrees. Your free hand rests on your front thigh.",
+     "Flat back, braced abs, neck in line with your spine."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Start with your shoulder blade, then pull your elbow towards your hip.",
+     "Pause for a moment when the bell reaches your waist.",
+     "Lower slowly to a straight arm.",
+     "Do all your reps, then switch hands."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "Pull with your back, not your biceps.",
+     "Your torso keeps the same angle throughout and doesn’t rise with the weight.",
+     "If your lower back tires first, support yourself on a bench or chair.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "Motra",
+    "https://motra.com/exercises/kettlebellRow"
+   ],
+   [
+    "Fitbod",
+    "https://fitbod.me/exercises/kettlebell-row"
+   ],
+   [
+    "Kettlebells Workouts",
+    "https://kettlebellsworkouts.com/?p=2777"
+   ],
+   [
+    "BoxLife",
+    "https://boxlifemagazine.com/kettlebell-row/"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "clean": {
+  "aria": "a grey statue in a white Olupan shirt brings a kettlebell from between its legs to its chest with one hand.",
+  "sub": "The bell travels from between your legs to your shoulder. The hips drive it, the arm only guides.",
+  "ticks": [
+   [
+    "Back",
+    0
+   ],
+   [
+    "Hip snap",
+    20
+   ],
+   [
+    "Rack",
+    47
+   ],
+   [
+    "Return",
+    74
+   ],
+   [
+    "Back",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Bottom, behind you",
+    "Hips back, flat back. The bell is between your thighs, arm straight."
+   ],
+   [
+    "Hip snap",
+    "Stand up fast, as in the swing. That launches the bell while your elbow stays by your side."
+   ],
+   [
+    "Turnover",
+    "The bell slows as it rises. At the top, when it almost floats, loosen your grip and slide your hand through the handle."
+   ],
+   [
+    "Rack position",
+    "Receive the weight with a braced torso and straight legs. The bell rests on your forearm, wrist straight, elbow at your ribs."
+   ],
+   [
+    "Lowering",
+    "Roll it off your forearm in front of you, then let it fall close to your body. The hips go back only once the arm is straight."
+   ]
+  ],
+  "errors": {
+   "arc": [
+    "Wide arc",
+    "Mistake: wide arc",
+    "The bell swings far forward and slams onto your forearm. Keep your elbow by your side, as if standing in a tight space."
+   ],
+   "arms": [
+    "Pulling with the arm",
+    "Mistake: pulling with the arm",
+    "The hips barely move while the shoulder and biceps yank the weight. Use a stronger hip snap; the arm only guides."
+   ],
+   "round": [
+    "Rounded back",
+    "Mistake: rounded back",
+    "The spine bends on the backswing. Push your hips back and keep your chest open."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Feet shoulder-width apart, the bell slightly in front of you.",
+     "Hinge at the hips and grab it with one hand, thumb pointing back or in.",
+     "The free arm hangs loose by your side."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Hike it back between your legs.",
+     "Stand up with a hip snap; the bell rises close in front of you.",
+     "At rib height slide your hand through the handle and receive the bell in front of your shoulder.",
+     "After a moment turn it out and drop it back into the swing."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "The bell should land softly. If it slams, the arc is too wide or you loosen your grip too late.",
+     "In the rack your wrist is straight and the handle runs diagonally across your palm.",
+     "Get your swing solid first, then move on to the clean.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "Kettlebells Workouts",
+    "https://kettlebellsworkouts.com/teaching-points-for-the-kettlebell-clean"
+   ],
+   [
+    "BarBend",
+    "https://barbend.com/kettlebell-clean/"
+   ],
+   [
+    "Experience Life",
+    "https://experiencelife.lifetime.life/article/break-it-down-the-kettlebell-clean/"
+   ],
+   [
+    "Breaking Muscle",
+    "https://breakingmuscle.com/how-to-do-the-perfect-kettlebell-clean/"
+   ],
+   [
+    "StrongFirst",
+    "https://www.strongfirst.com/?p=52915"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "press": {
+  "aria": "a grey statue in a white Olupan shirt presses a kettlebell overhead with one hand.",
+  "sub": "From the rack to overhead, without momentum. The torso is like a standing plank.",
+  "ticks": [
+   [
+    "Rack",
+    0
+   ],
+   [
+    "Press",
+    23
+   ],
+   [
+    "Top",
+    48
+   ],
+   [
+    "Return",
+    74
+   ],
+   [
+    "Rack",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Rack",
+    "The bell rests on your forearm, wrist straight. Elbow at your ribs, abs and glutes tight."
+   ],
+   [
+    "Press",
+    "Press up in a slight outward curve with the forearm vertical, as if pushing yourself away from the bell."
+   ],
+   [
+    "Top",
+    "Arm straight, upper arm beside your ear, the bell behind your forearm. Ribs down, shoulder away from your ear."
+   ],
+   [
+    "Return",
+    "Pull it back to the rack along the same path, slowly. Don’t drop it."
+   ]
+  ],
+  "errors": {
+   "lean": [
+    "Leaning back",
+    "Mistake: leaning back",
+    "The lower back arches and the press turns into an incline press. Glutes tight, ribs down, lighter if needed."
+   ],
+   "side": [
+    "Leaning sideways",
+    "Mistake: leaning sideways",
+    "The hip slides out and the torso bends away from under the bell. Stand evenly on both feet and make a fist with your free hand too."
+   ],
+   "wrist": [
+    "Bent wrist",
+    "Mistake: bent wrist",
+    "The bell bends your wrist back. Let the handle run diagonally, knuckles to the ceiling."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Feet hip-width apart, thighs tight, knees straight.",
+     "Bring the bell to the rack: fist below your collarbone, bell on the outside of your forearm.",
+     "Brace your abs and glutes, pull your shoulders down."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Take a breath, brace, and start the bell moving up.",
+     "Keep the forearm vertical while your palm gradually turns forward.",
+     "Straighten your arm overhead with the upper arm beside your ear.",
+     "Pull it back slowly to the rack and brace again."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "Don’t push from the knees. If you need momentum, it’s too heavy.",
+     "Your free arm hangs loose or makes a fist to help you brace.",
+     "If a straight arm only gets overhead when you arch, work on shoulder mobility first.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "Fitbod",
+    "https://fitbod.me/exercises/kettlebell-overhead-press"
+   ],
+   [
+    "Breaking Muscle",
+    "https://breakingmuscle.com/how-to-do-the-perfect-kettlebell-press/"
+   ],
+   [
+    "BOXROX",
+    "https://www.boxrox.com/5-common-mistakes-to-avoid-when-performing-the-kettlebell-press/"
+   ],
+   [
+    "Human Kinetics",
+    "https://us.humankinetics.com/blogs/excerpt/one-arm-kettlebell-press"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "curl": {
+  "aria": "a grey statue in a white Olupan shirt curls a kettlebell up in front of its shoulder with one hand.",
+  "sub": "One-arm version. Only the elbow bends, the upper arm stays by your side.",
+  "ticks": [
+   [
+    "Bottom",
+    0
+   ],
+   [
+    "Up",
+    22
+   ],
+   [
+    "Top",
+    45
+   ],
+   [
+    "Down",
+    72
+   ],
+   [
+    "Bottom",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Bottom",
+    "Stand tall, arm almost straight, palm forward. Shoulder down, elbow by your side."
+   ],
+   [
+    "Up",
+    "Bend only at the elbow. The upper arm is still and the wrist stays in line with your forearm."
+   ],
+   [
+    "Top",
+    "Lift only as far as the flexed biceps leaves room for your forearm. Pause there; the elbow doesn’t drift forward."
+   ],
+   [
+    "Down",
+    "Lower slowly over 2–3 seconds until the arm is almost straight."
+   ]
+  ],
+  "errors": {
+   "swing": [
+    "Swinging",
+    "Mistake: swinging",
+    "The torso leans back and the hips throw the weight up. Take a lighter bell and keep your torso still."
+   ],
+   "elbow": [
+    "Elbow drifting forward",
+    "Mistake: elbow drifting forward",
+    "The upper arm lifts, so the shoulder takes over. Keep the elbow beside your ribs."
+   ],
+   "wrist": [
+    "Curled wrist",
+    "Mistake: curled wrist",
+    "The wrist bends in and the forearm works instead of the biceps. Keep it straight, as if in a splint."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Feet hip-width apart, soft knees, abs braced.",
+     "Hold the bell with one hand, palm forward. The other arm hangs loose.",
+     "Pull your shoulders down and set your elbow beside your ribs."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Bend your elbow and lift the bell in front of your shoulder.",
+     "At the top, when your forearm meets the flexed biceps, pause for a moment.",
+     "Lower slowly until the arm is almost straight.",
+     "After all your reps, switch hands."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "The bell’s centre of mass is below the handle, so the same weight is harder on your wrist than a dumbbell.",
+     "Two-hand version: hold the bell by the horns and curl it like that.",
+     "If your torso moves, it’s too heavy.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "Hevy",
+    "https://www.hevyapp.com/?p=8750"
+   ],
+   [
+    "Hevy: kettlebell arm workout",
+    "https://www.hevyapp.com/kettlebell-arm-workout/"
+   ],
+   [
+    "Fitness Volt",
+    "https://fitnessvolt.com/biceps-curl-mechanics/"
+   ],
+   [
+    "BOXROX",
+    "https://www.boxrox.com/stop-doing-bicep-curls-like-this-5-mistakes-slowing-your-gains-p82477791/"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "upright": {
+  "aria": "a grey statue in a white Olupan shirt pulls a kettlebell up to its chest in front of its body with both hands.",
+  "sub": "You don’t have to pull it to your chin: the elbows stay below shoulder height.",
+  "ticks": [
+   [
+    "Bottom",
+    0
+   ],
+   [
+    "Pull",
+    23
+   ],
+   [
+    "Top",
+    47
+   ],
+   [
+    "Down",
+    73
+   ],
+   [
+    "Bottom",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Bottom",
+    "Stand tall with the bell in both hands in front of your thighs. Shoulders down, chest open."
+   ],
+   [
+    "Pull",
+    "The elbows lead, up and out. The bell rises vertically, close to your body."
+   ],
+   [
+    "Top",
+    "Stop before your elbows rise above your shoulders. The handle is roughly at the bottom of your chest."
+   ],
+   [
+    "Down",
+    "Lower slowly, close to your body. The shoulders stay down throughout."
+   ]
+  ],
+  "errors": {
+   "high": [
+    "Pulling too high",
+    "Mistake: pulling too high",
+    "The elbows rise above the shoulders with the arms turned in, which raises the chance of shoulder impingement. Stop below shoulder height."
+   ],
+   "shrug": [
+    "Shrugged shoulders",
+    "Mistake: shrugged shoulders",
+    "The shoulders creep up to the ears and the neck does the work. Keep your shoulder blades down and lead with the elbows."
+   ],
+   "lean": [
+    "Swinging",
+    "Mistake: swinging",
+    "The torso leans back to help. Stand upright and go lighter."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Feet hip-width apart, soft knees.",
+     "Hold the handle with both hands at its two corners, not in the middle. A wider grip is easier on your shoulders.",
+     "Abs braced, shoulders down."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Pull your elbows up and out. The bell rises in front of your body.",
+     "Stop when your elbows are almost at shoulder height.",
+     "Lower slowly to straight arms."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "This exercise can be risky for sensitive shoulders. If it hurts or clicks, switch to rows or lateral raises.",
+     "Use a light weight and go slowly.",
+     "Keep your wrists relaxed and straight; they shouldn’t lift the bell.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "Les Mills",
+    "https://www.lesmills.com/us/articles/upright-rows"
+   ],
+   [
+    "Healthline",
+    "https://www.healthline.com/health/fitness-exercise/upright-row"
+   ],
+   [
+    "Fitbod",
+    "https://fitbod.me/exercises/kettlebell-upright-row"
+   ],
+   [
+    "Kettlebell Kings",
+    "https://kettlebellkings.com/blogs/default-blog/is-the-kettlebell-upright-row-worth"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "pullstand": {
+  "aria": "a grey statue in a white Olupan shirt stands and moves a kettlebell with both hands from its chest over its head to behind its neck and back.",
+  "sub": "Standing, from in front of the chest over the head to behind the neck and back. Shoulder mobility, triceps and core stability.",
+  "ticks": [
+   [
+    "Front",
+    0
+   ],
+   [
+    "Overhead",
+    25
+   ],
+   [
+    "Behind",
+    50
+   ],
+   [
+    "Return",
+    75
+   ],
+   [
+    "Front",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "In front of the chest",
+    "Hold the bell by the horns with both hands. Shoulders down, abs and glutes tight, elbows softly bent."
+   ],
+   [
+    "Over and back",
+    "Take the bell over your head in an arc, then lower it slowly behind you. Ribs stay down, the lower back doesn’t bend."
+   ],
+   [
+    "Behind the neck",
+    "Your elbows point forward and up beside your head. Lower only as far as you can without arching."
+   ],
+   [
+    "Back to the front",
+    "Pull the bell back along the same arc over your head to your chest while you breathe out."
+   ]
+  ],
+  "errors": {
+   "arch": [
+    "Arched back",
+    "Mistake: arched back",
+    "The ribs flare and the lower back makes up for missing shoulder motion. Smaller range, abs and glutes tight, or a lighter bell."
+   ],
+   "flare": [
+    "Elbows opening",
+    "Mistake: elbows opening",
+    "The elbows drift out and the shoulders turn in. Keep them close to your head, about shoulder-width apart."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Feet hip- or shoulder-width apart, soft knees.",
+     "Hold the bell by the horns with both hands in front of your chest.",
+     "Brace your abs and glutes, pull your shoulders down."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Lift the bell in an arc over your head.",
+     "Breathe in and lower it slowly behind your neck. Keep your elbows close to your head.",
+     "Stop before your lower back arches.",
+     "Breathe out and pull it back over your head to your chest."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "Start light: the bell passes over your head.",
+     "This is more of a shoulder mobility and core exercise. Your lats can be loaded heavier lying down.",
+     "Don’t use momentum; stay in control of the bell throughout.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "Living Touch Therapeutics",
+    "https://www.livingtouchtherapeutics.com/post/standing-dumbbell-pullover-exercise"
+   ],
+   [
+    "The Prehab Guys",
+    "https://library.theprehabguys.com/vimeo-video/table-top-pull-over-kettlebell/"
+   ],
+   [
+    "TRINITY Transformation",
+    "https://trinitytransformation.co.uk/kettlebell-pullover/"
+   ]
+  ],
+  "basis": "There are few descriptions of the standing version, so the posture follows one dumbbell and two lying kettlebell descriptions. The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "pullover": {
+  "aria": "a grey statue in a white Olupan shirt lies on its back and lowers a kettlebell behind its head with both hands, then pulls it back.",
+  "sub": "Lying on your back, from over the chest to behind the head and back. The lower back stays on the floor.",
+  "ticks": [
+   [
+    "Top",
+    0
+   ],
+   [
+    "Lower",
+    24
+   ],
+   [
+    "Behind",
+    50
+   ],
+   [
+    "Return",
+    75
+   ],
+   [
+    "Top",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Top",
+    "You lie on your back, feet on the floor. The bell is over your chest, held by the horns, elbows soft."
+   ],
+   [
+    "Lowering",
+    "Take the bell slowly behind your head in an arc. The elbow angle doesn’t change and the ribs stay down."
+   ],
+   [
+    "Behind the head",
+    "Lower only as far as your lower back stays on the floor. Your lats and chest stretch."
+   ],
+   [
+    "Pulling back",
+    "Pull with your elbows back over your chest along the same arc while you breathe out."
+   ]
+  ],
+  "errors": {
+   "arch": [
+    "Arched back",
+    "Mistake: arched back",
+    "The ribs flare and the lower back lifts off the floor. Smaller range, abs tight, press your lower back into the floor."
+   ],
+   "bend": [
+    "Elbows bending",
+    "Mistake: elbows bending",
+    "The elbows bend, which turns it into a triceps extension. Keep the same soft elbow angle throughout."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Lie on your back, knees bent, feet on the floor.",
+     "Hold the bell by the horns with both hands and press it over your chest.",
+     "Brace your abs and flatten your lower back against the floor."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Breathe in and lower the bell slowly behind your head.",
+     "Stop before your lower back lifts or the bell touches the floor.",
+     "Breathe out and pull it back over your chest."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "Start light, because the bell passes over your face.",
+     "Grip the horns firmly. If your hands sweat, wipe them or put the bell down.",
+     "Your shoulders set the range; don’t force it.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "Motra",
+    "https://motra.com/exercises/kettlebellPullover"
+   ],
+   [
+    "Muscle & Strength",
+    "https://www.muscleandstrength.com/node/49232"
+   ],
+   [
+    "STACK",
+    "https://www.stack.com/?p=289632"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "atw": {
+  "aria": "a grey statue in a white Olupan shirt passes a kettlebell around its hips from one hand to the other.",
+  "sub": "The bell circles your hips and changes hands in front and behind. The torso stays still.",
+  "ticks": [
+   [
+    "Front",
+    0
+   ],
+   [
+    "Left side",
+    25
+   ],
+   [
+    "Back",
+    50
+   ],
+   [
+    "Right side",
+    75
+   ],
+   [
+    "Front",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Hand change in front",
+    "The other hand takes the handle; let go with the first only once you hold it securely."
+   ],
+   [
+    "Left side",
+    "Take it back with a straight, relaxed arm. The bell pulls outwards and your torso resists."
+   ],
+   [
+    "Hand change behind",
+    "Take it over in the other hand behind your glutes. Stand tall, chest open, don’t lean forward."
+   ],
+   [
+    "Right side",
+    "Bring it back to the front. Hips and shoulders face forward throughout."
+   ]
+  ],
+  "errors": {
+   "hips": [
+    "Circling hips",
+    "Mistake: circling hips",
+    "The pelvis circles with the bell and the lower back twists. Brace your abs and glutes; only the arms should move."
+   ],
+   "lean": [
+    "Slouching",
+    "Mistake: slouching",
+    "The torso tips forward and the shoulders sag. Stand tall, pull your shoulders down and back, or take a lighter bell."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Feet hip- or shoulder-width apart, soft knees.",
+     "Hold the bell in front of you with both hands, arms straight.",
+     "Abs and glutes tight, eyes ahead."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Let go with one hand and take the bell past your side to the back with the other.",
+     "Behind you, take it over with your free hand.",
+     "Bring it forward on the other side and change hands again in front.",
+     "Reverse direction halfway through your reps."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "Start light and slow until the hand change is secure.",
+     "Keep your feet out from under the bell in case it slips.",
+     "Work at an even pace, not with momentum.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "Kettlebells Workouts",
+    "https://kettlebellsworkouts.com/?p=5524"
+   ],
+   [
+    "Garage Gym Reviews",
+    "https://www.garagegymreviews.com/kettlebell-around-the-world"
+   ],
+   [
+    "Human Kinetics",
+    "https://us.humankinetics.com/blogs/excerpt/basic-kettlebell-exercises"
+   ],
+   [
+    "Physitrack",
+    "https://us.physitrack.com/home-exercise-video/around-the-body-kettlebell-pass"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "windmill": {
+  "aria": "a grey statue in a white Olupan shirt bends sideways with a kettlebell held overhead and reaches for its ankle with the other hand.",
+  "sub": "A sideways hip hinge with the bell held overhead. The top arm stays vertical.",
+  "ticks": [
+   [
+    "Stand",
+    0
+   ],
+   [
+    "Down",
+    25
+   ],
+   [
+    "Bottom",
+    49
+   ],
+   [
+    "Up",
+    75
+   ],
+   [
+    "Stand",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Stand",
+    "The bell is overhead on a straight arm. Both feet turn about 45 degrees away from it, eyes on the bell."
+   ],
+   [
+    "Down",
+    "Push your hip out under the bell, sideways and back. The free hand slides down the inside of the front leg."
+   ],
+   [
+    "Bottom",
+    "Shoulders stacked, chest open to the front. The straight back leg carries the weight, the front knee is soft."
+   ],
+   [
+    "Up",
+    "Push the floor away and bring your hip back under you. The bell stays above your shoulder."
+   ]
+  ],
+  "errors": {
+   "arm": [
+    "Arm tipping forward",
+    "Mistake: arm tipping forward",
+    "The bell leaves the line above your shoulder. Keep your eyes on the bell and your arm vertical."
+   ],
+   "squat": [
+    "Squatting",
+    "Mistake: squatting",
+    "Both knees bend and the hips go down instead of out. Keep the back leg straight."
+   ],
+   "round": [
+    "Chest turning down",
+    "Mistake: chest turning down",
+    "The chest turns to the floor and the spine rounds. Only go as low as you can keep your chest open."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Stance about shoulder width, no wider. Both feet turn about 45 degrees away from the arm with the bell.",
+     "Bring the bell to the rack, then press it overhead.",
+     "The free hand is on the inside of your front thigh, eyes on the bell."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Push your hip out to the side of the bell and slightly back.",
+     "Bend sideways with a flat back, sliding your hand down the inside of your leg.",
+     "Go to your shin or ankle, as far as your back stays flat.",
+     "Come back up with tight abs and glutes."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "Learn it without weight, then continue with a light bell.",
+     "You don’t have to reach the floor: your mobility sets the depth.",
+     "Work slowly; the bell shouldn’t move from above your shoulder.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "Experience Life",
+    "https://experiencelife.lifetime.life/article/the-kettlebell-windmill/"
+   ],
+   [
+    "StrongFirst",
+    "https://www.strongfirst.com/?p=65977"
+   ],
+   [
+    "BOXROX",
+    "https://www.boxrox.com/kettlebell-windmill-best-guide/"
+   ],
+   [
+    "Onnit",
+    "https://www.onnit.com/academy/windmill-from-ground-kettlebell-exercise"
+   ],
+   [
+    "MasterClass",
+    "https://www.masterclass.com/articles/kettlebell-windmill-exercise-guide"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "triext": {
+  "aria": "a grey statue in a white Olupan shirt lowers a kettlebell behind its neck with both hands while standing, then extends it overhead.",
+  "sub": "Standing, with the bell held overhead. Only the elbows bend, the upper arms stay beside your head.",
+  "ticks": [
+   [
+    "Top",
+    0
+   ],
+   [
+    "Down",
+    24
+   ],
+   [
+    "Bottom",
+    49
+   ],
+   [
+    "Up",
+    76
+   ],
+   [
+    "Top",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Top",
+    "The bell is overhead in both hands, arms straight. Ribs down, abs and glutes tight."
+   ],
+   [
+    "Down",
+    "Only the elbows bend as the bell drops behind your neck. The upper arms stay beside your ears."
+   ],
+   [
+    "Bottom",
+    "You feel a stretch in the back of your upper arms. Elbows point up and forward, lower back flat."
+   ],
+   [
+    "Up",
+    "Straighten your elbows while the upper arms stay still."
+   ]
+  ],
+  "errors": {
+   "flare": [
+    "Elbows flaring out",
+    "Mistake: elbows flaring out",
+    "The elbows slide outwards and the shoulders take over. Keep them forward, beside your ears."
+   ],
+   "arch": [
+    "Arched back",
+    "Mistake: arched back",
+    "The ribs flare and the lower back holds the weight. Brace your abs and glutes, or go lighter."
+   ],
+   "drift": [
+    "Upper arms drifting",
+    "Mistake: upper arms drifting",
+    "The upper arms tip forward, so the shoulders move too. Only the elbows should work."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Feet hip-width apart, soft knees.",
+     "Hold the bell by the horns with both hands and lift it overhead with straight arms.",
+     "Upper arms beside your ears, elbows pointing forward. Abs and glutes tight, ribs down."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Breathe in, bend your elbows and lower the bell slowly behind your neck. The upper arms don’t move.",
+     "Lower until you feel a stretch along the back of your upper arms while your lower back stays flat.",
+     "Breathe out and straighten your arms back overhead."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "Start light: the bell moves above and behind your head.",
+     "If your elbows open or your back arches, use a smaller range or a lighter bell.",
+     "Unlike in the pullover, the shoulders don’t move here, only the elbows.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "Healthline",
+    "https://www.healthline.com/health/fitness/overhead-triceps-extension"
+   ],
+   [
+    "Fitwill",
+    "https://fitwill.app/exercise/5860/kettlebell-overhead-triceps-extension"
+   ],
+   [
+    "ACE",
+    "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/74/triceps-extension/"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "deadbug": {
+  "aria": "a grey statue in a white Olupan shirt lies on its back holding a kettlebell above its shoulder with one hand while extending the other arm and the opposite leg.",
+  "sub": "Lying on your back with the bell held over your chest. The torso is still, only the limbs move.",
+  "ticks": [
+   [
+    "Start",
+    0
+   ],
+   [
+    "Extend",
+    24
+   ],
+   [
+    "Out",
+    50
+   ],
+   [
+    "Return",
+    76
+   ],
+   [
+    "Start",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Starting position",
+    "Hips and knees at 90 degrees, the bell over your shoulder on a straight arm. Lower back on the floor."
+   ],
+   [
+    "Extending",
+    "Lower the free arm back while you straighten the opposite leg. The bell doesn’t move."
+   ],
+   [
+    "Out",
+    "The heel is above the floor and your lower back is still down. Hold for a moment."
+   ],
+   [
+    "Return",
+    "Use your abs to bring the arm and leg back just as slowly."
+   ]
+  ],
+  "errors": {
+   "arch": [
+    "Lower back lifting",
+    "Mistake: lower back lifting",
+    "The lower back arches as the leg goes down and the abs let go. Don’t extend the leg as far."
+   ],
+   "drift": [
+    "Bell drifting",
+    "Mistake: bell drifting",
+    "The holding arm follows the other one and tips away from your shoulder. Look at the bell and keep your arm vertical."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Lie on your back. Hips and knees bent to 90 degrees, shins horizontal.",
+     "Hold the bell in one hand on a straight arm above your shoulder, wrist straight. Reach up with the other arm too.",
+     "Brace your abs and flatten your lower back against the floor."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Breathe out, lower your free arm behind you and extend the opposite leg close to the floor.",
+     "The arm with the bell stays vertical throughout.",
+     "Hold for a moment, then breathe in and return.",
+     "Do all your reps, then take the bell in the other hand."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "Extend your leg only as far as your lower back stays on the floor.",
+     "Get it solid without weight first, then add the bell.",
+     "Work slowly; the bell shouldn’t move from above your shoulder.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "Muscle & Strength",
+    "https://www.muscleandstrength.com/node/49252"
+   ],
+   [
+    "IMG Academy",
+    "https://plus.imgacademy.com/resources/videos/spondy-injury-maintenance-exercise-dead-bug-with-kettlebell"
+   ],
+   [
+    "Fitwill",
+    "https://fitwill.app/exercise/4047/kettlebell-dead-bug"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "oneswing": {
+  "aria": "a grey statue in a white Olupan shirt swings a kettlebell with one hand from between its legs to chest height.",
+  "sub": "A swing with one hand. The hips work as in the two-hand swing while the torso keeps the bell from turning it.",
+  "ticks": [
+   [
+    "Back",
+    0
+   ],
+   [
+    "Hip snap",
+    22
+   ],
+   [
+    "Top",
+    50
+   ],
+   [
+    "Return",
+    76
+   ],
+   [
+    "Back",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Bottom, behind you",
+    "Hips back, flat back. The bell travels high between your thighs and both shoulders stay level."
+   ],
+   [
+    "Hip snap",
+    "Stand up fast and squeeze your glutes. The arm is just a rope; the free arm swings naturally against it."
+   ],
+   [
+    "Top",
+    "Straight body, abs tight. Your chest faces forward and the bell floats at chest height."
+   ],
+   [
+    "Swinging back",
+    "Let the bell fall and push your hips back only at the last moment. Don’t let the shoulder follow it."
+   ]
+  ],
+  "errors": {
+   "twist": [
+    "Torso turning",
+    "Mistake: torso turning",
+    "The shoulder follows the bell and the lower back twists. Keep your chest facing forward, or go lighter."
+   ],
+   "squat": [
+    "Squatting",
+    "Mistake: squatting",
+    "The knees bend deeply and the hips don’t go back. Push your hips back and keep your shins close to vertical."
+   ],
+   "round": [
+    "Rounded back",
+    "Mistake: rounded back",
+    "At the bottom the spine bends instead of the hips. Go less deep, chest open, abs tight."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Feet slightly wider than your shoulders, the bell a step in front of you.",
+     "Hinge at the hips and hold the middle of the handle with one hand.",
+     "Pull both shoulders down; the free arm stays at your side."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Hike the bell back between your thighs.",
+     "Drive your hips forward and stand tall. That sends the bell to chest height.",
+     "Wait for it to fall, then push your hips back.",
+     "Switch hands after your reps and do the same number on each side."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "Get your two-hand swing solid first.",
+     "Your grip tires first: put the bell down before it starts to slip.",
+     "Keep the space in front of you clear.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "Gymreapers",
+    "https://www.gymreapers.com/blogs/news/kettlebell-single-arm-swing"
+   ],
+   [
+    "Breaking Muscle",
+    "https://breakingmuscle.com/fitness/3-deadly-sins-of-the-one-armed-kettlebell-swing"
+   ],
+   [
+    "Kettlebell Kings",
+    "https://www.kettlebellkings.com/blog/7-most-common-kettlebell-exercises-mistakes"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "cleanpress": {
+  "aria": "a grey statue in a white Olupan shirt brings a kettlebell to its chest with one hand, then presses it overhead.",
+  "sub": "Two exercises in one: the hips bring the bell to your shoulder, then you press it overhead.",
+  "ticks": [
+   [
+    "Back",
+    0
+   ],
+   [
+    "Rack",
+    24
+   ],
+   [
+    "Top",
+    47
+   ],
+   [
+    "Rack",
+    70
+   ],
+   [
+    "Back",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Bottom, behind you",
+    "Hips back, flat back. The bell is between your thighs, arm straight."
+   ],
+   [
+    "Hip snap",
+    "Stand up fast. That launches the bell while your elbow stays by your side."
+   ],
+   [
+    "Turnover",
+    "At the top, when the bell almost floats, slide your hand through the handle."
+   ],
+   [
+    "Rack position",
+    "Pause for a moment. The bell rests on your forearm, wrist straight. Brace your abs and glutes."
+   ],
+   [
+    "Press",
+    "Press up with the forearm vertical. The legs don’t help; the torso is like a standing plank."
+   ],
+   [
+    "Top",
+    "Arm straight, upper arm beside your ear. Ribs down, shoulder away from your ear."
+   ],
+   [
+    "Back to the rack",
+    "Pull it back slowly along the same path to your shoulder."
+   ],
+   [
+    "Lowering",
+    "Roll it off your forearm in front of you and drop it back into the swing, close to your body."
+   ]
+  ],
+  "errors": {
+   "arc": [
+    "Wide arc",
+    "Mistake: wide arc",
+    "The bell swings far forward and slams onto your forearm. Keep your elbow by your side."
+   ],
+   "arms": [
+    "Pulling with the arm",
+    "Mistake: pulling with the arm",
+    "The hips barely move and the arm yanks the weight. Use a stronger hip snap."
+   ],
+   "lean": [
+    "Leaning back in the press",
+    "Mistake: leaning back in the press",
+    "The lower back arches to get the bell up. Glutes tight, ribs down, or go lighter."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Feet shoulder-width apart, the bell slightly in front of you.",
+     "Hinge at the hips and grab it with one hand.",
+     "Brace your back and abs."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Hike it back between your legs, then bring it to your shoulder with a hip snap.",
+     "Pause in the rack and brace again.",
+     "Press it overhead to a straight arm.",
+     "Pull it back to the rack, then drop it into the next swing."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "Get the clean and the press solid separately first.",
+     "The press decides the weight, not the clean.",
+     "The bell should land softly on your forearm.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "Myprotein",
+    "https://www.myprotein.com/thezone/training/exercise-techniques-clean-and-press"
+   ],
+   [
+    "Kettlebells Workouts",
+    "https://kettlebellsworkouts.com/teaching-points-for-the-kettlebell-clean"
+   ],
+   [
+    "BarBend",
+    "https://barbend.com/kettlebell-clean/"
+   ],
+   [
+    "Breaking Muscle",
+    "https://breakingmuscle.com/how-to-do-the-perfect-kettlebell-press/"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "snatch": {
+  "aria": "a grey statue in a white Olupan shirt takes a kettlebell from between its legs to overhead with one hand in a single movement.",
+  "sub": "The bell travels from between your legs to overhead in one movement. The hips launch it, the hand just guides it through.",
+  "ticks": [
+   [
+    "Back",
+    0
+   ],
+   [
+    "Pull",
+    17
+   ],
+   [
+    "Top",
+    45
+   ],
+   [
+    "Return",
+    72
+   ],
+   [
+    "Back",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Bottom, behind you",
+    "Hips back, flat back. The bell is between your thighs, arm straight."
+   ],
+   [
+    "Hip snap",
+    "Stand up explosively. The bell rises close in front of you."
+   ],
+   [
+    "Guiding",
+    "Above chest height draw your elbow back slightly so the bell doesn’t swing away."
+   ],
+   [
+    "Punch through",
+    "As it floats, push your hand through the handle and up. The bell rolls onto your forearm instead of slamming."
+   ],
+   [
+    "Top",
+    "Arm straight, wrist straight, the bell behind your forearm. Abs tight, ribs down."
+   ],
+   [
+    "Lowering",
+    "Tip it forward, let it fall close to your body, and push your hips back only at the end."
+   ]
+  ],
+  "errors": {
+   "arc": [
+    "Wide arc",
+    "Mistake: wide arc",
+    "It goes up on a straight arm far in front of you and slams onto the forearm. Guide it closer to your body."
+   ],
+   "arms": [
+    "Pulling with the arm",
+    "Mistake: pulling with the arm",
+    "The hips barely work and the shoulder and elbow pull. Wait until the hip snap makes it float."
+   ],
+   "lean": [
+    "Leaning back at the top",
+    "Mistake: leaning back at the top",
+    "The ribs flare and the lower back arches under the bell. Glutes tight, or go lighter."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Feet slightly wider than your shoulders, the bell a step in front of you.",
+     "Hinge at the hips and hold it with one hand in a loose hook grip.",
+     "Pull your shoulder down and brace your back."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Hike it back between your legs.",
+     "Stand up with a hip snap and guide the bell up close to your body.",
+     "As it floats, punch your hand through the handle and straighten your arm.",
+     "Pause at the top, then drop it back into the swing."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "This is a complex, advanced exercise: get the swing, clean, press and high pull solid first.",
+     "If the bell slams, you’re gripping too hard or punching through too late.",
+     "Keep the space in front of and above you clear.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "Coach",
+    "https://coachweb.com/kettlebell-exercises/7336/how-to-nail-the-kettlebell-snatch"
+   ],
+   [
+    "BOXROX",
+    "https://www.boxrox.com/common-mistakes-in-the-kettlebell-snatch-and-how-to-fix-them/"
+   ],
+   [
+    "BarBend",
+    "https://barbend.com/kettlebell-snatch/"
+   ],
+   [
+    "Breaking Muscle",
+    "https://breakingmuscle.com/fitness/how-to-do-the-perfect-kettlebell-snatch"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "hpull": {
+  "aria": "a grey statue in a white Olupan shirt swings a kettlebell with one hand and pulls it up in front of its forehead with a high elbow.",
+  "sub": "A one-arm swing that finishes with the elbow driving up. The step between the swing and the snatch.",
+  "ticks": [
+   [
+    "Back",
+    0
+   ],
+   [
+    "Hip snap",
+    20
+   ],
+   [
+    "Top",
+    44
+   ],
+   [
+    "Return",
+    69
+   ],
+   [
+    "Back",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Bottom, behind you",
+    "Hips back, flat back. The bell is between your thighs, arm straight."
+   ],
+   [
+    "Hip snap",
+    "Stand up fast, as in the swing. The hips provide the momentum."
+   ],
+   [
+    "Pull",
+    "As the bell reaches chest height, your elbow leads out and up, like an elbow strike."
+   ],
+   [
+    "Top",
+    "Elbow above your shoulder, hand at forehead height. The bell floats in line with your forearm for a moment."
+   ],
+   [
+    "Return",
+    "Let the bell arc down in front of you, let the arm straighten, and only then let the hips go back."
+   ]
+  ],
+  "errors": {
+   "arms": [
+    "Pulling with the arm",
+    "Mistake: pulling with the arm",
+    "The hips barely move and the shoulder lifts the weight. Hip snap first, elbow second."
+   ],
+   "drop": [
+    "Dropped elbow",
+    "Mistake: dropped elbow",
+    "The elbow ends up below the hand and the bell can flip onto your forearm. Lead the elbow out and up."
+   ],
+   "round": [
+    "Rounded back",
+    "Mistake: rounded back",
+    "The spine bends on the backswing. Push your hips back and keep your chest open."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Feet slightly wider than your shoulders, the bell a step in front of you.",
+     "Hinge at the hips and grab it with one hand.",
+     "Pull your shoulder down and brace your abs."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Hike the bell back between your thighs.",
+     "Stand up with a hip snap and let it rise.",
+     "From chest height let your elbow lead up until your hand reaches forehead height.",
+     "Let it arc back down in front of you and into the next swing."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "It’s a fast exercise: start lighter than for swings.",
+     "Don’t muscle it up; the arm only steers.",
+     "If your shoulder is sensitive, stay with the one-arm swing.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "Kettlebells Workouts",
+    "https://kettlebellsworkouts.com/?p=558"
+   ],
+   [
+    "ClassPass",
+    "https://classpass.com/movements/kettlebell-high-pull"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "fsquat": {
+  "aria": "a grey statue in a white Olupan shirt squats with a kettlebell held in front of its shoulder with one hand.",
+  "sub": "A squat with the bell held in front of one shoulder. The one-sided load makes the torso work hard too.",
+  "ticks": [
+   [
+    "Stand",
+    0
+   ],
+   [
+    "Down",
+    24
+   ],
+   [
+    "Bottom",
+    48
+   ],
+   [
+    "Up",
+    70
+   ],
+   [
+    "Stand",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Stand",
+    "The bell rests on your forearm, wrist straight, elbow at your ribs. The free arm balances at your side."
+   ],
+   [
+    "Down",
+    "Sit between your legs with an upright torso. Knees open in line with your toes, both shoulders level."
+   ],
+   [
+    "Bottom",
+    "Thighs at least horizontal, heels down. The elbow doesn’t rest on your thigh."
+   ],
+   [
+    "Up",
+    "Push the floor away with your whole foot. Hips and chest rise together."
+   ]
+  ],
+  "errors": {
+   "lean": [
+    "Leaning forward",
+    "Mistake: leaning forward",
+    "The hips slide back and the torso tips forward. Sit between your legs and keep your chest up."
+   ],
+   "valgus": [
+    "Knees caving in",
+    "Mistake: knees caving in",
+    "The knees fall inwards. Push them out in line with your toes."
+   ],
+   "round": [
+    "Rounded back",
+    "Mistake: rounded back",
+    "The pelvis tucks under and the chest caves in. Only go as deep as your back stays flat."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Bring the bell to the rack: fist below your collarbone, bell on the outside of your forearm.",
+     "Stance a bit wider than your shoulders, feet turned out slightly.",
+     "Abs braced, shoulders down, wrist straight."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Take a breath and brace your abs.",
+     "Lower yourself slowly between your legs with an upright torso.",
+     "Go to at least horizontal thighs if your heels stay down.",
+     "Push the floor away and stand up. Switch sides after your reps."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "Don’t lean towards the bell or away from it.",
+     "If your wrist bends back, set the handle diagonally across your palm.",
+     "If the rack still feels awkward, the goblet squat is good preparation.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "Kettlebells Workouts",
+    "https://kettlebellsworkouts.com/kettlebell-front-squat/"
+   ],
+   [
+    "Fitbod",
+    "https://fitbod.me/exercises/kettlebell-front-squat"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "thruster": {
+  "aria": "a grey statue in a white Olupan shirt squats and presses a kettlebell overhead while standing up.",
+  "sub": "A front squat whose momentum carries the bell overhead. One continuous movement.",
+  "ticks": [
+   [
+    "Rack",
+    0
+   ],
+   [
+    "Down",
+    18
+   ],
+   [
+    "Bottom",
+    37
+   ],
+   [
+    "Top",
+    74
+   ],
+   [
+    "Rack",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Rack",
+    "The bell rests on your forearm, wrist straight, elbow at your ribs. Abs tight."
+   ],
+   [
+    "Down",
+    "Sit between your legs with an upright torso, heels down."
+   ],
+   [
+    "Bottom",
+    "Thighs at least horizontal. Don’t rest here: this is where the drive starts."
+   ],
+   [
+    "Up and press",
+    "Stand up hard, and as your hips extend, let the momentum carry the bell into the press."
+   ],
+   [
+    "Top",
+    "Arm straight beside your ear, glutes tight, ribs down."
+   ],
+   [
+    "Return",
+    "Guide it back to the rack and go straight into the next squat."
+   ]
+  ],
+  "errors": {
+   "lean": [
+    "Leaning forward",
+    "Mistake: leaning forward",
+    "The torso tips forward in the squat, so the press drifts forward too. Chest up, sit between your legs."
+   ],
+   "arch": [
+    "Leaning back in the press",
+    "Mistake: leaning back in the press",
+    "The lower back arches under the bell. Extend your hips fully first and squeeze your glutes."
+   ],
+   "valgus": [
+    "Knees caving in",
+    "Mistake: knees caving in",
+    "The knees fall inwards. Push them out in line with your toes."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Bring the bell to the rack in front of your shoulder.",
+     "Stance a bit wider than your shoulders, feet turned out slightly.",
+     "Abs braced, shoulders down."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Squat with an upright torso to at least horizontal thighs.",
+     "Stand up hard through your whole foot.",
+     "As your hips and knees extend, press the bell overhead.",
+     "Guide it back to the rack and continue. Switch sides after your reps."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "Don’t split it in two: the press comes from the drive of standing up.",
+     "Get the front squat and the press solid separately first.",
+     "Don’t let speed cost you your posture.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "Garage Gym Reviews",
+    "https://www.garagegymreviews.com/kettlebell-thruster"
+   ],
+   [
+    "Kettlebells Workouts",
+    "https://kettlebellsworkouts.com/kettlebell-front-squat/"
+   ],
+   [
+    "Breaking Muscle",
+    "https://breakingmuscle.com/how-to-do-the-perfect-kettlebell-press/"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "getup": {
+  "aria": "a grey statue in a white Olupan shirt gets up step by step from lying on its back while holding a kettlebell overhead with one hand.",
+  "sub": "From lying to standing and back with the bell on a vertical arm throughout. Slow, and learnable step by step.",
+  "ticks": [
+   [
+    "Lying",
+    0
+   ],
+   [
+    "Bridge",
+    19
+   ],
+   [
+    "Stand",
+    50
+   ],
+   [
+    "Bridge",
+    81
+   ],
+   [
+    "Lying",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Lying",
+    "The bell is above your shoulder on a straight arm. Same-side knee bent, other arm and leg out at about 45 degrees."
+   ],
+   [
+    "To the elbow",
+    "Push through the foot of the bent leg and roll up onto the opposite elbow. Eyes on the bell."
+   ],
+   [
+    "To the hand",
+    "Straighten the supporting arm. Chest open, both shoulders away from your ears."
+   ],
+   [
+    "Bridge",
+    "Lift your hips enough for the straight leg to pass underneath."
+   ],
+   [
+    "Leg sweep",
+    "Pull the straight leg under you and kneel roughly in line with your hand."
+   ],
+   [
+    "Half kneeling",
+    "Lift your hand and straighten your torso. From here you can look ahead."
+   ],
+   [
+    "Standing up",
+    "Push the floor away with the front leg and bring the back foot next to it."
+   ],
+   [
+    "Standing",
+    "Straight body, the bell over your shoulder, wrist straight. Pause for a moment."
+   ],
+   [
+    "Going back",
+    "The same steps in reverse order, just as slowly, until you’re lying down."
+   ]
+  ],
+  "errors": {
+   "bent": [
+    "Bent arm",
+    "Mistake: bent arm",
+    "The elbow bends, so muscle holds the weight instead of bone. Keep the arm straight throughout, or go lighter."
+   ],
+   "drift": [
+    "Bell drifting",
+    "Mistake: bell drifting",
+    "The arm tips away from vertical. Watch the bell and bring it back over your shoulder before each step."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Lie on your back, bring the bell over one shoulder with both hands, then press it to a straight arm.",
+     "Bend the knee on the side of the bell, foot on the floor.",
+     "Place the other arm and leg out at about 45 degrees."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Roll onto the elbow of the free side, then onto the hand.",
+     "Lift your hips and pull the straight leg under you to half kneeling.",
+     "Straighten your torso, then stand up.",
+     "Go back to lying in reverse order."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "Learn it without weight, for example balancing a shoe on your fist.",
+     "Pause in every position; don’t rush through on momentum.",
+     "If you lose balance, let the bell go away from you and step clear.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "ACE",
+    "https://www.acefitness.org/prosourcearticle/5686/ace-technique-series-turkish-get-up"
+   ],
+   [
+    "Breaking Muscle",
+    "https://breakingmuscle.com/turkish-get-up/"
+   ],
+   [
+    "SWEAT",
+    "https://sweat.com/blogs/fitness/turkish-get-up"
+   ],
+   [
+    "BarBend",
+    "https://barbend.com/news/doing-turkish-get-ups-wrong/"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "rdl": {
+  "aria": "a grey statue in a white Olupan shirt lowers a kettlebell from standing to mid-shin by pushing its hips back.",
+  "sub": "Starts from standing and the bell never touches down. The knees barely bend; the hips go back until the hamstrings tighten.",
+  "ticks": [
+   [
+    "Stand",
+    0
+   ],
+   [
+    "Down",
+    24
+   ],
+   [
+    "Bottom",
+    50
+   ],
+   [
+    "Up",
+    75
+   ],
+   [
+    "Stand",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Stand",
+    "The bell is in front of your thighs in both hands, knees soft. Shoulders down, abs tight."
+   ],
+   [
+    "Down",
+    "Push your hips back. The bell slides in front of your thighs, then your shins, always close to you."
+   ],
+   [
+    "Bottom",
+    "Stop when your hamstrings tighten, roughly below the knee. Back flat, shins close to vertical."
+   ],
+   [
+    "Up",
+    "Drive your hips forward and squeeze your glutes. The arms only hold."
+   ]
+  ],
+  "errors": {
+   "round": [
+    "Rounded back",
+    "Mistake: rounded back",
+    "The spine bends instead of the hips. Stop earlier and keep your chest open."
+   ],
+   "squat": [
+    "Squatting",
+    "Mistake: squatting",
+    "The knees travel forward and bend deeply, so the hamstrings don’t stretch. The knee angle should barely change."
+   ],
+   "far": [
+    "Bell too far away",
+    "Mistake: bell too far away",
+    "The bell drifts away from your legs and loads your lower back. Guide it in front of your thighs and shins."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Feet hip-width apart, the bell in both hands in front of your thighs.",
+     "Soften your knees slightly and keep that bend throughout.",
+     "Pull your shoulders down and brace your abs."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Breathe in and push your hips back as if reaching for a wall.",
+     "Guide the bell close to your legs as far as your hamstrings allow.",
+     "Breathe out, drive your hips forward and stand tall.",
+     "Don’t lean back at the top."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "Your hamstrings set the depth, not the floor.",
+     "Unlike the regular deadlift, it starts from the top and you don’t put the bell down.",
+     "Go down more slowly than up.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "SWEAT",
+    "https://sweat.com/exercises/romanian-kettlebell-deadlift"
+   ],
+   [
+    "NASM",
+    "https://blog.nasm.org/romanian-deadlift-basics"
+   ],
+   [
+    "Bells of Steel",
+    "https://bellsofsteel.us/blogs/content/the-kettlebell-romanian-deadlift"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "floorpress": {
+  "aria": "a grey statue in a white Olupan shirt lies on its back and presses a kettlebell above its chest with one hand.",
+  "sub": "A one-arm chest press on the floor. The floor stops the upper arm, so the shoulder doesn’t go into a deep stretch.",
+  "ticks": [
+   [
+    "Bottom",
+    0
+   ],
+   [
+    "Press",
+    23
+   ],
+   [
+    "Top",
+    48
+   ],
+   [
+    "Down",
+    74
+   ],
+   [
+    "Bottom",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Bottom",
+    "Upper arm on the floor about 45 degrees from your torso. Forearm vertical, wrist straight."
+   ],
+   [
+    "Press",
+    "Press the bell straight up. The shoulder blade stays on the floor."
+   ],
+   [
+    "Top",
+    "Arm straight, the bell over your shoulder. The shoulder doesn’t lift off the floor."
+   ],
+   [
+    "Down",
+    "Lower slowly until your upper arm lands softly. Don’t drop onto your elbow."
+   ]
+  ],
+  "errors": {
+   "flare": [
+    "Elbow flaring out",
+    "Mistake: elbow flaring out",
+    "The upper arm sits at shoulder height at a right angle and loads the shoulder. Bring it closer to your torso, about 45 degrees."
+   ],
+   "wrist": [
+    "Bent wrist",
+    "Mistake: bent wrist",
+    "The bell bends your wrist back. Run the handle diagonally across your palm, knuckles to the ceiling."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Lie on your back, knees bent, feet on the floor.",
+     "Turn to your side, bring the bell in with both hands, then roll onto your back.",
+     "The bell sits on the outside of your forearm; the other arm rests on the floor."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Brace your abs and pull your shoulder blade down.",
+     "Breathe out and press to a straight arm.",
+     "Breathe in and lower until your upper arm touches the floor.",
+     "Pause briefly, then go again. Switch sides at the end."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "Don’t let your lower back lift off the floor.",
+     "At the end of the set, put the bell down beside you with both hands.",
+     "Don’t let the bell drift over your face.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "Motra",
+    "https://motra.com/exercises/kettlebellSingleArmFloorPress"
+   ],
+   [
+    "Muscle & Strength",
+    "https://www.muscleandstrength.com/node/49498"
+   ],
+   [
+    "Bodybuilding.com",
+    "https://www.bodybuilding.com/exercises/one-arm-kettlebell-floor-press"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "twist": {
+  "aria": "a grey statue in a white Olupan shirt sits leaning back and turns left and right with a kettlebell held in front of its chest.",
+  "sub": "Seated, leaning back with a flat back. The chest turns and the bell just goes with it.",
+  "ticks": [
+   [
+    "Centre",
+    0
+   ],
+   [
+    "Left",
+    25
+   ],
+   [
+    "Centre",
+    50
+   ],
+   [
+    "Right",
+    75
+   ],
+   [
+    "Centre",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Centre",
+    "Lean back with a flat back until your abs tighten. The bell is in front of your chest, elbows bent."
+   ],
+   [
+    "Turning left",
+    "Your ribcage turns, and shoulders and bell go with it. Hips and knees stay centred."
+   ],
+   [
+    "Turning right",
+    "Just as slowly to the other side. Let your eyes follow the bell."
+   ]
+  ],
+  "errors": {
+   "arms": [
+    "Only the arms moving",
+    "Mistake: only the arms moving",
+    "The bell goes sideways while the chest faces forward. Turn your shoulders and keep your arms in front of your chest."
+   ],
+   "round": [
+    "Rounded back",
+    "Mistake: rounded back",
+    "The lower back rounds and the twist loads the spine. Lift your chest and lean back less."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Sit with bent knees, heels on the floor.",
+     "Hold the bell by its sides in front of your chest.",
+     "Lean back about 45 degrees, back flat, abs braced."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Breathe out and turn your chest to one side.",
+     "Pause for a moment; the bell doesn’t have to touch the floor.",
+     "Breathe in and turn back to the centre, then to the other side."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "Easier: keep your whole feet down. Harder: lift your feet off the floor.",
+     "Work slowly; don’t let the bell swing you around.",
+     "If your lower back is sensitive, choose a deadbug or a plank instead.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "Gymreapers",
+    "https://www.gymreapers.com/blogs/news/kettlebell-russian-twist"
+   ],
+   [
+    "BoxLife",
+    "https://boxlifemagazine.com/russian-twists-kettlebell/"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "uppercut": {
+  "aria": "a grey statue in a white Olupan shirt holds a kettlebell by its body between both palms and, turning its torso, lifts it over the left and right shoulder in turn.",
+  "sub": "You hold the bell by its body in both hands and lift it over your shoulder with a torso turn, alternating sides.",
+  "ticks": [
+   [
+    "Centre",
+    0
+   ],
+   [
+    "Left",
+    25
+   ],
+   [
+    "Centre",
+    50
+   ],
+   [
+    "Right",
+    75
+   ],
+   [
+    "Centre",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Centre",
+    "The bell is in front of your chest, its body between your palms. Elbows down and slightly out, knees soft."
+   ],
+   [
+    "Turn",
+    "Push with the leg that stays behind; hips and chest turn together. That heel comes up."
+   ],
+   [
+    "Top",
+    "The far elbow is at shoulder height, as in an uppercut, and the bell is beside your face. Abs tight."
+   ],
+   [
+    "Return",
+    "Bring it back in front of your chest under control and continue to the other side."
+   ]
+  ],
+  "errors": {
+   "arm": [
+    "Arms only",
+    "Mistake: arms only",
+    "Hips and torso barely turn and the shoulders lift the bell sideways. Start from your back leg."
+   ],
+   "lean": [
+    "Leaning back",
+    "Mistake: leaning back",
+    "The torso tips back at the end and the lower back arches. Stay over your feet with your abs tight."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Stand with your feet shoulder-width apart, knees soft.",
+     "Hold the bell by its body between your palms in front of your chest.",
+     "Elbows point down and slightly out, abs braced."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Turn to one side: the opposite heel lifts, and hips and chest turn together.",
+     "Meanwhile lift the bell in an arc beside your face until the far elbow reaches shoulder height.",
+     "Bring it back to the centre.",
+     "Repeat to the other side."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "Start light: only the squeeze of your palms holds the bell.",
+     "Let the movement start from your legs and hips, don’t twist from the lower back.",
+     "Keep the space around you clear.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "ACE",
+    "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/369/rotational-uppercut/"
+   ],
+   [
+    "Fitwill",
+    "https://fitwill.app/exercise/10304/boxing-full-uppercut-with-dumbbell/"
+   ]
+  ],
+  "basis": "Kettlebell-specific descriptions are scarce, so the movement follows descriptions of the boxing uppercut and a coach’s video. The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "legover": {
+  "aria": "a grey statue in a white Olupan shirt sits and lifts its straight legs over a kettlebell standing on the floor.",
+  "sub": "Seated with straight legs, you lift both legs over the bell. The bell stays on the floor as an obstacle.",
+  "ticks": [
+   [
+    "Left",
+    0
+   ],
+   [
+    "Lift over",
+    25
+   ],
+   [
+    "Right",
+    50
+   ],
+   [
+    "Lift over",
+    75
+   ],
+   [
+    "Left",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "At the side",
+    "Back straight, palms beside your hips. Legs straight, close to the floor."
+   ],
+   [
+    "Lift",
+    "Use your abs and thighs to lift both legs, knees straight."
+   ],
+   [
+    "Over the bell",
+    "Take your legs across in an arc without leaning back."
+   ]
+  ],
+  "errors": {
+   "bend": [
+    "Bent knees",
+    "Mistake: bent knees",
+    "Bent knees shorten the lever, so the hip flexors work less. It’s fine as an easier version, but one leg at a time is better."
+   ],
+   "lean": [
+    "Leaning back",
+    "Mistake: leaning back",
+    "The torso tips back and momentum carries the legs. Choose a lower obstacle."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Sit with straight legs, the bell standing beside your ankles.",
+     "Palms on the floor beside your hips.",
+     "Sit tall and brace your abs."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Lift both legs and take them over the bell.",
+     "Lower them on the other side and stop just above the floor.",
+     "Lift them back along the same arc."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "Easier: one leg at a time, or over something smaller.",
+     "Work slowly; don’t let your heels drop.",
+     "Your thighs may cramp: rest, and start with fewer reps.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "Tom’s Guide",
+    "https://www.tomsguide.com/wellness/fitness/you-only-need-one-kettlebell-and-3-seated-ab-exercises-to-strengthen-your-core-and-hips"
+   ],
+   [
+    "Spacegathering",
+    "https://spacegathering.net/exercises/seated-l-sit-lift-over"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ },
+ "plank": {
+  "aria": "a grey statue in a white Olupan shirt in a high plank, reaches under its body and drags a kettlebell from one side to the other.",
+  "sub": "In a high plank, one hand reaches under your chest and drags the bell across. The hips don’t tilt.",
+  "ticks": [
+   [
+    "Plank",
+    0
+   ],
+   [
+    "Pull",
+    25
+   ],
+   [
+    "Plank",
+    50
+   ],
+   [
+    "Pull",
+    75
+   ],
+   [
+    "Plank",
+    100
+   ]
+  ],
+  "cues": [
+   [
+    "Plank",
+    "Hands under your shoulders, body straight from heels to head. Feet wider than your hips."
+   ],
+   [
+    "Reach",
+    "Reach under your chest for the bell on the far side. The hips stay level."
+   ],
+   [
+    "Pull",
+    "Drag the bell slowly across the floor to the other side."
+   ],
+   [
+    "Switch",
+    "Put your hand back under your shoulder and go to the other side."
+   ]
+  ],
+  "errors": {
+   "twist": [
+    "Hips tilting",
+    "Mistake: hips tilting",
+    "The hips turn towards the reaching arm. Take a wider stance and squeeze your glutes."
+   ],
+   "sag": [
+    "Lower back sagging",
+    "Mistake: lower back sagging",
+    "The hips drop and the lower back arches. Brace your abs, or do it from your knees."
+   ]
+  },
+  "sections": [
+   [
+    "Starting position",
+    "ul",
+    [
+     "Get into a high plank with your hands under your shoulders.",
+     "Set your feet wider than your shoulders for stability.",
+     "The bell stands just outside one hand."
+    ]
+   ],
+   [
+    "The movement",
+    "ol",
+    [
+     "Brace your abs and glutes.",
+     "With the hand farther from the bell, reach under your chest and grab it.",
+     "Drag it to the other side and put your hand back on the floor.",
+     "Repeat with the other hand."
+    ]
+   ],
+   [
+    "Watch for",
+    "ul",
+    [
+     "The goal is still hips, not speed.",
+     "Use a floor the bell can slide on without damage.",
+     "Easier: on your knees.",
+     "If it hurts, stop and ask a professional."
+    ]
+   ]
+  ],
+  "sources": [
+   [
+    "StrengthLog",
+    "https://www.strengthlog.com/kettlebell-plank-pull-through/"
+   ],
+   [
+    "Fitwill",
+    "https://fitwill.app/exercise/11495/kettlebell-plank-pass-through/"
+   ]
+  ],
+  "basis": "The motion is computed, not motion capture: posture follows the descriptions above, and joint limits and balance set the arms and legs. Body model: Blender Studio Human Base Meshes, skeleton: MakeHuman (both CC0), rendering: three.js (MIT)."
+ }
+}

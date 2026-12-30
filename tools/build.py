@@ -18,7 +18,7 @@ from fontTools.ttLib import TTFont
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NM, SRC, PUB = ROOT / "node_modules", ROOT / "src", ROOT / "public"
 ICONDIR = SRC / "icons"
-ICONS = ["dumbbell","arrow-up-down","snowflake","heart","star","gift","ghost","egg","flower","flower-2","party-popper","printer","repeat","calendar-plus","triangle-alert","lightbulb","calendar-days","chart-no-axes-combined","settings","plus","x","check",
+ICONS = ["dumbbell","rotate-3d","play","pause","gauge","arrow-up-down","snowflake","heart","star","gift","ghost","egg","flower","flower-2","party-popper","printer","repeat","calendar-plus","triangle-alert","lightbulb","calendar-days","chart-no-axes-combined","settings","plus","x","check",
          "chevron-left","chevron-right","chevron-down","chevron-up","arrow-up","arrow-down","timer","trophy","sun","moon","trash-2","rotate-ccw",
          "save","download","upload","pencil","party-popper","minus","flame","info","share","folder-open","smartphone","footprints","clipboard-paste",
          "circle-help","utensils","target","copy","external-link","shield-check","wifi-off","square-plus","hard-drive","person-standing","archive","archive-restore","notebook-pen","drumstick","wheat","droplet","leaf","footprints","calendar-days","chevron-left","trending-up","disc","history","link","monitor-down","scan-barcode","search","sparkles","chef-hat","cooking-pot","shopping-basket","thumbs-up","thumbs-down","lock","lock-open","eye","eye-off","dices","clipboard-list","sliders-horizontal","arrow-left-right","list-plus","key-round","house","camera","map","play","pause","ellipsis-vertical","scale"]
@@ -56,6 +56,8 @@ _fd = json.loads((SRC / "data" / "foods.json").read_text(encoding="utf-8"))
 _rows = [[x["id"], x["cat"], x["hu"], x["en"], x["kcal"], x["p"], x["c"], x["f"], x["fib"], x.get("alc", 0), 1 if x["unit"] == "ml" else 0,
           int(x["src"][5:]) if x["src"].startswith("usda:") else (-1 if x["src"] == "chain" else -2 if x["src"] == "brand" else 0), x.get("portions", [])] for x in _fd["foods"]]
 src = src.replace("/*@FOODS@*/", "const FOODDB=" + json.dumps(_rows, ensure_ascii=False, separators=(",", ":")) + ";")
+# --- gyakorlatleírások (src/ex3d/texts.*.json): külön, előtöltött fájl; az egyfájlos változatba beágyazva
+_ei = "window.OluExInfo=" + json.dumps({l: json.loads((SRC / "ex3d" / f"texts.{l}.json").read_text(encoding="utf-8")) for l in ("hu", "en")}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";"
 css = re.search(r"<style>\n?(.*?)</style>", src, re.S).group(1)
 js = re.search(r"<script>\n?(.*?)</script>", src, re.S).group(1)
 
@@ -81,7 +83,7 @@ for fam, w, pkg in FONTS:
         ff_inline.append(face.format(f=fam, w=w, u=f"data:font/woff2;base64,{base64.b64encode(data).decode()}", r=ranges))
 
 # ========== 1. offline egyfájlos változat ==========
-single = src.replace("/*@FONTS@*/", "\n".join(ff_inline)).replace("/*@BOOT@*/", "")
+single = src.replace("/*@FONTS@*/", "\n".join(ff_inline)).replace("/*@BOOT@*/", _ei).replace("@@EX3D_DIR@@", "")
 fav = base64.b64encode((ICONDIR / "favicon.svg").read_bytes()).decode()
 single = single.replace("</title>", f'</title>\n<meta name="robots" content="noindex">\n<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,{fav}">', 1)
 (PUB / "olupan-offline.html").write_text(single, encoding="utf-8")
@@ -126,7 +128,15 @@ ocr_js = (NM / "tesseract.js/dist/tesseract.min.js").read_bytes(); (OCR / "tesse
 shutil.copy(NM / "tesseract.js/dist/worker.min.js", OCR / "worker.min.js")
 for v in ("", "simd-", "relaxedsimd-"): shutil.copy(NM / f"tesseract.js-core/tesseract-core-{v}lstm.wasm.js", OCR / f"tesseract-core-{v}lstm.wasm.js")
 shutil.copy(NM / "@tesseract.js-data/hun/4.0.0_best_int/hun.traineddata.gz", OCR / "hun.traineddata.gz")
-js_d = js.replace("/*@BOOT@*/", boot).replace("@@SRI_ARGON@@", sri(argon_js)).replace("@@SRI_PW@@", sri(pw_js)).replace("@@SRI_QR@@", sri(qr_js)).replace("@@SRI_OCR@@", sri(ocr_js)).encode()
+# --- 3D gyakorlatbemutató: three.js + megjelenítő egy csomagban, a modell és a mozgások külön; a mappa neve a tartalom hash-e, így a külön gyorsítótár frissítéskor is megmarad
+X3 = SRC / "ex3d"; _x3 = pathlib.Path("/tmp") / "olupan-ex3d.js"
+subprocess.run([str(NM / ".bin/esbuild"), str(X3 / "view.js"), "--bundle", "--minify", "--format=iife", "--global-name=OluEx3d", "--target=es2020", "--legal-comments=eof", f"--outfile={_x3}", "--log-level=warning"], check=True)
+x3_js = _x3.read_bytes(); x3_data = sorted((X3 / "data").glob("*.json"))
+X3V = hashlib.sha256(x3_js + b"".join(f.read_bytes() for f in x3_data)).hexdigest()[:10]
+X3D = A / "ex3d" / X3V; X3D.mkdir(parents=True, exist_ok=True); (X3D / "ex3d.js").write_bytes(x3_js)
+for f in x3_data: shutil.copy(f, X3D / f.name)
+ei_js = _ei.encode(); (A / "exinfo.js").write_bytes(ei_js)
+js_d = js.replace("@@EX3D_DIR@@", f"/assets/ex3d/{X3V}/").replace("@@SRI_EX3D@@", sri(x3_js)).replace("@@SRI_EXINFO@@", sri(ei_js)).replace("/*@BOOT@*/", boot).replace("@@SRI_ARGON@@", sri(argon_js)).replace("@@SRI_PW@@", sri(pw_js)).replace("@@SRI_QR@@", sri(qr_js)).replace("@@SRI_OCR@@", sri(ocr_js)).encode()
 (A / "app.css").write_bytes(css_d); (A / "app.js").write_bytes(js_d)
 for f in ICONDIR.iterdir(): shutil.copy(f, A / f.name)
 
@@ -274,22 +284,25 @@ for key, langs in DOCS.items():
 _lm_path.write_text(_json.dumps(_lm, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 sm.append("</urlset>")
 (PUB / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
-core = ["/", "/index.html", "/manifest.webmanifest", "/scanner.html"] + PAGES + sorted("/" + str(p.relative_to(PUB)).replace("\\", "/") for p in A.rglob("*") if p.is_file() and p.name not in ("og-image.png", "zxing_reader.wasm", "pwcheck.js", "qrcode.js") and "ocr" not in p.relative_to(A).parts)
+core = ["/", "/index.html", "/manifest.webmanifest", "/scanner.html"] + PAGES + sorted("/" + str(p.relative_to(PUB)).replace("\\", "/") for p in A.rglob("*") if p.is_file() and p.name not in ("og-image.png", "zxing_reader.wasm", "pwcheck.js", "qrcode.js") and not {"ocr", "ex3d"} & set(p.relative_to(A).parts))
 ver = hashlib.sha256(b"".join((PUB / p.lstrip("/")).read_bytes() for p in core if p != "/")).hexdigest()[:12]
 sw = f"""/* Olupan service worker – gyorsítótár: olupan-<tartalom-hash>. A buildet a tools/build.py generálja, ne szerkeszd kézzel. */
 const CACHE='olupan-{ver}';
 const CORE={json.dumps(core)};
+/* a 3D bemutató külön gyorsítótárban: csak akkor töltődik le újra, ha maga a bemutató változott */
+const C3='olu3d-{X3V}';
 self.addEventListener('install',e=>e.waitUntil((async()=>{{
   const c=await caches.open(CACHE);
   await c.addAll(CORE.map(u=>new Request(u,{{cache:'reload'}})));
   await self.skipWaiting();
 }})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{{
-  for(const k of await caches.keys())if(k.startsWith('olupan-')&&k!==CACHE)await caches.delete(k);
+  for(const k of await caches.keys())if(k.startsWith('olupan-')&&k!==CACHE||k.startsWith('olu3d-')&&k!==C3)await caches.delete(k);
   await self.clients.claim();
 }})()));
 self.addEventListener('fetch',e=>{{
   const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+  if(new URL(r.url).pathname.startsWith('/assets/ex3d/{X3V}/')){{e.respondWith((async()=>{{const c=await caches.open(C3),h=await c.match(r);if(h)return h;const res=await fetch(r);if(res.ok)c.put(r,res.clone());return res}})());return}}
   e.respondWith((async()=>{{
     const c=await caches.open(CACHE);
     const hit=await c.match(r,{{ignoreSearch:true}});

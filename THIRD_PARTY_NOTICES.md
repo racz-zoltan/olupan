@@ -23,6 +23,7 @@ A teljes licencszövegek, amelyeket a licencek mellékelni írnak elő, a `licen
 - [tesseract.js – Apache License 2.0](licenses/tesseract.js-Apache-2.0.txt) (olupan.com/licenses/tesseract.js-Apache-2.0.txt)
 - [Tesseract OCR / tesseract.js-core / tessdata – Apache License 2.0](licenses/tesseract-ocr-Apache-2.0.txt) (olupan.com/licenses/tesseract-ocr-Apache-2.0.txt)
 - [a tesseract.js csomagjaiba beépített kisebb könyvtárak (MIT, BSD-3-Clause) megjegyzései](licenses/tesseract.js-bundled-notices.txt) (olupan.com/licenses/tesseract.js-bundled-notices.txt)
+- [three.js – MIT](licenses/three.js-MIT.txt) (olupan.com/licenses/three.js-MIT.txt)
 
 A betűk a `public/assets/fonts/` mappában subsetelt (csak a szükséges karaktereket tartalmazó) formában szerepelnek, az OFL feltételei szerint.
 
@@ -35,3 +36,9 @@ A betűk a `public/assets/fonts/` mappában subsetelt (csak a szükséges karakt
 | Burger King, KFC és Subway nyilvános magyarországi tápértéktáblázatai | a gyorséttermi tételek (forrásmegjelöléssel) | a láncok nyilvános adatai |
 | [Open Food Facts](https://world.openfoodfacts.org) | vonalkódos termékadatok, felhasználói kérésre lekérdezve | adatbázis: ODbL 1.0, tartalom: DbCL 1.0 |
 | Magyar Diceware-szólisták ([kockajelszo.hu](https://kockajelszo.hu)) | jelszóerősség-mérés | CC BY-SA 4.0 (a Magyar Wikiszótár alapján) |
+
+## 3D gyakorlatbemutató
+
+- **three.js** – MIT licenc, © three.js authors. https://github.com/mrdoob/three.js
+- **Human Base Meshes** (testmodell alapja) – Blender Studio, CC0 1.0. https://www.blender.org/download/demo-files/
+- **MakeHuman** (csontváz alapja) – CC0 1.0. http://www.makehumancommunity.org/
