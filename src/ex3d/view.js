@@ -117,10 +117,11 @@ const bell=new THREE.Vector3();
 const cam=new THREE.PerspectiveCamera(27,1,.1,20);
 const VH={front:[0,.06],q:[.62,.12],side:[Math.PI/2,.05],back:[Math.PI,.12],top:[.001,1.25]};let V=VH;
 let yaw=.62,pit=.12,zoom=1,full=0,T={yaw:.62,pit:.12,zoom:1,full:0};
-let W=0,Hh=0;
-function size(){const r=cv.getBoundingClientRect();if(!r.width)return;W=r.width;Hh=r.height;ren.setPixelRatio(Math.min(2,devicePixelRatio||1));ren.setSize(W,Hh,false);cam.aspect=W/Hh;cam.updateProjectionMatrix();dirty=1}
+/* Pt: ennyi képpontot takar felül a cím és a fülsor; a figura az alatta lévő részbe illeszkedik, a háttér végigfut mögöttük */
+let W=0,Hh=0,Pt=0;
+function size(){const r=cv.getBoundingClientRect();if(!r.width)return;W=r.width;Hh=r.height;ren.setPixelRatio(Math.min(2,devicePixelRatio||1));ren.setSize(W,Hh,false);Pt=Math.min(Hh*.45,cb.pad?cb.pad():0);cam.aspect=W/(Hh-Pt);cam.setViewOffset(W,Hh-Pt,0,-Pt,W,Hh);cam.updateProjectionMatrix();dirty=1}
 let dirty=1;
-function camera(){if(clip){const c=cur.cam,s=Math.abs(Math.sin(yaw)),wd=c.w[0]*(1-s)+c.w[1]*s,d=Math.max(c.h/2/Math.tan(13.5*D),wd/2/Math.tan(13.5*D)/cam.aspect)*zoom+.15;cam.position.set(d*Math.sin(yaw)*Math.cos(pit),c.y+d*Math.sin(pit),c.z+d*Math.cos(yaw)*Math.cos(pit));cam.lookAt(0,c.y,c.z);return}
+function camera(){if(clip){const c=cur.cam,s=Math.abs(Math.sin(yaw)),wd=c.w[0]*(1-s)+c.w[1]*s,d=Math.max(c.h/2/Math.tan(13.5*D),wd/2/Math.tan(13.5*D)/cam.aspect)*zoom+.15;cam.position.set((c.x||0)+d*Math.sin(yaw)*Math.cos(pit),c.y+d*Math.sin(pit),c.z+d*Math.cos(yaw)*Math.cos(pit));cam.lookAt(c.x||0,c.y,c.z);return}
  const c=full,span=1.22*(1-c)+2.0*c,ty=.50*(1-c)+.08*c;const wide=.98,d=Math.max(span/2/Math.tan(13.5*D),wide/2/Math.tan(13.5*D)/cam.aspect)*zoom+.15;
  cam.position.set(d*Math.sin(yaw)*Math.cos(pit),ty+d*Math.sin(pit),d*Math.cos(yaw)*Math.cos(pit));cam.lookAt(0,ty,0)}
 

@@ -275,7 +275,7 @@ svg .ttx{fill:var(--kj-text);font:500 15px var(--mono)}
 .dlg{z-index:25;align-items:center;padding:16px}
 .modal.on,.dlg.on{display:flex}
 .sheet,.dlgbox{background:var(--kj-sheet);border:1px solid var(--kj-border);box-shadow:0 30px 60px -20px rgba(2,6,23,.6)}
-.sheet.tall{height:88vh;height:88svh;max-height:88svh}
+.sheet.tall{height:88vh;height:88svh;max-height:min(88svh,100%)}
 /* Lapok és párbeszédablakok alján a gombsor (Kész, Mentés, Mégse…) rögzített – nem kell érte legörgetni */
 .sheet>.row:last-child:has(.btn),.sheet>form>.row:last-child:has(.btn),.dlgbox>form>.row:last-child:has(.btn),.dlgbox>.row:last-child:has(.btn),.sheet .stickact{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));z-index:3;background:var(--kj-sheet);margin-left:-16px!important;margin-right:-16px!important;margin-bottom:calc(-20px - env(safe-area-inset-bottom))!important;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--kj-border);box-shadow:0 -8px 16px -12px rgba(0,0,0,.35)}
 .dlgbox>form>.row:last-child:has(.btn),.dlgbox>.row:last-child:has(.btn){bottom:-20px;margin-left:-20px!important;margin-right:-20px!important;margin-bottom:-20px!important;padding:10px 20px 14px;border-radius:0 0 16px 16px}
@@ -289,17 +289,31 @@ svg .ttx{fill:var(--kj-text);font:500 15px var(--mono)}
 .exd{flex:none;width:48px;min-height:48px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:var(--kj-muted);cursor:pointer}.exd.m3{color:var(--kj-blue-line);background:var(--kj-blue-soft)}
 .exttl{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.ex-title.exttl{font:600 17px/1.25 var(--display)}.exttl .ic,.exttl svg{color:var(--kj-blue-line);vertical-align:-2px}
 .exv{display:flex;flex-direction:column;min-height:100%}.exvh{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}.exvh h2{flex:1;min-width:0;margin:0;line-height:1.2}.exvh small{display:block;font-size:14px;font-weight:400;color:var(--kj-muted);margin-top:2px}
+.exvh{margin-bottom:0}.exvt{display:flex;gap:22px}.exvt button{position:relative;padding:7px 0;border:0;background:none;color:var(--kj-muted);font:500 15px/20px var(--ui);cursor:pointer;-webkit-user-select:none;user-select:none}.exvt button::before{content:"";position:absolute;inset:-5px -11px}.exvt button.on{color:var(--kj-text);font-weight:600;text-decoration:underline;text-decoration-color:var(--kj-green-line);text-decoration-thickness:2px;text-underline-offset:6px}.exv.exmv .exvt button:not(.on){color:color-mix(in srgb,var(--kj-text) 76%,transparent)}
 .exvb{flex:1;padding-top:12px}.exvb h3{margin:18px 0 6px}.exvb .grid3+h3{margin-top:18px}
 .exvf{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));margin:12px -16px calc(-20px - env(safe-area-inset-bottom));padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:var(--kj-sheet)}
-.ex3{position:relative;height:clamp(230px,calc(88svh - 446px),440px);border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#f7f8fa,#d9dde3)}[data-theme=dark] .ex3{background:radial-gradient(120% 90% at 50% 30%,#4a4f58,#1b1d21)}
+.sheet.full{padding-top:0;height:calc(100vh - env(safe-area-inset-top) - 6px);height:calc(100dvh - env(safe-area-inset-top) - 6px);max-height:100%}.sheet.full .exv{padding-top:28px}
+@media(min-width:700px){.sheet.full{height:min(94dvh,960px)}.sheet.full .exv{padding-top:20px}}@media(max-width:699px){.sheet.full{position:relative}.sheet.full::before{position:absolute;top:10px;left:50%;margin:0 0 0 -18px;z-index:3}}
+/* mozgásbemutató: a kép a cím és a fülek mögött is végigfut, és minden szabad helyet kitölt */
+.exv.exmv{display:grid;grid-template:auto auto minmax(230px,1fr) auto auto/minmax(0,1fr);height:100%}.exv.exmv>.exvh,.exv.exmv>.exvt{position:relative;z-index:2}.exv.exmv>*,.exv.exmv>.exvb>*{grid-column:1;min-width:0}.exv.exmv>.exvh{grid-row:1}.exv.exmv>.exvt{grid-row:2}.exv.exmv>.exvb{display:contents}.exv.exmv .ex3{grid-row:1/4;grid-column:1;margin:-28px -16px 0}.exv.exmv #ex3c{grid-row:4}.exv.exmv>.exvf{grid-row:5;margin-top:4px;padding-bottom:max(12px,calc(env(safe-area-inset-bottom) - 4px))}
+@media(min-width:700px){.exv.exmv .ex3{margin-top:-20px}}
+.ex3{position:relative;border-radius:0 0 24px 24px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#f7f8fa,#d9dde3)}[data-theme=dark] .ex3{background:radial-gradient(120% 90% at 50% 30%,#4a4f58,#1b1d21)}
 .ex3cv{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.ex3cv:active{cursor:grabbing}.ex3cv:focus-visible{outline:3px solid var(--kj-blue-line);outline-offset:-3px}
 .ex3l{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;padding:20px;color:#4b5058}[data-theme=dark] .ex3l{color:#d5d8dd}
-.ex3cue{min-height:90px;padding:8px 2px 0;font-size:15px;line-height:1.4}.ex3cue b{display:block;font-weight:600;color:var(--kj-green-line)}.ex3cue.bad b{color:var(--kj-red-line)}
+.ex3f{position:absolute;right:12px;bottom:12px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(120,126,136,.22);color:var(--kj-text);cursor:pointer;z-index:1}
+/* teljes képernyő: csak a cím, a figura, a csúszka és a lejátszás marad */
+.exv.exfs>.exvt,.exv.exfs>.exvf,.exv.exfs .ex3cue,.exv.exfs .ex3tk{display:none}.exv.exfs #ex3c{padding-top:8px}
+.ex3cue{min-height:71px;padding:8px 2px 0;font-size:15px;line-height:1.4}.ex3cue b{display:block;font-weight:600;color:var(--kj-green-line)}.ex3cue.bad b{color:var(--kj-red-line)}
 #ex3pos{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:0;padding:0;border:0;background:linear-gradient(var(--kj-track),var(--kj-track)) center/100% 4px no-repeat;box-shadow:none;cursor:pointer}#ex3pos::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border:0;border-radius:50%;background:var(--kj-blue)}#ex3pos::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--kj-blue)}#ex3pos:focus-visible{outline:2px solid var(--kj-blue-line);outline-offset:1px;border-radius:8px}.ex3tk{position:relative;height:16px;margin:0 8px 0;line-height:16px;font-size:12px;color:var(--kj-muted)}.ex3tk span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ex3tk .l{transform:none;margin-left:-8px}.ex3tk .r{transform:translateX(-100%);margin-left:8px}
-.ex3b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ex3b .btn,.ex3b .chip{min-height:40px}#ex3slow.on{border-color:var(--kj-blue-line);background:var(--kj-blue-soft)}.ex3b .chip.on.bad{background:var(--kj-red-line);border-color:var(--kj-red-line);color:var(--kj-sheet)}
+.ex3b{display:flex;align-items:center;gap:8px;margin-top:8px}.ex3b .btn,.ex3b .chip{min-height:44px;flex:none}.ex3b .btn{width:48px;padding:0;justify-content:center}.ex3m{display:flex;gap:8px;overflow-x:auto;min-width:0;flex:1;margin-right:-16px;padding:2px 16px 2px 10px;border-left:1px solid var(--kj-border);scrollbar-width:none}.ex3m::-webkit-scrollbar{display:none}.ex3h{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:13px;color:#4b5058;pointer-events:none;animation:ex3h .5s 4.5s forwards}[data-theme=dark] .ex3h{color:#d5d8dd}@keyframes ex3h{to{opacity:0;visibility:hidden}}#ex3slow.on{border-color:var(--kj-blue-line);background:var(--kj-blue-soft)}.ex3b .chip.on.bad{background:var(--kj-red-line);border-color:var(--kj-red-line);color:var(--kj-sheet)}
 .exvtx{line-height:1.5}.exvtx ol,.exvtx ul{margin:0;padding-left:20px}.exvtx li{margin:5px 0}.exvtx dl{margin:0 0 14px;display:grid;gap:4px;font-size:14px}.exvtx dl div{display:flex;gap:8px}.exvtx dt{color:var(--kj-muted);flex:none}.exvtx dd{margin:0}.exvtx .hint a{color:inherit}
 .exvpr{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.exvs{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--kj-border);font-size:14px}.exvs span:first-child{flex:none;width:84px;color:var(--kj-muted)}
 .exlist{max-height:52vh;overflow:auto;margin-top:8px}
+/* gyakorlatválasztó: állandó magasság, a kereső mindig fent marad, a lista tölti ki a helyet */
+.pick{display:flex;flex-direction:column;height:100%}.pick>*{flex:none}.pick>.exlist{flex:1;min-height:0;max-height:none}
+/* nyitott billentyűzet: a lap a látható részbe kerül, a billentyűzet mögött a lap színe folytatódik (--kbt: felső eltolás, --kbb: billentyűzet) */
+.modal.kb,.dlg.kb{box-sizing:border-box;padding-top:var(--kbt,0px);padding-bottom:var(--kbb,0px)}.modal.kb::after{content:"";position:fixed;left:0;right:0;bottom:0;height:var(--kbb,0px);background:var(--kj-sheet)}
+.modal.kb .sheet{max-height:calc(100% - env(safe-area-inset-top) - 6px);padding-bottom:12px}.modal.kb .sheet.tall{height:calc(100% - env(safe-area-inset-top) - 6px)}.modal.kb .pick>.hint{display:none}
 .exlist .cat{font:500 13px var(--ui);color:var(--kj-muted);margin:16px 0 8px}
 .exi{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:var(--kj-surface);border:1px solid var(--kj-border);color:var(--kj-text);border-radius:10px;padding:12px;margin-bottom:4px;font:500 15px var(--ui);cursor:pointer}
 @media (hover:hover) and (pointer:fine){.exi:hover{border-color:var(--kj-blue-line);background:var(--kj-blue-soft)}}
@@ -815,7 +829,7 @@ const DEF_TPL=[
 const TPL_NOTE={'Kettlebell szuperszett A – erő':'Szuperszett: a párok két gyakorlatát pihenő nélkül csináld egymás után, utána 60–90 mp pihenő, majd jöhet a pár következő köre. A párok ellentétes mozgásokat kötnek össze (láb + húzás, nyomás + csípő, oldalirányú törzs + elülső törzs), így az egyik izomcsoport pihen, amíg a másik dolgozik. Egykezes gyakorlatnál az ismétlésszám kezenként értendő.','Kettlebell szuperszett B – lendítés és erő':'Szuperszett: a párok két gyakorlatát pihenő nélkül csináld egymás után, utána 60–90 mp pihenő. Az első pár robbanékony csípőmunkát (swing) köt össze felsőtestes nyomással, a második nyomást húzással, a harmadik guggolást törzsmunkával. A swinget csak akkor tedd az edzés elejére ilyen formában, ha a technikád biztos; különben előbb gyakorold külön. Egykezes gyakorlatnál az ismétlésszám kezenként értendő.','R3 – Szerda: láb':'Ha marad idő, a végére jöhet egy kis vállkiegészítés (pl. oldalemelés).','Tabata (HIIT) – saját testsúly':'Tabata: gyakorlatonként 8 kör – 20 mp maximális tempó, 10 mp pihenő (a pihenőidő 10 mp-re van állítva). A gyakorlatok között 1 perc pihenő. Sorozatonként a 20 mp alatt elért ismétlésszámot rögzítsd.'};
 const TPL_VER=n=>n.startsWith('Kettlebell szuperszett')?9:/^R\d – /.test(n)?7:n.startsWith('Tabata')?6:n.startsWith('Kardió')?5:n.startsWith('Kézisúlyzó')?4:n.startsWith('Saját testsúly')?3:n.startsWith('Kettlebell')?2:0; // melyik adatverzióban jelent meg
 /* Az app kiadási száma (felhasználói verzió); a gyorsítótár-verzió ettől függetlenül a tartalom hash-e */
-const APP_VER='3.25';
+const APP_VER='3.27';
 const DATA_V=13;
 /* Beépített EMOM-sablonok: [név, {össz idő, kör utáni pihenő (perc)}, állomások: [[gyakorlat, ismétlés], …]]. A súlyt indításkor a saját harang-/súlyzólistából és az előzményekből tölti. */
 const DEF_EMOM=[
@@ -1888,7 +1902,10 @@ function hdrWorkout(){const any=S.active?.exercises.some(e=>e.sets.some(x=>x.don
 let vtIn=0;
 function goBack(){if(!vtIn&&(back||tab==='more'&&setSub)){vtIn=1;vt(()=>{try{goBack()}finally{vtIn=0}});return}if(back){const b=back;back=null;tab=b.tab;setSub=b.sub;render();scrollTo(0,b.y||0);return}if(tab==='more'&&setSub){setSub=null;render();scrollTo(0,0)}else go('home')}
 document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.closest&&t.closest('#sheet')&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))setTimeout(()=>{try{t.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(_){}},350)});
-function openModal(h,tall){const sh=$('#sheet');if(sh.style.transform||sh.style.transition){sh.style.transform='';sh.style.transition='';sh.classList.remove('drag')}sh.innerHTML=h;sh.classList.toggle('tall',!!tall);$('#modal').classList.add('on')}
+/* A billentyűzet iOS-en a lap fölé csúszik, a lap mérete nem változik. A látható részt a visualViewport adja meg: ide igazítjuk a nyitott lapot. */
+if(window.visualViewport){const vv=visualViewport,fit=()=>{const k=innerHeight-vv.height,on=k>120&&Math.abs(vv.scale-1)<.02&&innerWidth<700&&/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||'');for(const m of[$('#modal'),$('#dlg')])if(m){m.classList.toggle('kb',on);m.style.setProperty('--kbt',on?Math.max(0,vv.offsetTop)+'px':'0px');m.style.setProperty('--kbb',on?Math.max(0,k-vv.offsetTop)+'px':'0px')}};
+ vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);document.addEventListener('focusout',()=>setTimeout(fit,60))}
+function openModal(h,tall){const sh=$('#sheet');if(sh.style.transform||sh.style.transition){sh.style.transform='';sh.style.transition='';sh.classList.remove('drag')}sh.innerHTML=h;sh.classList.toggle('tall',tall===true);sh.classList.toggle('full',tall==='full');$('#modal').classList.add('on')}
 function closeModal(){$('#modal').classList.remove('on')}
 /* Lap lehúzása (Emil-féle gesztusszabályok): a lap tetején (fogantyú, cím) indított függőleges húzás 1:1-ben mozgatja a lapot,
    felfelé fokozódó ellenállással. Elengedéskor bezár, ha 110 px-nél tovább húztuk, vagy ha a mozdulat gyors (átlagsebesség > 0,11 px/ms,
@@ -2960,31 +2977,32 @@ function exvPick(){const id=exv.id;exv=null;chooseEx(id)}
 function exvTab(t){if(!exv||exv.tab===t)return;exv.tab=t;exvRender()}
 function exvRender(){const v=exv,e=exById(v.id),nm=/^(.*?) \((.*)\)$/.exec(e.name),en=LANG==='en',tabs=[...(v.k3?[['mov',L('Mozdulat','Movement')]]:[]),['info',L('Leírás','How to')],['stat',L('Statisztika','Stats')]];
   const ttl=en||!nm||!/^Kettlebell /.test(e.name)?esc(exName(v.id)):`${esc(nm[1])}<small>${esc(nm[2][0].toUpperCase()+nm[2].slice(1))}</small>`;
-  openModal(`<div class="exv"><div class="exvh"><h2>${ttl}</h2><button class="btn sm ico" data-click="exvBack()" aria-label="${v.ret?L('Vissza a gyakorlatokhoz','Back to exercises'):L('Bezárás','Close')}">${I(v.ret?'chevron-left':'x','sm')}</button></div>
-  <div class="seg mftabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${v.tab===k}" class="${v.tab===k?'on':''}" data-click="exvTab('${k}')">${l}</button>`).join('')}</div>
-  <div class="exvb" role="tabpanel">${v.tab==='mov'?'<div class="ex3" id="ex3"><div class="ex3l" id="ex3l">'+L('Betöltés…','Loading…')+'</div></div><div id="ex3c"></div>':v.tab==='info'?`<div class="mut">${L('Betöltés…','Loading…')}</div>`:exvStat(e)}</div>
-  ${v.ret?`<div class="exvf"><button class="btn p block" data-click="exvPick()">${I('check','sm')} ${L('Ezt választom','Choose this')}</button></div>`:''}</div>`,true);
+  openModal(`<div class="exv${v.tab==='mov'?' exmv':''}"><div class="exvh"><h2>${ttl}</h2><button class="btn sm ico" data-click="exvBack()" aria-label="${v.ret?L('Vissza a gyakorlatokhoz','Back to exercises'):L('Bezárás','Close')}">${I(v.ret?'chevron-left':'x','sm')}</button></div>
+  <div class="exvt" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${v.tab===k}" class="${v.tab===k?'on':''}" data-click="exvTab('${k}')">${l}</button>`).join('')}</div>
+  <div class="exvb" role="tabpanel">${v.tab==='mov'?'<div class="ex3" id="ex3w"><div class="ex3l" id="ex3l">'+L('Betöltés…','Loading…')+'</div></div><div id="ex3c"></div>':v.tab==='info'?`<div class="mut">${L('Betöltés…','Loading…')}</div>`:exvStat(e)}</div>
+  ${v.ret?`<div class="exvf"><button class="btn p block" data-click="exvPick()">${I('check','sm')} ${L('Ezt választom','Choose this')}</button></div>`:''}</div>`,'full');
   $('#sheet').scrollTop=0;if(v.tab==='mov')exvMov();else if(v.tab==='info')exvInfo(e);else attachCharts($('#sheet'))}
-const exvAlive=n=>()=>!!exv&&exv.n===n&&exv.tab==='mov'&&$('#modal').classList.contains('on');
+let exvHint=0;const exvAlive=n=>()=>!!exv&&exv.n===n&&exv.tab==='mov'&&$('#modal').classList.contains('on');
 async function exvMov(){const v=exv,ok=exvAlive(v.n);
   try{const inf=(await loadInfo())[LANG==='en'?'en':'hu'][v.k3];if(!ok())return;
     $('#ex3c').innerHTML=`<div class="ex3cue" id="ex3cue"><b></b><span></span></div>
     <input type="range" id="ex3pos" min="0" max="100" step="0.5" value="0" data-input="exvSeek(this.value)" aria-label="${L('A mozdulat szakasza','Phase of the movement')}"><div class="ex3tk" aria-hidden="true">${inf.ticks.map(([t,x])=>`<span${x<=2?' class="l"':x>=98?' class="r"':''} style="left:${x}%">${esc(t)}</span>`).join('')}</div>
-    <div class="ex3b"><button class="btn sm p" id="ex3play" data-click="exvPlay()"></button><button class="btn sm" id="ex3slow" data-click="exvSlow()" aria-pressed="false">${I('gauge','sm')} ${L('Lassítva','Slow')}</button></div>
-    <div class="ex3b" role="group" aria-label="${L('Helyes és hibás kivitelezés','Correct and faulty form')}">${[['ok',L('Helyes','Correct')],...Object.entries(inf.errors).map(([k,x])=>[k,x[0]])].map(([k,l])=>`<button class="chip" data-m="${k}" data-click="exvMode('${k}')">${esc(l)}</button>`).join('')}</div>
-    <div class="hint" style="margin:8px 0 0">${L('Húzással körbeforgathatod, két ujjal nagyíthatod.','Drag to turn it, pinch to zoom.')}</div>`;
+    <div class="ex3b"><button class="btn sm p" id="ex3play" data-click="exvPlay()"></button><button class="btn sm" id="ex3slow" data-click="exvSlow()" aria-pressed="false" aria-label="${L('Lassítva','Slow motion')}">${I('gauge')}</button><div class="ex3m" role="group" aria-label="${L('Helyes és hibás kivitelezés','Correct and faulty form')}">${[['ok',L('Helyes','Correct')],...Object.entries(inf.errors).map(([k,x])=>[k,x[0]])].map(([k,l])=>`<button class="chip" data-m="${k}" data-click="exvMode('${k}')">${esc(l)}</button>`).join('')}</div></div>`;
+    /* a szöveg helye a leghosszabb magyarázathoz igazodik, így lejátszás közben nem ugrál a kép */
+    {const c=$('#ex3cue');let m=0;for(const[a,t]of[...inf.cues,...Object.values(inf.errors).map(x=>x.slice(1))]){c.firstChild.textContent=a;c.lastChild.textContent=t;m=Math.max(m,c.offsetHeight)}c.style.minHeight=m+'px'}
     v.inf=inf;exvCue('ok',0);exvBtns();
     const a=await load3d();if(!ok())return;
-    const shown=await a.show($('#ex3'),v.k3,{alive:ok,slow:v.slow,label:L('Forgatható 3D bemutató: ','3D demo you can rotate: ')+inf.aria,cue:exvCue,pos:u=>{const p=$('#ex3pos');if(p&&document.activeElement!==p)p.value=u*100}});
-    if(shown){v.a=a;a.mode(v.mode);a.play(v.play);$('#ex3l')?.remove();ex3dWarm()}
+    const shown=await a.show($('#ex3w'),v.k3,{alive:ok,slow:v.slow,pad:()=>{const a=$('#ex3w'),b=$(exv?.fs?'.exv.exmv>.exvh':'.exv.exmv>.exvt');return a&&b?b.getBoundingClientRect().bottom-a.getBoundingClientRect().top:0},label:L('Forgatható 3D bemutató: ','3D demo you can rotate: ')+inf.aria,cue:exvCue,pos:u=>{const p=$('#ex3pos');if(p&&document.activeElement!==p)p.value=u*100}});
+    if(shown){v.a=a;a.mode(v.mode);a.play(v.play);$('#ex3l')?.remove();$('#ex3w').insertAdjacentHTML('beforeend',`<button class="ex3f" id="ex3f" data-click="exvFull()"></button>`);exvFull(!!v.fs);if(!exvHint){exvHint=1;$('#ex3w').insertAdjacentHTML('beforeend',`<div class="ex3h">${L('Húzással körbeforgathatod, két ujjal nagyíthatod.','Drag to turn it, pinch to zoom.')}</div>`)}ex3dWarm()}
   }catch(err){console.warn('3D',err);if(!ok())return;const l=$('#ex3l');if(l)l.innerHTML=`<span>${navigator.onLine===false?L('A 3D bemutató első megnyitásához internet kell, utána offline is működik.','The 3D demo needs internet the first time; after that it works offline.'):L('A 3D bemutató most nem tölthető be. A Leírás fülön szövegesen megtalálod.','The 3D demo can’t load right now. The How to tab has the written version.')}</span><button class="btn sm" data-click="exvRetry()">${I('rotate-ccw','sm')} ${L('Újra','Retry')}</button>`}}
 function exvRetry(){if(exv)exvRender()}
 function exvCue(m,i){const c=$('#ex3cue'),f=exv?.inf;if(!c||!f)return;const[a,t]=m==='ok'?f.cues[i]:f.errors[m].slice(1);c.firstChild.textContent=a;c.lastChild.textContent=t;c.classList.toggle('bad',m!=='ok')}
-function exvBtns(){const v=exv,p=$('#ex3play');if(!p)return;p.innerHTML=v.play?`${I('pause','sm')} ${L('Szünet','Pause')}`:`${I('play','sm')} ${L('Lejátszás','Play')}`;$('#ex3slow').classList.toggle('on',v.slow);$('#ex3slow').setAttribute('aria-pressed',v.slow);
+function exvBtns(){const v=exv,p=$('#ex3play');if(!p)return;p.innerHTML=I(v.play?'pause':'play');p.setAttribute('aria-label',v.play?L('Szünet','Pause'):L('Lejátszás','Play'));$('#ex3slow').classList.toggle('on',v.slow);$('#ex3slow').setAttribute('aria-pressed',v.slow);
   document.querySelectorAll('#ex3c [data-m]').forEach(b=>{const on=b.dataset.m===v.mode;b.classList.toggle('on',on);b.classList.toggle('bad',on&&v.mode!=='ok');b.setAttribute('aria-pressed',on)})}
 function exvPlay(){exv.play=!exv.play;exv.a?.play(exv.play);exvBtns()}
 function exvSlow(){exv.slow=!exv.slow;exv.a?.slow(exv.slow);exvBtns()}
-function exvMode(m){exv.mode=m;exv.a?.mode(m);exvBtns()}
+function exvMode(m){exv.mode=m;exv.a?.mode(m);exvBtns();$(`.ex3m [data-m=${m}]`)?.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}
+function exvFull(on){const v=exv,b=$('#ex3f');v.fs=on===undefined?!v.fs:!!on;$('.exv').classList.toggle('exfs',v.fs);if(b){b.innerHTML=I(v.fs?'minimize-2':'maximize-2');b.setAttribute('aria-label',v.fs?L('Kicsinyítés','Exit full view'):L('Teljes képernyő','Full view'))}}
 function exvSeek(x){exv.play=false;exv.a?.seek(Math.min(.9999,x/100));exvBtns()}
 /* az első megnyitás után a többi mozgást is letölti a háttérben, hogy a teremben net nélkül is meglegyenek (adattakarékos vagy lassú kapcsolatnál nem) */
 let ex3dW=0;function ex3dWarm(){if(ex3dW)return;ex3dW=1;const c=navigator.connection;if(!navigator.serviceWorker?.controller||c&&(c.saveData||/2g|3g/.test(c.effectiveType||'')))return;
@@ -3019,9 +3037,9 @@ let pickWk=null;
 let pickPref=null;
 function pickExercise(cb,onCancel,pref){
   pickCb=cb;pickCancel=onCancel||null;pickWk=null;pickPref=pref||null;
-  openModal(`<h2>${pref?L(`Csere: ${esc(exName(pref))}`,`Swap: ${esc(exName(pref))}`):'Gyakorlat választása'}</h2><input id="exq" placeholder="Keresés…" data-input="renderPick()" autocomplete="off"><div id="exlist" class="exlist"></div>
+  openModal(`<div class="pick"><h2>${pref?L(`Csere: ${esc(exName(pref))}`,`Swap: ${esc(exName(pref))}`):'Gyakorlat választása'}</h2><input id="exq" placeholder="Keresés…" data-input="renderPick()" autocomplete="off"><div id="exlist" class="exlist"></div>
   <div class="hint" style="margin:6px 0 0">${L('A csíkok az elmúlt 7 nap sorozatait mutatják izomcsoportonként (cél: heti 10–20).','The bars show each muscle group’s sets in the last 7 days (target: 10–20 a week).')}</div>
-  <div class="row" style="margin-top:12px"><button class="btn sm gold" data-click="newExercise()">${I('plus','sm')} Új gyakorlat</button><span class="sp"></span><button class="btn sm" data-click="modalBg()">Mégse</button></div>`);
+  <div class="row" style="margin-top:12px"><button class="btn sm gold" data-click="newExercise()">${I('plus','sm')} Új gyakorlat</button><span class="sp"></span><button class="btn sm" data-click="modalBg()">Mégse</button></div></div>`,true);
   renderPick();
 }
 const CAT_LAST=['Saját testsúly','Kettlebell'],catSort=(a,b)=>(CAT_LAST.indexOf(a)-CAT_LAST.indexOf(b))||a.localeCompare(b,'hu');
