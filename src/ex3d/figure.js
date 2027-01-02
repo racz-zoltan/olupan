@@ -97,7 +97,10 @@ const armB=new Set(hdr.bones.map((b,i)=>/^(shoulder01|upperarm|lowerarm|wrist|me
   const n=MJ.ph.length,K=MJ.K,[i,s]=cell(MJ.th,th),[j,t]=cell(MJ.ph,ph),u=ps['mu'+sd].value,q=(a,b,k)=>MJ.w[((a*n)+b)*K+k];fig_[sd]=[th,ph];
   for(let k=0;k<K;k++)u[k>>2].setComponent(k&3,(q(i,j,k)*(1-s)+q(i+1,j,k)*s)*(1-t)+(q(i,j+1,k)*(1-s)+q(i+1,j+1,k)*s)*t)}}
  const fig_={};
- return{group,bones,meshes,muscles,deb:fig_,ps,armK:AJ.K,index:Object.fromEntries(hdr.bones.map((b,i)=>[b.n,i]))}}
+ /* egy álló karú mozgás saját, pontosan kiszámolt vállalakja: a tábla első alakjának helyére kerül, null: vissza az eredetihez */
+ let keep=null;const own=o=>{const D=TA.t.image.data,K=AJ.K;if(!o){if(!keep)return;for(let i=0;i<keep.length/6;i++){const b=i*8*K,e=b+4*K;for(let x=0;x<3;x++){D[b+x]=keep[6*i+x];D[e+x]=keep[6*i+3+x]}}keep=null;TA.t.needsUpdate=true;return}
+  const p=new Int16Array(u8(o.p).buffer),q=new Int8Array(u8(o.q).buffer),m=p.length/3;own(null);keep=new Float32Array(6*m);for(let i=0;i<m;i++){const b=i*8*K,e=b+4*K;for(let x=0;x<3;x++){keep[6*i+x]=D[b+x];keep[6*i+3+x]=D[e+x];D[b+x]=p[3*i+x]/1e5;D[e+x]=q[3*i+x]/60}}TA.t.needsUpdate=true};
+ return{own,group,bones,meshes,muscles,deb:fig_,ps,armK:AJ.K,index:Object.fromEntries(hdr.bones.map((b,i)=>[b.n,i]))}}
 export function lights(scene,dark){
  scene.add(new THREE.HemisphereLight(0xffffff,0x8c8f94,dark?1.15:1.35));
  const k=new THREE.DirectionalLight(0xffffff,2.9);k.position.set(1.6,3.2,2.6);k.castShadow=true;k.shadow.mapSize.set(2048,2048);const c=k.shadow.camera;c.left=-1.1;c.right=1.1;c.top=1.3;c.bottom=-1.1;c.near=.5;c.far=8;k.shadow.bias=-.0004;k.shadow.normalBias=.012;k.shadow.radius=4;scene.add(k);
