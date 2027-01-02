@@ -90,10 +90,10 @@ function makeGym(kind,G){const FY=-.818,st=new THREE.Group(),mv=new THREE.Group(
  const cyl=(p,m,r,l,ax,x,y,z,n=28)=>{const g=new THREE.CylinderGeometry(r,r,l,n);if(ax==='x')g.rotateZ(Math.PI/2);if(ax==='z')g.rotateX(Math.PI/2);return put(p,g,m,x,y,z)};
  const beam=(p,m,a,b,w,h=w)=>{const l=a.distanceTo(b),e=box(p,m,w,h,l,0,0,0);e.position.copy(a).lerp(b,.5);e.lookAt(b);return e};
  const pad=(p,w,l,t)=>{const s=new THREE.Shape(),r=.035,e=.012,a=w/2-e,b=l/2-e;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);const g=new THREE.ExtrudeGeometry(s,{depth:t-2*e,bevelThickness:e,bevelSize:e,bevelSegments:5,curveSegments:8});g.rotateX(-Math.PI/2);g.translate(0,-t+e,0);return put(p,g,dk)};/* a párna teteje: y=0 */
- let upd=()=>{};
+ let upd=()=>{},cal=()=>{};
  if(kind==='lat'||kind==='cable'){const P=V3(...G.pulley),zc=P.z+(kind==='lat'?.56:.34),top=P.y+.13,pr=.05;
   /* váz */
-  for(const x of[-.2,.2]){box(st,fr,.045,top-FY,.06,x,(top+FY)/2,zc);box(st,fr,.05,.04,.62,x,FY+.02,zc-.02)}
+  for(const x of[-.2,.2]){box(st,fr,.045,top-FY,.06,x,(top+FY)/2,zc);box(st,fr,.05,.04,kind==='lat'?.48:.62,x,FY+.02,zc+(kind==='lat'?.05:-.02))}
   box(st,fr,.45,.05,.06,0,top,zc);box(st,fr,.45,.05,.06,0,FY+.05,zc);beam(st,fr,V3(0,top,zc+.02),V3(0,top,P.z-.03),.05);
   for(const z of[P.z+pr,zc]){for(const s of[-1,1])box(st,fr,.006,.13,.06,s*.02,top-.075,z);const w=cyl(st,blk,pr,.026,'x',0,P.y,z,40);cyl(st,chr,.012,.05,'x',0,P.y,z)}
   for(const x of[-.09,.09])cyl(st,chr,.009,top-FY-.06,'y',x,(top+FY)/2+.01,zc);
@@ -115,8 +115,9 @@ function makeGym(kind,G){const FY=-.818,st=new THREE.Group(),mv=new THREE.Group(
   const cab=M(0x1b1c1f,.5,.1),mk=()=>{const e=cyl(st,cab,.0032,1,'y',0,0,0,10);e.castShadow=false;return e},Y=V3(0,1,0),d=V3(),set=(e,a,b)=>{d.copy(b).sub(a);const l=d.length();e.position.copy(a).lerp(b,.5);e.scale.set(1,l,1);e.quaternion.setFromUnitVectors(Y,d.multiplyScalar(1/l));return l},K=(G.k||[]).map(a=>({e:mk(),q:V3(...a.slice(0,3)),b:V3(a[3],a[4]+FY,a[5]),s:a[6]||0}));
   for(const a of G.w||[]){const w=cyl(st,blk,.05,.026,a[3]||'x',a[0],a[1]+FY,a[2],40);cyl(st,chr,.012,.05,a[3]||'x',a[0],a[1]+FY,a[2])}
   let stk=null,c3;if(G.s){const{x,z,k,top}=G.s,n=14,h=.032,y0=FY+.10,D_=G.s.d||0;for(const s of[-.09,.09])cyl(st,chr,.009,top-.08,'y',D_?x:x+s,FY+top/2+.02,D_?z+s:z);stk=new THREE.Group();st.add(stk);for(let i=0;i<n;i++){const u=i>=n-k;box(u?stk:st,blk,D_?.11:.30,h-.004,D_?.30:.11,x,y0+(i+.5)*h,z)}const yt=y0+n*h;box(stk,chr,.05,.05,.05,x,yt+.02,z);box(stk,yel,.05,.014,.05,x,y0+(n-k+.5)*h,z-(D_?0:.07));c3=mk();stk.yt=yt}
-  const q=V3();upd=()=>{let u=0;for(const c of K){const m=c.s&&mv2?mv2:mv;q.copy(c.q);if(c.s&&mv2)q.x*=-1;m.localToWorld(q);scene.worldToLocal(q);const l=set(c.e,q,c.b);if(c.l0==null||l<c.l0)c.l0=l;u=Math.max(u,l-(G.l0??c.l0))}if(stk){if(!K.length){q.set(0,0,0);mv.localToWorld(q);scene.worldToLocal(q);u=Math.max(0,(q.y-FY-G.s.r0)*(G.s.g||1))}u=Math.max(0,u);stk.position.y=u;set(c3,V3(G.s.x,stk.yt+.04+u,G.s.z),V3(G.s.x,FY+G.s.top,G.s.z))}};
-  st.visible=false;scene.add(st);chest.add(mv);return{st,mv,mv2,upd}}
+  let lk=0,qr=null;const qn=new THREE.Quaternion();cal=()=>{lk=1};/* a súlytömb alaphelyzetét a helyes mozdulat egy teljes köre adja */
+  const q=V3();upd=()=>{let u=0;for(const c of K){const m=c.s&&mv2?mv2:mv;q.copy(c.q);if(c.s&&mv2)q.x*=-1;m.localToWorld(q);scene.worldToLocal(q);const l=set(c.e,q,c.b);if(!lk&&(c.l0==null||l<c.l0))c.l0=l;u=Math.max(u,l-(G.l0??c.l0))}if(stk){if(!K.length&&!G.s.g){/* forgókaros gép: a tömb a kar elfordulásával arányosan emelkedik */mv.getWorldQuaternion(qn);if(!qr)qr=qn.clone();u=(G.s.a||.17)*qr.angleTo(qn)}else if(!K.length){q.set(0,0,0);mv.localToWorld(q);scene.worldToLocal(q);u=Math.max(0,(q.y-FY-G.s.r0)*G.s.g)}u=Math.max(0,u);stk.position.y=u;set(c3,V3(G.s.x,stk.yt+.04+u,G.s.z),V3(G.s.x,FY+G.s.top,G.s.z))}};
+  st.visible=false;scene.add(st);chest.add(mv);return{st,mv,mv2,upd,cal}}
  else if(kind==='bar'){/* olimpiai rúd: recés fogórész, gallér, forgó végek, tárcsák, szorító */
   const kc=document.createElement('canvas');kc.width=kc.height=64;const kx=kc.getContext('2d');kx.fillStyle='#888';kx.fillRect(0,0,64,64);kx.lineWidth=9;kx.strokeStyle='#333';kx.beginPath();for(const d of[-64,0,64]){kx.moveTo(d,0);kx.lineTo(d+64,64);kx.moveTo(d+64,0);kx.lineTo(d,64)}kx.stroke();const kt=new THREE.CanvasTexture(kc);kt.wrapS=kt.wrapT=THREE.RepeatWrapping;kt.repeat.set(26,120);kt.anisotropy=8;const kn=M(0xa9adb3,.42,.45);kn.bumpMap=kt;kn.bumpScale=.5;
   if(G.smith!=null){/* Smith-keret: a rúd függőleges sínen fut */const z=G.smith;for(const x of[-1,1]){const X=x*.60;cyl(st,chr,.016,2.02,'y',X,FY+1.05,z);box(st,fr,.07,2.10,.07,X,FY+1.05,z-.13);for(const h of[.05,2.07])box(st,fr,.06,.05,.24,X,FY+h,z-.04);box(st,fr,.06,.04,1.2,X,FY+.02,z);cyl(mv,blk,.034,.09,'y',X,0,0)}box(st,fr,1.27,.06,.06,0,FY+2.09,z-.13)}
@@ -185,6 +186,7 @@ function clipPose(){const{names,frames:F}=clip,n=names.length,f=((phi/TAU)%1+1)%
  for(let b=0;b<n;b++){samp(clip.d.ok,n,F,b,f,p1,q1);let acc=1;for(const k in clip.d){if(k==='ok'||!(w[k]>.001))continue;samp(clip.d[k],n,F,b,f,p2,q2);acc+=0;p1.lerp(p2,w[k]);q1.slerp(q2,w[k])}
   const o=names[b]==='BELL'?kb:names[b]==='BELL2'?db2:B(names[b]);if(names[b].startsWith('BELL'))p1.set(p1.x-hc[0],p1.y-hc[1],p1.z-hc[2]);else if(clip.arm[b])p1.set(p1.x-hc[0],p1.y-hc[1],p1.z-hc[2]);o.position.copy(p1);o.quaternion.copy(q1)}
  if(clip.gym){fig.group.updateWorldMatrix(true,false);chest.updateWorldMatrix(true,true);clip.gym.upd()}
+ if(clip.gym&&!clip.gym.on){const g=clip.gym,o=phi,W0={...w};g.on=1;for(const k in w)w[k]=0;for(let i=0;i<24;i++){phi=i/24*TAU;clipPose()}if(g.cal)g.cal();phi=o;Object.assign(w,W0);return clipPose()}
  setHands(clip.hand,f,F);setShape(clip.shape,f,F);
  body.rotation.set(0,0,0);body.position.set(0,0,0)}
 function pose(){if(clip)return clipPose();if(haloHand)setHands(haloHand,0,1);
